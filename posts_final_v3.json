@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-11-24",
+    "author": "Lee Hebel",
+    "handle": "@lee_hebel",
+    "subject": "Post by Lee Hebel on X (memory)",
+    "url": "https://x.com/lee_hebel/status/2124907706695966726",
+    "summary": "Lee Hebel condenses a viral Gemini-generated answer (shared by @PromptLLM) into a one-page \"Memory Reconsolidation Protocol\": instead of extinction-style habit building that only suppresses an old emotional reaction, reactivate the visceral trigger, introduce a felt prediction error that contradicts it, hold both in awareness, and repeat within the ~4-6 hour reconsolidation window (citing Karim Nader's 2000 work) before verifying against the original trigger. A compact behavior-change reference for procrastination loops, social hesitation and stress responses; the mechanism is real research but the confident step-by-step packaging is LLM-authored, and one replier notes it resembles exposure therapy.",
+    "topics": [
+      "adjacent",
+      "biohacking",
+      "questionable"
+    ],
+    "audience": [
+      "me"
+    ],
+    "priority": "near-term",
+    "sourceType": "tweet",
+    "views": "169.3K",
+    "notes": "flag: memory",
+    "enriched": true,
+    "content": "@PromptLLM single page image\n\n[Image: one-page document titled \"The Memory Reconsolidation Protocol — Permanently Overwriting Automatic Emotional Reactions Without Willpower\"]\n\nWhy conventional self-improvement fails: most behavioral advice relies on extinction — building a new rational habit to compete with an old automatic one. Extinction only suppresses the original circuit, so under stress, fatigue or distraction the old default wins.\n\nThe science — the 4-to-6-hour \"edit mode\": cites neuroscientist Karim Nader (2000) showing long-term memories are not permanently fixed; when an implicit emotional memory is reactivated, the synapses holding it unlock for roughly 4 to 6 hours before re-locking. Merely recalling or talking about a pattern re-saves it unchanged; an actual overwrite needs a prediction error while the memory is open.\n\nThe 5-step protocol:\n1. Open the file (reactivation) — bring up the exact visceral trigger, not an abstract summary; briefly feel the urge or implicit expectation (\"if I do X, Y bad thing will happen\").\n2. Inject a vivid mismatch (prediction error) — while the feeling is active, introduce concrete, undeniable evidence or lived experience contradicting the prediction. Affirmations fail because the brain rejects what it doesn't believe; it has to be a factual, felt reality.\n3. Juxtapose, don't argue — hold the old expectation and the contradicting truth in awareness together without debating or suppressing.\n4. Repeat inside the window (overwrite and save) — run the juxtaposition a few times over several minutes, optionally revisit within the 4-to-6-hour reconsolidation window; avoid reinforcing the old loop; sleep re-locks the updated model.\n5. Verify the overwrite — re-encounter the original trigger and observe the automatic response, not how well you can \"manage\" it.\n\nQuick check, extinction vs reconsolidation: extinction builds a competing circuit, the old urge still fires and needs willpower, and the old default returns under stress (key ingredient: repetition and self-control). Reconsolidation updates the original circuit directly, the emotional charge stops firing or feels flat, and change stays stable and effortless (key ingredient: reactivation + felt prediction error + juxtaposition).\n\n[Parent post being replied to] Left speechless from this advice from Gemini 4 Neon [image of the model's advice]\n\n[Follow-up reply by Lee Hebel] Example [image]. Other replies: \"Used this to reduce cigarette cravings for a friend\"; \"Sooo, exposure therapy.\"",
+    "posted_at": "2026-11-23T16:47:30",
+    "concept": "mindset & self-motivation — imagination, self-talk, inner drive",
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
     "date": "2026-11-17",
     "author": "ClaudeDevs",
     "handle": "@claudedevs",

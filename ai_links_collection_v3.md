@@ -1,54 +1,44 @@
 # AI Links Collection
-**Total Posts**: 974  
-**Date Range**: 2024-06-11 – 2026-11-17  
-**Enriched**: 974/974 (100%)
+**Total Posts**: 975  
+**Date Range**: 2024-06-11 – 2026-11-24  
+**Enriched**: 975/975 (100%)
 
 ---
 ## Morning view
 
-*Generated 2026-11-19T17:25:01Z. Hard-capped surface — see CURATION_DESIGN.md.*
+*Generated 2026-11-30T16:12:34Z. Hard-capped surface — see CURATION_DESIGN.md.*
 
 ### Read now
-- **2026-11-17** — [ClaudeDevs](https://x.com/claudedevs/status/2122457608963395586) — *now • Claude Code • 1.2M views • v1 enriched*  
-  ClaudeDevs shares the claude.dev post "How the Claude Code team thinks about verification" by Addy Osmani (claude.dev/blog/how-the-claude-code-team-thinks-about-verification): with ~90% of the team's code written and reviewed by Claude, verification loops are what let them run many agents in parallel, and the three tests worth investing in are end-to-end, property (fast-check, Hypothesis, proptest) and differential tests. Concrete practices to borrow: a `verify` skill in .claude/skills/ that smoke-tests the running app, escalation to a human after three failed fix rounds, a 39-item reliability checklist triggered from the diff, one tuned reviewer driven by a REVIEW.md read from the base branch so a change can't edit its own checks, commit gates rolled out in observe mode before enforce, and evals of the reviewer built from past incidents and reverts. Misses become rules, flaky tests get root-caused or deleted, and rule files are pruned on a routine.
-- **2026-11-13** — [Kevin S Lin](https://x.com/kevins8/status/2120962631788114377) — *now • Agent Design • 140.3K views • v1 enriched*  
-  OpenAI's Kevin S Lin shares 'Securing persistent agents like OpenClaw at OpenAI' (developers.openai.com) — how OpenAI's IT manages fleets of always-on background agents, framed as contractors rather than SaaS since they act proactively and can write arbitrary code. Replies call out concrete config practices from the guide: env-var scrubbing (with an honest note that excluding GH_TOKEN doesn't hide credentials in readable files), denying ~/.ssh, and blocking the 169.254.169.254 metadata endpoint — a useful reference for enterprise agent-security policy.
-- **2026-11-13** — [distort](https://x.com/distortgeekin/status/2120856919359258814) — *now • Agent Design • 38.3K views • v1 enriched*  
-  X Article 'Verification Engineering' (third in distort's harness → graph → verification series): treat an agent's 'done' as a claim and build checks once so you stop being the check. Lays out 6 levels of done (says so → runs → passes others' checks → real result tested → proof attached → you only approve irreversible actions), 5 parts of a trustworthy check (pre-written pass/fail criteria, separate default-no checker that can't edit, ground truth over reading, proof on every pass, 3-round limit), and a 'one rule per mistake' CHECKS.md habit, citing Anthropic's skeptical-evaluator harness work and Boris Cherny's 2-3x claim — directly applicable to our own sync/curation agents.
-- **2026-11-17** — [Viv](https://x.com/vtrivedy10/status/2122395548208762905) — *near-term • Agent Design • 4,332 views • v1 enriched*  
-  Viv (LangChain) argues that being more ambitious with agents means putting them in charge of persistent goals rather than one-off tasks: not "go research agent benchmarks" but "you're in charge of our benchmarks — research daily and orchestrate work so we keep building better ones." He names the tension between how well agents fill in nuance and how well we specify goals (any room for agent choice often turns to slop), and says the systems to build are ones that accept somewhat fuzzy goals while giving agents the tooling and context to self-verify. Quotes Harrison Chase's X Article "From tasks to goals" on how that shift changes what an agent does, needs, and how it's built.
-- **2026-11-16** — [Viv](https://x.com/vtrivedy10/status/2122089550529151126) — *near-term • Dev Practices • 8,645 views • v1 enriched*  
-  Viv (LangChain) on an easy win for eval-building: agents design far more reliable evals and benchmarks when seeded with examples of good and bad eval design (Terminal Bench, HLE, Harvey LAB, internal evals) rather than starting from scratch, and his team embeds liked examples into skills as concrete references. In replies he gives worked examples: a Terminal Bench task with tight goal/files/constraints instructions (hub.harborframework.com/tasks/terminal-bench/photonic-waveguide-routing) versus the long, fluffy, strategy-leaking instructions agents write unaided, and a Frontier SWE autoresearch task (frontierswe.com/tasks/optimizer-design-v2) showing compute budgets, repeated runs in a separate verifier container to beat noise, and anti-tampering. He also flags model-judged verifiers over brittle string matches, harnesses that force the behaviour under test, and warns about overfitting to existing evals.
+- **2026-11-24** — [Lee Hebel](https://x.com/lee_hebel/status/2124907706695966726) — *near-term • Adjacent • 169.3K views • v1 enriched*  
+  Lee Hebel condenses a viral Gemini-generated answer (shared by @PromptLLM) into a one-page "Memory Reconsolidation Protocol": instead of extinction-style habit building that only suppresses an old emotional reaction, reactivate the visceral trigger, introduce a felt prediction error that contradicts it, hold both in awareness, and repeat within the ~4-6 hour reconsolidation window (citing Karim Nader's 2000 work) before verifying against the original trigger. A compact behavior-change reference for procrastination loops, social hesitation and stress responses; the mechanism is real research but the confident step-by-step packaging is LLM-authored, and one replier notes it resembles exposure therapy.
 
 ### Recurring this week
 *Concepts with new evidence in the last 14 days. Ranked by recent post count.*
 
-- **agent harness engineering** (53 posts, +3 this week)  
-  Engineering the harness around a model — loops, tools, context management, evals — as the main lever on agent performance.
-    - 2026-11-13 — [taghi molavi تقی مولوی](https://x.com/taqimolavi/status/2120793309111062915): Persian-language thread (auto-translated) summarizing a nine-page Google PDF on 'harness engineering' — Agent = Model + Harness, where the h…
-    - 2026-11-12 — [elvis](https://x.com/omarsar0/status/2120638750740844672): elvis (omarsar0) recommends Unify's Continual-ARC benchmark work, which found that harness-memory agents (OpenClaw, Hermes Agent, Prime Agen…
-
-- **agents as constrained software — making bad shapes unexpressible** (47 posts, +3 this week)  
-  Applying real software-engineering formalism to agent systems so that the wrong design becomes impossible to write rather than merely discouraged. Instances: agents as plain Python objects where methods are actions, fields are state, docstrings are prompts and type annotations are contracts; an orchestration VM that turns agent coordination into ordinary software engineering; and the argument that codebases surviving past month six do so because the architecture forbids the bad shape, not because the team stayed disciplined.
-
-[latent] Proposed by a blinded latent pass (run 252) from 3 posts read without their existing topic or concept tags.
-    - 2026-11-13 — [Kevin S Lin](https://x.com/kevins8/status/2120962631788114377): OpenAI's Kevin S Lin shares 'Securing persistent agents like OpenClaw at OpenAI' (developers.openai.com) — how OpenAI's IT manages fleets of…
-    - 2026-11-08 — [Sergii Makarevych](https://x.com/sermakarevich/status/2119024563086397503): Article mapping eight failure modes of multi-step agents to structural architecture fixes (planner/worker/reviewer/guard nodes, context poli…
-
-- **Claude Code setup & usage** (40 posts, +3 this week)  
+- **Claude Code setup & usage** (40 posts, +1 this week)  
   Claude Code setup guides, cheatsheets, starter packs, and day-to-day usage / steering practices.
     - 2026-11-17 — [ClaudeDevs](https://x.com/claudedevs/status/2122457608963395586): ClaudeDevs shares the claude.dev post "How the Claude Code team thinks about verification" by Addy Osmani (claude.dev/blog/how-the-claude-co…
     - 2026-11-11 — [damkin](https://x.com/damkina7/status/2119897805343117476): damkin pitches a nine-step Claude Code harness recipe: an immutable task_contract.json, ephemeral git worktrees, fast Haiku hooks that block…
 
-- **Forward Deployed Engineers — the durable AI-era role** (29 posts, +3 this week)  
+- **applied decision-model routing — gating agents with Jev** (40 posts, +1 this week)  
+  Discovered by orphan clustering on 2026-09-28 (6 posts, cohesion 0.66); renamed in-session. The *applied* side of System One / decision models: putting a non-generative decision model in front of an agent as a gate, router, verifier or judge, plus the libraries and framework integrations that make that practical (AnyJev, DSPy, LangGraph, Claude Code hooks). Deliberately distinct from #74 'System One models — bounded decisions as a primitive', which holds the concept itself and was frozen out of centroid scoring after the 2026-09-25 magnet rollback; because #74 can no longer recruit by cosine, the live Jev conversation could not reach it and formed this cluster instead. On 2026-09-28 #74's 11 canonical edges were demoted to weak so it became a secondary-only grouping tag, releasing its members to re-home here or elsewhere. NOTE: do not write the centroid-scoring opt-out marker as a literal string in this description — the eligibility check is a plain substring match over the whole description, so merely mentioning it silently disables semantic scoring for this concept (hit for real on 2026-09-28).
+    - 2026-11-16 — [Viv](https://x.com/vtrivedy10/status/2122089550529151126): Viv (LangChain) on an easy win for eval-building: agents design far more reliable evals and benchmarks when seeded with examples of good and…
+    - 2026-11-09 — [Garry Tan](https://x.com/garrytan/status/2119624260675350605): Garry Tan says his gstack-evals project replicated Mr_Buzzoni's article on cutting agent cost ~90% by routing easy decisions to a cheap syst…
+
+- **Forward Deployed Engineers — the durable AI-era role** (29 posts, +1 this week)  
   Argument that FDEs are the right shape of role for the AI rollout era. Touches every employee's workflow.
     - 2026-11-17 — [Viv](https://x.com/vtrivedy10/status/2122395548208762905): Viv (LangChain) argues that being more ambitious with agents means putting them in charge of persistent goals rather than one-off tasks: not…
     - 2026-11-08 — [Matt Stockton](https://x.com/mstockton/status/2119129806084210844): Matt Stockton reacts to Brian Armstrong's post on changing how he works with AI, arguing autonomous human-in-the-loop-on-demand systems now …
 
-- **vector / hybrid databases as agent-memory infrastructure** (46 posts, +2 this week)  
-  HelixDB, turbovec, agentmemory — substrate AI agents need to scale beyond context windows.
-    - 2026-11-13 — [elvis](https://x.com/omarsar0/status/2120888604402815485): elvis (DAIR.AI) highlights SoMem (arxiv.org/abs/2611.11929), a paper where the agent self-organizes memory as ordinary linked documents — ch…
-    - 2026-11-09 — [Rudraj Mehta](https://x.com/rudrajmehta/status/2119589472115515407): TLDR of a paper on agent memory 'dreaming': wiki alone 48%, search alone 53%, both 61%, with an implied build order of transcripts, notes, a…
+- **elite-skill masterclass content** (23 posts, +1 this week)  
+  Free lectures and 'masterclass' reposts promising an elite skill — quant trading maths (Jane Street, Jim Simons, Berkeley), high-stakes persuasion. Aspirational skill-acquisition material, usually hype-packaged, occasionally with a real lecture behind it.
+    - 2026-11-16 — [Steve Yegge](https://x.com/steve_yegge/status/2121671447810888185): Steve Yegge distills three hot takes from his two conference talks on software factories: (1) slow down and pace AI output to human speeds, …
+    - 2026-09-29 — [Ryven](https://x.com/imryven/status/2104483221228421380): Ryven's 10-step practical ladder for adopting Jev ('the Bitcoin moment for AI' — hype framing, modest 1.6K views): a triage test for which a…
+
+- **mindset & self-motivation — imagination, self-talk, inner drive** (8 posts, +1 this week)  
+  Discovered by orphan clustering on 2026-11-13 from 7 posts with no prior concept (cohesion 0.66); renamed by the sync run. Pop-psychology / coaching material on motivation, self-talk, imagination-over-analysis and willpower (Jung, Hudson's dirty-vs-clean fuel, marshmallow-test reframing).
+    - 2026-11-24 — [Lee Hebel](https://x.com/lee_hebel/status/2124907706695966726): Lee Hebel condenses a viral Gemini-generated answer (shared by @PromptLLM) into a one-page "Memory Reconsolidation Protocol": instead of ext…
+    - 2026-11-13 — [Lorwen Harris Nagle, PhD](https://x.com/lorwen108/status/2121234985328034061): Psychologist Lorwen Harris Nagle's thread framing a Jung-inspired 10-day practice for anxiety and self-direction: admit what you actually wa…
 
 
 ### Revisit from last month
@@ -61,23 +51,24 @@
 ## Topic Distribution
 | Topic | Count | % |
 |-------|-------|---|
-| agent-design | 626 | 64.3% |
+| agent-design | 626 | 64.2% |
 | claude-code | 236 | 24.2% |
 | dev-practices | 464 | 47.6% |
 | skills-mcp | 221 | 22.7% |
 | prompting | 156 | 16.0% |
-| research | 288 | 29.6% |
+| research | 288 | 29.5% |
 | industry | 165 | 16.9% |
 | management | 151 | 15.5% |
-| adjacent | 56 | 5.7% |
+| adjacent | 57 | 5.8% |
 | solo-operator | 17 | 1.7% |
-| questionable | 169 | 17.4% |
+| questionable | 170 | 17.4% |
 | general | 45 | 4.6% |
 
 ---
 ## Quick Reference (50 Most Recent)
 | Date | Author | Topic | Summary |
 |------|--------|-------|--------|
+| 2026-11-24 | Lee Hebel | adjacent | Lee Hebel condenses a viral Gemini-generated answer (shared by @Prompt... |
 | 2026-11-17 | ClaudeDevs | claude-code | ClaudeDevs shares the claude.dev post "How the Claude Code team thinks... |
 | 2026-11-17 | Viv | agent-design | Viv (LangChain) argues that being more ambitious with agents means put... |
 | 2026-11-16 | Viv | dev-practices | Viv (LangChain) on an easy win for eval-building: agents design far mo... |
@@ -127,7 +118,6 @@
 | 2026-10-28 | Yarchi | skills-mcp | Yarchi built a skill that makes AI explain topics in ASD-STE100 (the s... |
 | 2026-10-28 | Noctus | industry | Noctus marvels that Liquid AI's 1.7B model reportedly beats models 2-5... |
 | 2026-10-28 | Tony | dev-practices | Tony's 'Build Your Eval Harness' (Part 2 of an evals and tracing guide... |
-| 2026-10-28 | Ryan Hart | dev-practices | Ryan Hart on Alibaba's open-sourced 'Open Code Review' (link via t.co)... |
 
 ---
 ## Posts by Topic
@@ -7069,7 +7059,10 @@
 - [Sarah Cone](https://x.com/sarah_cone/status/1847322215907545129) — 2024-10-19: Points to a superengineer.net blog post as a good summary of Elon Musk's 5-step design/engineering method (DFX).
   posted 2024-10-18 · @sarah_cone · 11.4K views · concept: founder philosophy & life-design essays · url: https://x.com/sarah_cone/status/1847322215907545129 · links: https://superengineer.net/blog/dfx-elon-musk-design-method
 
-### Adjacent (56)
+### Adjacent (57)
+
+- [Lee Hebel](https://x.com/lee_hebel/status/2124907706695966726) — 2026-11-24: Lee Hebel condenses a viral Gemini-generated answer (shared by @PromptLLM) into a one-page "Memory Reconsolidation Protocol": instead of extinction-style habit building that only suppresses an old emotional reaction, reactivate the visceral trigger, introduce a felt prediction error that contradicts it, hold both in awareness, and repeat within the ~4-6 hour reconsolidation window (citing Karim Nader's 2000 work) before verifying against the original trigger. A compact behavior-change reference for procrastination loops, social hesitation and stress responses; the mechanism is real research but the confident step-by-step packaging is LLM-authored, and one replier notes it resembles exposure therapy.
+  posted 2026-11-23 · @lee_hebel · 169.3K views · concept: mindset & self-motivation — imagination, self-talk, inner drive · url: https://x.com/lee_hebel/status/2124907706695966726
 
 - [Lorwen Harris Nagle, PhD](https://x.com/lorwen108/status/2121234985328034061) — 2026-11-13: Psychologist Lorwen Harris Nagle's thread framing a Jung-inspired 10-day practice for anxiety and self-direction: admit what you actually want ('what would I want if I stopped pretending I didn't?'), work through concrete imagery rather than abstract goals since the unconscious 'speaks in pictures before plans', and name the buried wish underneath the anxiety. Viral-thread packaging, but a usable reflective/visualization exercise for personal clarity — Jeremy flagged it with '(Jung)'.
   posted 2026-11-13 · @lorwen108 · 89.6K views · concept: mindset & self-motivation — imagination, self-talk, inner drive · url: https://x.com/lorwen108/status/2121234985328034061
@@ -7292,7 +7285,10 @@
 - [zostaff](https://x.com/zostaff/status/2033930728044372275) — 2026-03-18: zostaff's clickbait-titled ('How to Quit Your Job in One Day') walkthrough of an autonomous Polymarket trading system built from three agents: Claude (strategist — probability/recommendation/confidence), Codex (engineer — writes and debugs bot code), and OpenClaw (orchestrator — persistent memory, cron, modular skills, Telegram interface that executes trades and logs everything).
   posted 2026-03-17 · @zostaff · 3M views · concept: prediction-market & crypto trading bots · url: https://x.com/zostaff/status/2033930728044372275
 
-### Questionable (169)
+### Questionable (170)
+
+- [Lee Hebel](https://x.com/lee_hebel/status/2124907706695966726) — 2026-11-24: Lee Hebel condenses a viral Gemini-generated answer (shared by @PromptLLM) into a one-page "Memory Reconsolidation Protocol": instead of extinction-style habit building that only suppresses an old emotional reaction, reactivate the visceral trigger, introduce a felt prediction error that contradicts it, hold both in awareness, and repeat within the ~4-6 hour reconsolidation window (citing Karim Nader's 2000 work) before verifying against the original trigger. A compact behavior-change reference for procrastination loops, social hesitation and stress responses; the mechanism is real research but the confident step-by-step packaging is LLM-authored, and one replier notes it resembles exposure therapy.
+  posted 2026-11-23 · @lee_hebel · 169.3K views · concept: mindset & self-motivation — imagination, self-talk, inner drive · url: https://x.com/lee_hebel/status/2124907706695966726
 
 - [Lorwen Harris Nagle, PhD](https://x.com/lorwen108/status/2121234985328034061) — 2026-11-13: Psychologist Lorwen Harris Nagle's thread framing a Jung-inspired 10-day practice for anxiety and self-direction: admit what you actually want ('what would I want if I stopped pretending I didn't?'), work through concrete imagery rather than abstract goals since the unconscious 'speaks in pictures before plans', and name the buried wish underneath the anxiety. Viral-thread packaging, but a usable reflective/visualization exercise for personal clarity — Jeremy flagged it with '(Jung)'.
   posted 2026-11-13 · @lorwen108 · 89.6K views · concept: mindset & self-motivation — imagination, self-talk, inner drive · url: https://x.com/lorwen108/status/2121234985328034061
@@ -7942,6 +7938,10 @@
 ## Full Chronological List
 
 ### Nov 2026
+
+- **2026-11-24** | [Lee Hebel](https://x.com/lee_hebel/status/2124907706695966726) | adjacent, biohacking, questionable
+  Lee Hebel condenses a viral Gemini-generated answer (shared by @PromptLLM) into a one-page "Memory Reconsolidation Protocol": instead of extinction-style habit building that only suppresses an old emotional reaction, reactivate the visceral trigger, introduce a felt prediction error that contradicts it, hold both in awareness, and repeat within the ~4-6 hour reconsolidation window (citing Karim Nader's 2000 work) before verifying against the original trigger. A compact behavior-change reference for procrastination loops, social hesitation and stress responses; the mechanism is real research but the confident step-by-step packaging is LLM-authored, and one replier notes it resembles exposure therapy.
+  posted 2026-11-23 · @lee_hebel · 169.3K views · concept: mindset & self-motivation — imagination, self-talk, inner drive · url: https://x.com/lee_hebel/status/2124907706695966726
 
 - **2026-11-17** | [ClaudeDevs](https://x.com/claudedevs/status/2122457608963395586) | claude-code, dev-practices, agent-design
   ClaudeDevs shares the claude.dev post "How the Claude Code team thinks about verification" by Addy Osmani (claude.dev/blog/how-the-claude-code-team-thinks-about-verification): with ~90% of the team's code written and reviewed by Claude, verification loops are what let them run many agents in parallel, and the three tests worth investing in are end-to-end, property (fast-check, Hypothesis, proptest) and differential tests. Concrete practices to borrow: a `verify` skill in .claude/skills/ that smoke-tests the running app, escalation to a human after three failed fix rounds, a 39-item reliability checklist triggered from the diff, one tuned reviewer driven by a REVIEW.md read from the base branch so a change can't edit its own checks, commit gates rolled out in observe mode before enforce, and evals of the reviewer built from past incidents and reverts. Misses become rules, flaky tests get root-caused or deleted, and rule files are pruned on a routine.
