@@ -1,44 +1,48 @@
 # AI Links Collection
-**Total Posts**: 975  
-**Date Range**: 2024-06-11 – 2026-11-24  
-**Enriched**: 975/975 (100%)
+**Total Posts**: 979  
+**Date Range**: 2024-06-11 – 2026-12-01  
+**Enriched**: 979/979 (100%)
 
 ---
 ## Morning view
 
-*Generated 2026-11-30T16:12:34Z. Hard-capped surface — see CURATION_DESIGN.md.*
+*Generated 2026-12-01T16:49:54Z. Hard-capped surface — see CURATION_DESIGN.md.*
 
 ### Read now
+- **2026-12-01** — [Claude](https://x.com/claudeai/status/2127510153205608636) — *now • Claude Code • 1M views • v1 enriched*  
+  Anthropic announced Claude Projects in beta for Team and Enterprise plans: hand Claude a large job (an RFP response, a code migration) and it splits the work into threads that run in parallel and keep working after you close your laptop. It starts from a single conversation in Claude Code; org admins decide whether it's enabled, and it's also in beta for select Pro/Max users in cloud sessions.
+- **2026-12-01** — [Shayne Longpre](https://x.com/shayneredford/status/2127447146282770595) — *near-term • Research • 22.3K views • v1 enriched*  
+  Shayne Longpre shares his first Anthropic Engineering blog post, "Building strong safety evaluations" — a checklist for what makes a safety eval good: domain expertise, secure infrastructure, construct validity, real-world interactions, generalization, rigorous graders, preregistration, and responsible disclosure. Useful as a reference for designing any eval, not only safety ones.
 - **2026-11-24** — [Lee Hebel](https://x.com/lee_hebel/status/2124907706695966726) — *near-term • Adjacent • 169.3K views • v1 enriched*  
   Lee Hebel condenses a viral Gemini-generated answer (shared by @PromptLLM) into a one-page "Memory Reconsolidation Protocol": instead of extinction-style habit building that only suppresses an old emotional reaction, reactivate the visceral trigger, introduce a felt prediction error that contradicts it, hold both in awareness, and repeat within the ~4-6 hour reconsolidation window (citing Karim Nader's 2000 work) before verifying against the original trigger. A compact behavior-change reference for procrastination loops, social hesitation and stress responses; the mechanism is real research but the confident step-by-step packaging is LLM-authored, and one replier notes it resembles exposure therapy.
 
 ### Recurring this week
 *Concepts with new evidence in the last 14 days. Ranked by recent post count.*
 
-- **Claude Code setup & usage** (40 posts, +1 this week)  
+- **Claude Code setup & usage** (39 posts, +1 this week)  
   Claude Code setup guides, cheatsheets, starter packs, and day-to-day usage / steering practices.
     - 2026-11-17 — [ClaudeDevs](https://x.com/claudedevs/status/2122457608963395586): ClaudeDevs shares the claude.dev post "How the Claude Code team thinks about verification" by Addy Osmani (claude.dev/blog/how-the-claude-co…
     - 2026-11-11 — [damkin](https://x.com/damkina7/status/2119897805343117476): damkin pitches a nine-step Claude Code harness recipe: an immutable task_contract.json, ephemeral git worktrees, fast Haiku hooks that block…
-
-- **applied decision-model routing — gating agents with Jev** (40 posts, +1 this week)  
-  Discovered by orphan clustering on 2026-09-28 (6 posts, cohesion 0.66); renamed in-session. The *applied* side of System One / decision models: putting a non-generative decision model in front of an agent as a gate, router, verifier or judge, plus the libraries and framework integrations that make that practical (AnyJev, DSPy, LangGraph, Claude Code hooks). Deliberately distinct from #74 'System One models — bounded decisions as a primitive', which holds the concept itself and was frozen out of centroid scoring after the 2026-09-25 magnet rollback; because #74 can no longer recruit by cosine, the live Jev conversation could not reach it and formed this cluster instead. On 2026-09-28 #74's 11 canonical edges were demoted to weak so it became a secondary-only grouping tag, releasing its members to re-home here or elsewhere. NOTE: do not write the centroid-scoring opt-out marker as a literal string in this description — the eligibility check is a plain substring match over the whole description, so merely mentioning it silently disables semantic scoring for this concept (hit for real on 2026-09-28).
-    - 2026-11-16 — [Viv](https://x.com/vtrivedy10/status/2122089550529151126): Viv (LangChain) on an easy win for eval-building: agents design far more reliable evals and benchmarks when seeded with examples of good and…
-    - 2026-11-09 — [Garry Tan](https://x.com/garrytan/status/2119624260675350605): Garry Tan says his gstack-evals project replicated Mr_Buzzoni's article on cutting agent cost ~90% by routing easy decisions to a cheap syst…
 
 - **Forward Deployed Engineers — the durable AI-era role** (29 posts, +1 this week)  
   Argument that FDEs are the right shape of role for the AI rollout era. Touches every employee's workflow.
     - 2026-11-17 — [Viv](https://x.com/vtrivedy10/status/2122395548208762905): Viv (LangChain) argues that being more ambitious with agents means putting them in charge of persistent goals rather than one-off tasks: not…
     - 2026-11-08 — [Matt Stockton](https://x.com/mstockton/status/2119129806084210844): Matt Stockton reacts to Brian Armstrong's post on changing how he works with AI, arguing autonomous human-in-the-loop-on-demand systems now …
 
-- **elite-skill masterclass content** (23 posts, +1 this week)  
-  Free lectures and 'masterclass' reposts promising an elite skill — quant trading maths (Jane Street, Jim Simons, Berkeley), high-stakes persuasion. Aspirational skill-acquisition material, usually hype-packaged, occasionally with a real lecture behind it.
-    - 2026-11-16 — [Steve Yegge](https://x.com/steve_yegge/status/2121671447810888185): Steve Yegge distills three hot takes from his two conference talks on software factories: (1) slow down and pace AI output to human speeds, …
-    - 2026-09-29 — [Ryven](https://x.com/imryven/status/2104483221228421380): Ryven's 10-step practical ladder for adopting Jev ('the Bitcoin moment for AI' — hype framing, modest 1.6K views): a triage test for which a…
+- **managing agent teams** (26 posts, +1 this week)  
+  Running and managing fleets of agents: multi-agent teams, agent orchestration for teams, onboarding/managing agents, org adoption of coding agents.
+    - 2026-12-01 — [Claude](https://x.com/claudeai/status/2127510153205608636): Anthropic announced Claude Projects in beta for Team and Enterprise plans: hand Claude a large job (an RFP response, a code migration) and i…
+    - 2026-11-04 — [Yarchi](https://x.com/undefinedki/status/2117620474981101940): Yarchi (@undefinedKi) summarizes Anthropic's write-up on rebuilding its dev workflow around agents: code merges grew from ~2,500/day in May …
 
-- **mindset & self-motivation — imagination, self-talk, inner drive** (8 posts, +1 this week)  
-  Discovered by orphan clustering on 2026-11-13 from 7 posts with no prior concept (cohesion 0.66); renamed by the sync run. Pop-psychology / coaching material on motivation, self-talk, imagination-over-analysis and willpower (Jung, Hudson's dirty-vs-clean fuel, marshmallow-test reframing).
-    - 2026-11-24 — [Lee Hebel](https://x.com/lee_hebel/status/2124907706695966726): Lee Hebel condenses a viral Gemini-generated answer (shared by @PromptLLM) into a one-page "Memory Reconsolidation Protocol": instead of ext…
-    - 2026-11-13 — [Lorwen Harris Nagle, PhD](https://x.com/lorwen108/status/2121234985328034061): Psychologist Lorwen Harris Nagle's thread framing a Jung-inspired 10-day practice for anxiety and self-direction: admit what you actually wa…
+- **Anthropic Skilljar — free AI academy & courses** (23 posts, +1 this week)  
+  Posts referencing https://anthropic.skilljar.com
+    - 2026-12-01 — [Shayne Longpre](https://x.com/shayneredford/status/2127447146282770595): Shayne Longpre shares his first Anthropic Engineering blog post, "Building strong safety evaluations" — a checklist for what makes a safety …
+    - 2026-10-30 — [hayato](https://x.com/hayatomaruu/status/2115937640730022139): Thread (attributed to an unnamed Anthropic engineer, hype-packaged with 'save this' framing) laying out a self-improving eval loop: target ~…
+
+- **prediction-market & crypto trading bots** (23 posts, +1 this week)  
+  Polymarket and crypto trading-bot content: sweeper and arbitrage bots, Markov-chain trade models, tick-data neural nets, plus one genuinely useful 72M-trade dataset. Heavily promotional and largely off-topic for AI engineering — kept and labelled rather than dropped.
+    - 2026-12-01 — [Al Smallwood](https://x.com/smallwoodal_/status/2127388692222193959): X Article from Al Smallwood (Primer) on a working paper, Discovering Hidden Company Relationships in Latent Space (primerapp.com/blog/discov…
+    - 2026-11-08 — [Guillaume Bardet](https://x.com/guillaumebardet/status/2118657239217041552): Claude-driven go-to-market research recipe: load competitor sites, earnings calls, reviews and forum threads, ask adversarial questions, the…
 
 
 ### Revisit from last month
@@ -51,15 +55,15 @@
 ## Topic Distribution
 | Topic | Count | % |
 |-------|-------|---|
-| agent-design | 626 | 64.2% |
-| claude-code | 236 | 24.2% |
-| dev-practices | 464 | 47.6% |
-| skills-mcp | 221 | 22.7% |
-| prompting | 156 | 16.0% |
-| research | 288 | 29.5% |
-| industry | 165 | 16.9% |
-| management | 151 | 15.5% |
-| adjacent | 57 | 5.8% |
+| agent-design | 627 | 64.0% |
+| claude-code | 237 | 24.2% |
+| dev-practices | 466 | 47.6% |
+| skills-mcp | 221 | 22.6% |
+| prompting | 156 | 15.9% |
+| research | 291 | 29.7% |
+| industry | 167 | 17.1% |
+| management | 151 | 15.4% |
+| adjacent | 58 | 5.9% |
 | solo-operator | 17 | 1.7% |
 | questionable | 170 | 17.4% |
 | general | 45 | 4.6% |
@@ -68,6 +72,10 @@
 ## Quick Reference (50 Most Recent)
 | Date | Author | Topic | Summary |
 |------|--------|-------|--------|
+| 2026-12-01 | Claude | claude-code | Anthropic announced Claude Projects in beta for Team and Enterprise pl... |
+| 2026-12-01 | Alexey Fateev | research | Alexey Fateev's "I deleted Linux" thread: a 113 KB pure x86-64 assembl... |
+| 2026-12-01 | Shayne Longpre | research | Shayne Longpre shares his first Anthropic Engineering blog post, "Buil... |
+| 2026-12-01 | Al Smallwood | research | X Article from Al Smallwood (Primer) on a working paper, Discovering H... |
 | 2026-11-24 | Lee Hebel | adjacent | Lee Hebel condenses a viral Gemini-generated answer (shared by @Prompt... |
 | 2026-11-17 | ClaudeDevs | claude-code | ClaudeDevs shares the claude.dev post "How the Claude Code team thinks... |
 | 2026-11-17 | Viv | agent-design | Viv (LangChain) argues that being more ambitious with agents means put... |
@@ -114,15 +122,14 @@
 | 2026-10-30 | Alexander Yue | agent-design | Alexander Yue argues context compaction in Claude Code/Codex is a mist... |
 | 2026-10-28 | Mo Elgaraihy | questionable | Engagement-bait post claiming Anthropic released a free guide/workshop... |
 | 2026-10-28 | Allie the Icon | prompting | Allie the Icon describes a 'line-by-line search' pattern (from a Jev c... |
-| 2026-10-28 | Alex Tamkin | research | Anthropic research thread (Alex Tamkin): randomized trial of 50 profes... |
-| 2026-10-28 | Yarchi | skills-mcp | Yarchi built a skill that makes AI explain topics in ASD-STE100 (the s... |
-| 2026-10-28 | Noctus | industry | Noctus marvels that Liquid AI's 1.7B model reportedly beats models 2-5... |
-| 2026-10-28 | Tony | dev-practices | Tony's 'Build Your Eval Harness' (Part 2 of an evals and tracing guide... |
 
 ---
 ## Posts by Topic
 
-### Agent Design (626)
+### Agent Design (627)
+
+- [Claude](https://x.com/claudeai/status/2127510153205608636) — 2026-12-01: Anthropic announced Claude Projects in beta for Team and Enterprise plans: hand Claude a large job (an RFP response, a code migration) and it splits the work into threads that run in parallel and keep working after you close your laptop. It starts from a single conversation in Claude Code; org admins decide whether it's enabled, and it's also in beta for select Pro/Max users in cloud sessions.
+  posted 2026-11-30 · @claudeai · 1M views · concept: managing agent teams · url: https://x.com/claudeai/status/2127510153205608636
 
 - [ClaudeDevs](https://x.com/claudedevs/status/2122457608963395586) — 2026-11-17: ClaudeDevs shares the claude.dev post "How the Claude Code team thinks about verification" by Addy Osmani (claude.dev/blog/how-the-claude-code-team-thinks-about-verification): with ~90% of the team's code written and reviewed by Claude, verification loops are what let them run many agents in parallel, and the three tests worth investing in are end-to-end, property (fast-check, Hypothesis, proptest) and differential tests. Concrete practices to borrow: a `verify` skill in .claude/skills/ that smoke-tests the running app, escalation to a human after three failed fix rounds, a 39-item reliability checklist triggered from the diff, one tuned reviewer driven by a REVIEW.md read from the base branch so a change can't edit its own checks, commit gates rolled out in observe mode before enforce, and evals of the reviewer built from past incidents and reverts. Misses become rules, flaky tests get root-caused or deleted, and rule files are pruned on a routine.
   posted 2026-11-16 · @claudedevs · 1.2M views · concept: Claude Code setup & usage · url: https://x.com/claudedevs/status/2122457608963395586 · links: https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification
@@ -1424,7 +1431,7 @@
   posted 2026-04-22 · @mvanhorn · 113.3K views · concept: founder philosophy & life-design essays · url: https://x.com/mvanhorn/status/2047073560267817469
 
 - [Mario Zechner](https://x.com/badlogicgames/status/2047055760236916759) — 2026-04-23: Mario Zechner: 'recommended reading.' Quote-tweets @walden_yan's 'Multi-Agents: What's Actually Working' — a 10-months-later follow-up to his earlier 'Don't Build Multi-Agents' essay. The two-essay arc is worth reading together: an evolving view from a thoughtful critic of multi-agent overreach.
-  posted 2026-04-22 · @badlogicgames · 169.5K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/badlogicgames/status/2047055760236916759
+  posted 2026-04-22 · @badlogicgames · 169.5K views · concept: Anthropic Skilljar — free AI academy & courses · url: https://x.com/badlogicgames/status/2047055760236916759
 
 - [Vida](https://x.com/vida_agent/status/2047007924279767332) — 2026-04-23: Vida open-sourced OpenChronicle (github.com/Einsia/OpenChronicle) — a local-first memory layer for tool-capable LLMs and agents, framed as a free alternative to OpenAI Chronicle's $100/mo paywall. Fits the agent-memory infrastructure concept thread.
   posted 2026-04-22 · @vida_agent · 253K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/vida_agent/status/2047007924279767332 · links: https://github.com/Einsia/OpenChronicle
@@ -2002,7 +2009,10 @@
 - [curvedinf](https://github.com/curvedinf/dir-assistant) — 2024-06-18: dir-assistant is a pip-installable CLI that recursively indexes the text files in your directory so you can chat with them via a local or API LLM, auto-injecting the most contextually relevant files. It uses CGRAG (Contextually Guided RAG) for file selection, supports interactive and single-prompt modes (including auto file edits + git commits), many local acceleration backends and all major LLM APIs via LiteLLM, and optimizes prompt/context caching (50-90% cache hits).
   @curvedinf · url: https://github.com/curvedinf/dir-assistant
 
-### Claude Code (236)
+### Claude Code (237)
+
+- [Claude](https://x.com/claudeai/status/2127510153205608636) — 2026-12-01: Anthropic announced Claude Projects in beta for Team and Enterprise plans: hand Claude a large job (an RFP response, a code migration) and it splits the work into threads that run in parallel and keep working after you close your laptop. It starts from a single conversation in Claude Code; org admins decide whether it's enabled, and it's also in beta for select Pro/Max users in cloud sessions.
+  posted 2026-11-30 · @claudeai · 1M views · concept: managing agent teams · url: https://x.com/claudeai/status/2127510153205608636
 
 - [ClaudeDevs](https://x.com/claudedevs/status/2122457608963395586) — 2026-11-17: ClaudeDevs shares the claude.dev post "How the Claude Code team thinks about verification" by Addy Osmani (claude.dev/blog/how-the-claude-code-team-thinks-about-verification): with ~90% of the team's code written and reviewed by Claude, verification loops are what let them run many agents in parallel, and the three tests worth investing in are end-to-end, property (fast-check, Hypothesis, proptest) and differential tests. Concrete practices to borrow: a `verify` skill in .claude/skills/ that smoke-tests the running app, escalation to a human after three failed fix rounds, a 39-item reliability checklist triggered from the diff, one tuned reviewer driven by a REVIEW.md read from the base branch so a change can't edit its own checks, commit gates rolled out in observe mode before enforce, and evals of the reviewer built from past incidents and reverts. Misses become rules, flaky tests get root-caused or deleted, and rule files are pruned on a routine.
   posted 2026-11-16 · @claudedevs · 1.2M views · concept: Claude Code setup & usage · url: https://x.com/claudedevs/status/2122457608963395586 · links: https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification
@@ -2371,7 +2381,7 @@
   posted 2026-05-18 · @zodchiii · 336K views · concept: managing agent teams · url: https://x.com/zodchiii/status/2056336049589092866
 
 - [Dami-Defi](https://x.com/damidefi/status/2056053698674270631) — 2026-05-19: Endorses the author's own article on feeding all 12 of MIT's free graduate-level AI textbooks — written by researchers who built the field — into Claude and using them to rebuild an entire research system. The underused-free-resource angle is the substance: the books exist, are free, and almost nobody uses them.
-  posted 2026-05-17 · @damidefi · 328.2K views · concept: Anthropic Skilljar — free AI academy & courses · url: https://x.com/damidefi/status/2056053698674270631
+  posted 2026-05-17 · @damidefi · 328.2K views · concept: agents-as-judges-of-agents — bossman supervisor / self-verification · url: https://x.com/damidefi/status/2056053698674270631
 
 - [Suryansh Tiwari](https://x.com/suryanshti777/status/2056022182560665602) — 2026-05-18: Promotes Anthropic's official claude-code-setup plugin (/plugin install claude-code-setup@claude-plugins-official), which scans a project and recommends hooks, skills, MCP servers, subagents and automations. Important correction attached: a Community Note on the post states the plugin operates in read-only mode — it analyzes and recommends but does not install or set anything up, contradicting the post's claim that it "sets everything up step-by-step for you." Also quotes Nainsi Dwivedi's article on 12 Claude Code setup tricks.
   posted 2026-05-17 · @suryanshti777 · 1.5M views · concept: Claude Code setup & usage · url: https://x.com/suryanshti777/status/2056022182560665602 · links: https://github.com/anthropics/claude-code
@@ -2500,7 +2510,7 @@
   posted 2026-04-13 · @alexfinn · 245.2K views · concept: agent identity files (SOUL.md, CLAUDE.md, persona scaffolds) · url: https://x.com/alexfinn/status/2043719233213980922 · links: https://x.com/garrytan/status/2043581361798500602
 
 - [Tech with Mak](https://x.com/technmak/status/2043683120319520806) — 2026-04-14: Distills three Karpathy critiques of coding agents (wrong assumptions unchecked, overcomplication/bloat, editing code they don't understand) into a drop-in CLAUDE.md with four principles: (1) think before coding / surface ambiguity and push back, (2) simplicity first / no unrequested abstractions, (3) surgical changes / don't touch adjacent code, (4) goal-driven execution / turn tasks into failing tests then loop to green. Practical, copy-paste engineering guardrails.
-  posted 2026-04-13 · @technmak · 190.4K views · concept: Claude Code setup & usage · url: https://x.com/technmak/status/2043683120319520806
+  posted 2026-04-13 · @technmak · 190.4K views · concept: context economy — routing tables beat big context · url: https://x.com/technmak/status/2043683120319520806
 
 - [Noisy](https://x.com/noisyb0y1/status/2043609541477044439) — 2026-04-14: Viral thread (3.4M views) claiming a Google engineer automated 80% of his job with Claude Code and a small .NET app, now working 2-3 hours a day with $28,000 in passive income. The salvageable technical content is Part 1: a CLAUDE.md built from Karpathy's catalogue of common LLM coding failures — over-engineering, ignoring existing patterns, adding unrequested dependencies — turned into explicit rules. Points at github.com/affaan-m/everything-claude-code. Income and automation claims are unverified and shaped for reach; the CLAUDE.md rules are the part worth lifting.
   posted 2026-04-13 · @noisyb0y1 · 3.4M views · concept: Claude Code setup & usage · url: https://x.com/noisyb0y1/status/2043609541477044439 · links: https://github.com/affaan-m/everything-claude-code
@@ -2712,7 +2722,13 @@
 - [curvedinf](https://github.com/curvedinf/dir-assistant) — 2024-06-18: dir-assistant is a pip-installable CLI that recursively indexes the text files in your directory so you can chat with them via a local or API LLM, auto-injecting the most contextually relevant files. It uses CGRAG (Contextually Guided RAG) for file selection, supports interactive and single-prompt modes (including auto file edits + git commits), many local acceleration backends and all major LLM APIs via LiteLLM, and optimizes prompt/context caching (50-90% cache hits).
   @curvedinf · url: https://github.com/curvedinf/dir-assistant
 
-### Dev Practices (464)
+### Dev Practices (466)
+
+- [Alexey Fateev](https://x.com/superalesha/status/2127470598016409981) — 2026-12-01: Alexey Fateev's "I deleted Linux" thread: a 113 KB pure x86-64 assembly OS that boots with no disk, runs a ~2B LLM (MiniCPM5-2B) on bare-metal CPU, and has the model write games like Flappy Bird, Tetris and Arkanoid in raw assembly that the kernel assembles and launches at runtime. This emailed post is the release link — weights, kernel and bootable ISO at huggingface.co/alesha-pro/I-Deleted-Linux-ZeroApp-2B, source at github.com/alesha-pro/llm.asm (both URLs were truncated on the page, so check them). The thread also notes pure SFT failed on held-out prompts (0/32 compiled) and GRPO was needed to get working, self-repairing code.
+  posted 2026-11-30 · @superalesha · 31.3K views · url: https://x.com/superalesha/status/2127470598016409981 · links: https://huggingface.co/alesha-pro/I-Deleted-Linux-ZeroApp-2B https://github.com/alesha-pro/llm.asm
+
+- [Shayne Longpre](https://x.com/shayneredford/status/2127447146282770595) — 2026-12-01: Shayne Longpre shares his first Anthropic Engineering blog post, "Building strong safety evaluations" — a checklist for what makes a safety eval good: domain expertise, secure infrastructure, construct validity, real-world interactions, generalization, rigorous graders, preregistration, and responsible disclosure. Useful as a reference for designing any eval, not only safety ones.
+  posted 2026-11-30 · @shayneredford · 22.3K views · concept: Anthropic Skilljar — free AI academy & courses · url: https://x.com/shayneredford/status/2127447146282770595
 
 - [ClaudeDevs](https://x.com/claudedevs/status/2122457608963395586) — 2026-11-17: ClaudeDevs shares the claude.dev post "How the Claude Code team thinks about verification" by Addy Osmani (claude.dev/blog/how-the-claude-code-team-thinks-about-verification): with ~90% of the team's code written and reviewed by Claude, verification loops are what let them run many agents in parallel, and the three tests worth investing in are end-to-end, property (fast-check, Hypothesis, proptest) and differential tests. Concrete practices to borrow: a `verify` skill in .claude/skills/ that smoke-tests the running app, escalation to a human after three failed fix rounds, a 39-item reliability checklist triggered from the diff, one tuned reviewer driven by a REVIEW.md read from the base branch so a change can't edit its own checks, commit gates rolled out in observe mode before enforce, and evals of the reviewer built from past incidents and reverts. Misses become rules, flaky tests get root-caused or deleted, and rule files are pruned on a routine.
   posted 2026-11-16 · @claudedevs · 1.2M views · concept: Claude Code setup & usage · url: https://x.com/claudedevs/status/2122457608963395586 · links: https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification
@@ -3711,7 +3727,7 @@
   posted 2026-04-13 · @akshay_pachaar · 629.8K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/akshay_pachaar/status/2043745099792953508 · links: https://github.com/topoteretes/cognee
 
 - [Tech with Mak](https://x.com/technmak/status/2043683120319520806) — 2026-04-14: Distills three Karpathy critiques of coding agents (wrong assumptions unchecked, overcomplication/bloat, editing code they don't understand) into a drop-in CLAUDE.md with four principles: (1) think before coding / surface ambiguity and push back, (2) simplicity first / no unrequested abstractions, (3) surgical changes / don't touch adjacent code, (4) goal-driven execution / turn tasks into failing tests then loop to green. Practical, copy-paste engineering guardrails.
-  posted 2026-04-13 · @technmak · 190.4K views · concept: Claude Code setup & usage · url: https://x.com/technmak/status/2043683120319520806
+  posted 2026-04-13 · @technmak · 190.4K views · concept: context economy — routing tables beat big context · url: https://x.com/technmak/status/2043683120319520806
 
 - [Vaishnavi](https://x.com/_vmlops/status/2043624154646409708) — 2026-04-14: Google open-sourced Magika (github.com/google/magika), the ML file-type detector it runs internally across Gmail, Drive, and Safe Browsing at hundreds of billions of files per week. It identifies true content type regardless of extension — catching malware renamed to resume.pdf or a script disguised as an image — trained on 100M files across 200+ content types at ~99% accuracy and ~5ms per file, installable via pip. All-caps packaging on a genuinely battle-tested security utility.
   posted 2026-04-13 · @_vmlops · 512.8K views · concept: document parsing & extraction tooling · url: https://x.com/_vmlops/status/2043624154646409708 · links: https://github.com/google/magika
@@ -4475,7 +4491,7 @@
   posted 2026-05-12 · @nurijanian · 8,514 views · concept: founder philosophy & life-design essays · url: https://x.com/nurijanian/status/2054216035503587396
 
 - [コムテ (Komte)](https://x.com/commte/status/2054136870016356408) — 2026-05-13: Japanese-language post noting Google shipped an official Agent Skills repository — github.com/google/skills — with 13 published skills for Google products and technologies, conforming to the Agent Skills standard and supported across Claude Code, Antigravity, Gemini CLI, Cursor and GitHub Copilot. Direct evidence of the skills format becoming cross-vendor rather than Anthropic-specific.
-  posted 2026-05-12 · @commte · 488.3K views · concept: context economy — routing tables beat big context · url: https://x.com/commte/status/2054136870016356408 · links: https://github.com/google/skills
+  posted 2026-05-12 · @commte · 488.3K views · concept: Anthropic Skilljar — free AI academy & courses · url: https://x.com/commte/status/2054136870016356408 · links: https://github.com/google/skills
 
 - [Garry Tan](https://x.com/garrytan/status/2053538847795880414) — 2026-05-11: Garry Tan relays Finbarr's "code as memory" framing: you work with an agent non-deterministically to figure out how to execute a task, it researches and writes a script the first time, and every future time it faces the same task it just executes the script immediately. Quotes his own earlier article "How to really stop your agents from making the same mistakes", which argues LangChain has raised $160M over three years at a billion-dollar valuation and LangSmith's trajectory evals and trace-to-dataset pipelines are genuinely sophisticated — but that scripts-as-memory is the cheaper mechanism.
   posted 2026-05-10 · @garrytan · 88.5K views · concept: applied decision-model routing — gating agents with Jev · url: https://x.com/garrytan/status/2053538847795880414
@@ -5044,7 +5060,7 @@
   posted 2026-05-18 · @aakashgupta · 17.5K views · concept: agent identity files (SOUL.md, CLAUDE.md, persona scaffolds) · url: https://x.com/aakashgupta/status/2056405221908394406
 
 - [Dami-Defi](https://x.com/damidefi/status/2056053698674270631) — 2026-05-19: Endorses the author's own article on feeding all 12 of MIT's free graduate-level AI textbooks — written by researchers who built the field — into Claude and using them to rebuild an entire research system. The underused-free-resource angle is the substance: the books exist, are free, and almost nobody uses them.
-  posted 2026-05-17 · @damidefi · 328.2K views · concept: Anthropic Skilljar — free AI academy & courses · url: https://x.com/damidefi/status/2056053698674270631
+  posted 2026-05-17 · @damidefi · 328.2K views · concept: agents-as-judges-of-agents — bossman supervisor / self-verification · url: https://x.com/damidefi/status/2056053698674270631
 
 - [Jaynit Makwana](https://x.com/jaynitmakwana/status/2055594459426070640) — 2026-05-18: Turns Barbara Oakley's learning science into 10 Claude prompts. The framing: Oakley repeatedly failed math, reverse-engineered how learning works, became a professor of engineering, and built "Learning How to Learn" — taken by 3 million people. Her core claims are that most study advice is wrong, rereading doesn't work, highlighting is useless, and intuitions about learning are unreliable. You describe what you're trying to learn and the prompts apply the method.
   posted 2026-05-16 · @jaynitmakwana · 174.3K views · concept: thinking tools & problem-solving method · url: https://x.com/jaynitmakwana/status/2055594459426070640
@@ -5119,7 +5135,7 @@
   posted 2026-04-13 · @alexfinn · 245.2K views · concept: agent identity files (SOUL.md, CLAUDE.md, persona scaffolds) · url: https://x.com/alexfinn/status/2043719233213980922 · links: https://x.com/garrytan/status/2043581361798500602
 
 - [Tech with Mak](https://x.com/technmak/status/2043683120319520806) — 2026-04-14: Distills three Karpathy critiques of coding agents (wrong assumptions unchecked, overcomplication/bloat, editing code they don't understand) into a drop-in CLAUDE.md with four principles: (1) think before coding / surface ambiguity and push back, (2) simplicity first / no unrequested abstractions, (3) surgical changes / don't touch adjacent code, (4) goal-driven execution / turn tasks into failing tests then loop to green. Practical, copy-paste engineering guardrails.
-  posted 2026-04-13 · @technmak · 190.4K views · concept: Claude Code setup & usage · url: https://x.com/technmak/status/2043683120319520806
+  posted 2026-04-13 · @technmak · 190.4K views · concept: context economy — routing tables beat big context · url: https://x.com/technmak/status/2043683120319520806
 
 - [Garry Tan](https://x.com/garrytan/status/2043581361798500602) — 2026-04-13: Garry Tan shares a new entry for his agent's SOUL.md, posted as an image. The text was transcribed by Alex Finn in a widely-shared follow-up: the marginal cost of completeness is near zero with AI, so do the whole thing — with tests, with documentation — never offer to table something when the permanent fix is within reach, and never leave a dangling thread. At 498K views this became one of the more copied agent-instruction snippets of the period; see the Alex Finn post in this collection for the full text.
   posted 2026-04-13 · @garrytan · 498.1K views · concept: agents-as-judges-of-agents — bossman supervisor / self-verification · url: https://x.com/garrytan/status/2043581361798500602
@@ -5241,7 +5257,16 @@
 - [Tom Dörr](https://github.com/tom-doerr/dotfiles/blob/master/instruction.md) — 2025-01-04: Tom Dörr's AI-coding-agent instruction file (an AGENTS.md-style rules doc): single-letter command aliases (c=continue, rc=reduce complexity, acp=add/commit/push, t=add tests), strict engineering rules (no fallbacks, don't swallow exceptions, TDD with many asserts, uv over pip, work on git branches, keep complexity low, don't weaken the linter), and ready-to-paste DSPy optimizer snippets (BootstrapFewShotWithRandomSearch, MIPROv2, SIMBA).
   @tom-doerr · concept: agent identity files (SOUL.md, CLAUDE.md, persona scaffolds) · url: https://github.com/tom-doerr/dotfiles/blob/master/instruction.md
 
-### Research (288)
+### Research (291)
+
+- [Alexey Fateev](https://x.com/superalesha/status/2127470598016409981) — 2026-12-01: Alexey Fateev's "I deleted Linux" thread: a 113 KB pure x86-64 assembly OS that boots with no disk, runs a ~2B LLM (MiniCPM5-2B) on bare-metal CPU, and has the model write games like Flappy Bird, Tetris and Arkanoid in raw assembly that the kernel assembles and launches at runtime. This emailed post is the release link — weights, kernel and bootable ISO at huggingface.co/alesha-pro/I-Deleted-Linux-ZeroApp-2B, source at github.com/alesha-pro/llm.asm (both URLs were truncated on the page, so check them). The thread also notes pure SFT failed on held-out prompts (0/32 compiled) and GRPO was needed to get working, self-repairing code.
+  posted 2026-11-30 · @superalesha · 31.3K views · url: https://x.com/superalesha/status/2127470598016409981 · links: https://huggingface.co/alesha-pro/I-Deleted-Linux-ZeroApp-2B https://github.com/alesha-pro/llm.asm
+
+- [Shayne Longpre](https://x.com/shayneredford/status/2127447146282770595) — 2026-12-01: Shayne Longpre shares his first Anthropic Engineering blog post, "Building strong safety evaluations" — a checklist for what makes a safety eval good: domain expertise, secure infrastructure, construct validity, real-world interactions, generalization, rigorous graders, preregistration, and responsible disclosure. Useful as a reference for designing any eval, not only safety ones.
+  posted 2026-11-30 · @shayneredford · 22.3K views · concept: Anthropic Skilljar — free AI academy & courses · url: https://x.com/shayneredford/status/2127447146282770595
+
+- [Al Smallwood](https://x.com/smallwoodal_/status/2127388692222193959) — 2026-12-01: X Article from Al Smallwood (Primer) on a working paper, Discovering Hidden Company Relationships in Latent Space (primerapp.com/blog/discovering-hidden-company-relationships-in-latent-space/): instead of asking an LLM to list company peers in text, they train one small layer on a frozen Qwen2.5-3B's internal representations of earnings calls so companies sit close when management language and revenue surprises move together. Across 441 companies the latent map surfaced non-obvious cross-sector links that kept an out-of-sample earnings signal in 2025-26 where Opus 5.5's own cross-sector lists did not. The author frames it as discovery (latent space) followed by verification (analysts and deep-research agents) — a pattern that carries beyond finance to any embed-then-verify system.
+  posted 2026-11-30 · @smallwoodal_ · 19.8K views · concept: prediction-market & crypto trading bots · url: https://x.com/smallwoodal_/status/2127388692222193959 · links: https://www.primerapp.com/blog/discovering-hidden-company-relationships-in-latent-space https://www.primerapp.com/blog/improving-forecasting-with-language-models https://www.primerapp.com/blog/identifying-regime-shifts-with-language-models https://www.primerapp.com/blog/mosaic-theory-at-scale
 
 - [Viv](https://x.com/vtrivedy10/status/2122089550529151126) — 2026-11-16: Viv (LangChain) on an easy win for eval-building: agents design far more reliable evals and benchmarks when seeded with examples of good and bad eval design (Terminal Bench, HLE, Harvey LAB, internal evals) rather than starting from scratch, and his team embeds liked examples into skills as concrete references. In replies he gives worked examples: a Terminal Bench task with tight goal/files/constraints instructions (hub.harborframework.com/tasks/terminal-bench/photonic-waveguide-routing) versus the long, fluffy, strategy-leaking instructions agents write unaided, and a Frontier SWE autoresearch task (frontierswe.com/tasks/optimizer-design-v2) showing compute budgets, repeated runs in a separate verifier container to beat noise, and anti-tampering. He also flags model-judged verifiers over brittle string matches, harnesses that force the behaviour under test, and warns about overfitting to existing evals.
   posted 2026-11-15 · @vtrivedy10 · 8,645 views · concept: applied decision-model routing — gating agents with Jev · url: https://x.com/vtrivedy10/status/2122089550529151126 · links: https://x.com/vtrivedy10/status/2122098232314794088 https://x.com/vtrivedy10/status/2122099839525671086 https://hub.harborframework.com/tasks/terminal-bench/photonic-waveguide-routing/latest/files/instruction.md https://frontierswe.com/tasks/optimizer-design-v2
@@ -5757,7 +5782,7 @@
   posted 2026-05-18 · @pauliusztin_ · 29.7K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/pauliusztin_/status/2056272402414211175 · links: http://decodingai.com
 
 - [Dami-Defi](https://x.com/damidefi/status/2056053698674270631) — 2026-05-19: Endorses the author's own article on feeding all 12 of MIT's free graduate-level AI textbooks — written by researchers who built the field — into Claude and using them to rebuild an entire research system. The underused-free-resource angle is the substance: the books exist, are free, and almost nobody uses them.
-  posted 2026-05-17 · @damidefi · 328.2K views · concept: Anthropic Skilljar — free AI academy & courses · url: https://x.com/damidefi/status/2056053698674270631
+  posted 2026-05-17 · @damidefi · 328.2K views · concept: agents-as-judges-of-agents — bossman supervisor / self-verification · url: https://x.com/damidefi/status/2056053698674270631
 
 - [Yifeng He, Ethan Wang, Jicheng Wang, Xuanxin Ouyang, Hao Chen](https://arxiv.org/abs/2605.20473) — 2026-05-19: DiffCodeGen, a test-time scaling method for code generation that needs no existing tests and no extra LLM inference for candidate selection. It samples diverse code candidates via varied prompting/sampling strategies, uses coverage-guided fuzzing to synthesize inputs, executes all candidates to capture their dynamic behavior, clusters them by behavioral similarity, and returns the medoid of the largest cluster. This sidesteps prior methods' reliance on unavailable public test cases or heavy LLM inference. Authors: Yifeng He, Ethan Wang, Jicheng Wang, Xuanxin Ouyang, Hao Chen (arxiv.org/abs/2605.20473).
   concept: applied decision-model routing — gating agents with Jev · url: https://arxiv.org/abs/2605.20473
@@ -6107,7 +6132,13 @@
 - [Santiago](https://x.com/svpino/status/1800151091461652740) — 2024-06-11: A 15-part thread giving an intuitive explanation of matrix multiplication as the crucial idea underlying modern machine learning.
   posted 2024-06-10 · @svpino · 1M views · url: https://x.com/svpino/status/1800151091461652740
 
-### Industry (165)
+### Industry (167)
+
+- [Claude](https://x.com/claudeai/status/2127510153205608636) — 2026-12-01: Anthropic announced Claude Projects in beta for Team and Enterprise plans: hand Claude a large job (an RFP response, a code migration) and it splits the work into threads that run in parallel and keep working after you close your laptop. It starts from a single conversation in Claude Code; org admins decide whether it's enabled, and it's also in beta for select Pro/Max users in cloud sessions.
+  posted 2026-11-30 · @claudeai · 1M views · concept: managing agent teams · url: https://x.com/claudeai/status/2127510153205608636
+
+- [Al Smallwood](https://x.com/smallwoodal_/status/2127388692222193959) — 2026-12-01: X Article from Al Smallwood (Primer) on a working paper, Discovering Hidden Company Relationships in Latent Space (primerapp.com/blog/discovering-hidden-company-relationships-in-latent-space/): instead of asking an LLM to list company peers in text, they train one small layer on a frozen Qwen2.5-3B's internal representations of earnings calls so companies sit close when management language and revenue surprises move together. Across 441 companies the latent map surfaced non-obvious cross-sector links that kept an out-of-sample earnings signal in 2025-26 where Opus 5.5's own cross-sector lists did not. The author frames it as discovery (latent space) followed by verification (analysts and deep-research agents) — a pattern that carries beyond finance to any embed-then-verify system.
+  posted 2026-11-30 · @smallwoodal_ · 19.8K views · concept: prediction-market & crypto trading bots · url: https://x.com/smallwoodal_/status/2127388692222193959 · links: https://www.primerapp.com/blog/discovering-hidden-company-relationships-in-latent-space https://www.primerapp.com/blog/improving-forecasting-with-language-models https://www.primerapp.com/blog/identifying-regime-shifts-with-language-models https://www.primerapp.com/blog/mosaic-theory-at-scale
 
 - [Steve Yegge](https://x.com/steve_yegge/status/2121671447810888185) — 2026-11-16: Steve Yegge distills three hot takes from his two conference talks on software factories: (1) slow down and pace AI output to human speeds, since his agents have overwhelmed players, his accountant, his merge queue and his machines; (2) you probably don't need a software factory, they are bespoke, upkeep-heavy 'garbage mountains' (he burned down five), so build rather than buy and only if you really need one; (3) next year brings personal chief-of-staff agents and agent entourages that people bring to work, with human/agent office drama and negotiation protocols to follow.
   posted 2026-11-14 · @steve_yegge · 318.4K views · concept: elite-skill masterclass content · url: https://x.com/steve_yegge/status/2121671447810888185
@@ -6422,7 +6453,7 @@
   posted 2026-05-12 · @datachaz · 192.3K views · concept: founder philosophy & life-design essays · url: https://x.com/datachaz/status/2054225085100151163
 
 - [コムテ (Komte)](https://x.com/commte/status/2054136870016356408) — 2026-05-13: Japanese-language post noting Google shipped an official Agent Skills repository — github.com/google/skills — with 13 published skills for Google products and technologies, conforming to the Agent Skills standard and supported across Claude Code, Antigravity, Gemini CLI, Cursor and GitHub Copilot. Direct evidence of the skills format becoming cross-vendor rather than Anthropic-specific.
-  posted 2026-05-12 · @commte · 488.3K views · concept: context economy — routing tables beat big context · url: https://x.com/commte/status/2054136870016356408 · links: https://github.com/google/skills
+  posted 2026-05-12 · @commte · 488.3K views · concept: Anthropic Skilljar — free AI academy & courses · url: https://x.com/commte/status/2054136870016356408 · links: https://github.com/google/skills
 
 - [Muhammad Ayan](https://x.com/socialwithaayan/status/2053875867487777175) — 2026-05-12: All-caps announcement that Anthropic open-sourced a suite of finance agents on GitHub (19.8K stars, Apache-2) covering DCF and LBO models, equity research reports, merger analysis and KYC checks, connecting Claude to Bloomberg, FactSet, S&P Global, Morningstar and PitchBook. Claims the agents build real Excel models with live formulas and sensitivity tables, draft CIMs, IC memos, earnings reports and buyer lists, and run PE due diligence, GL reconciliation and NAV tie-outs — installable as a one-line Claude Code plugin. Packaging is engagement-farmed; the underlying plugin release is real and worth checking against Anthropic's own repo.
   posted 2026-05-11 · @socialwithaayan · 152.5K views · concept: managing agent teams · url: https://x.com/socialwithaayan/status/2053875867487777175
@@ -7059,7 +7090,10 @@
 - [Sarah Cone](https://x.com/sarah_cone/status/1847322215907545129) — 2024-10-19: Points to a superengineer.net blog post as a good summary of Elon Musk's 5-step design/engineering method (DFX).
   posted 2024-10-18 · @sarah_cone · 11.4K views · concept: founder philosophy & life-design essays · url: https://x.com/sarah_cone/status/1847322215907545129 · links: https://superengineer.net/blog/dfx-elon-musk-design-method
 
-### Adjacent (57)
+### Adjacent (58)
+
+- [Al Smallwood](https://x.com/smallwoodal_/status/2127388692222193959) — 2026-12-01: X Article from Al Smallwood (Primer) on a working paper, Discovering Hidden Company Relationships in Latent Space (primerapp.com/blog/discovering-hidden-company-relationships-in-latent-space/): instead of asking an LLM to list company peers in text, they train one small layer on a frozen Qwen2.5-3B's internal representations of earnings calls so companies sit close when management language and revenue surprises move together. Across 441 companies the latent map surfaced non-obvious cross-sector links that kept an out-of-sample earnings signal in 2025-26 where Opus 5.5's own cross-sector lists did not. The author frames it as discovery (latent space) followed by verification (analysts and deep-research agents) — a pattern that carries beyond finance to any embed-then-verify system.
+  posted 2026-11-30 · @smallwoodal_ · 19.8K views · concept: prediction-market & crypto trading bots · url: https://x.com/smallwoodal_/status/2127388692222193959 · links: https://www.primerapp.com/blog/discovering-hidden-company-relationships-in-latent-space https://www.primerapp.com/blog/improving-forecasting-with-language-models https://www.primerapp.com/blog/identifying-regime-shifts-with-language-models https://www.primerapp.com/blog/mosaic-theory-at-scale
 
 - [Lee Hebel](https://x.com/lee_hebel/status/2124907706695966726) — 2026-11-24: Lee Hebel condenses a viral Gemini-generated answer (shared by @PromptLLM) into a one-page "Memory Reconsolidation Protocol": instead of extinction-style habit building that only suppresses an old emotional reaction, reactivate the visceral trigger, introduce a felt prediction error that contradicts it, hold both in awareness, and repeat within the ~4-6 hour reconsolidation window (citing Karim Nader's 2000 work) before verifying against the original trigger. A compact behavior-change reference for procrastination loops, social hesitation and stress responses; the mechanism is real research but the confident step-by-step packaging is LLM-authored, and one replier notes it resembles exposure therapy.
   posted 2026-11-23 · @lee_hebel · 169.3K views · concept: mindset & self-motivation — imagination, self-talk, inner drive · url: https://x.com/lee_hebel/status/2124907706695966726
@@ -7936,6 +7970,24 @@
 
 ---
 ## Full Chronological List
+
+### Dec 2026
+
+- **2026-12-01** | [Claude](https://x.com/claudeai/status/2127510153205608636) | claude-code, agent-design, industry
+  Anthropic announced Claude Projects in beta for Team and Enterprise plans: hand Claude a large job (an RFP response, a code migration) and it splits the work into threads that run in parallel and keep working after you close your laptop. It starts from a single conversation in Claude Code; org admins decide whether it's enabled, and it's also in beta for select Pro/Max users in cloud sessions.
+  posted 2026-11-30 · @claudeai · 1M views · concept: managing agent teams · url: https://x.com/claudeai/status/2127510153205608636
+
+- **2026-12-01** | [Alexey Fateev](https://x.com/superalesha/status/2127470598016409981) | research, dev-practices
+  Alexey Fateev's "I deleted Linux" thread: a 113 KB pure x86-64 assembly OS that boots with no disk, runs a ~2B LLM (MiniCPM5-2B) on bare-metal CPU, and has the model write games like Flappy Bird, Tetris and Arkanoid in raw assembly that the kernel assembles and launches at runtime. This emailed post is the release link — weights, kernel and bootable ISO at huggingface.co/alesha-pro/I-Deleted-Linux-ZeroApp-2B, source at github.com/alesha-pro/llm.asm (both URLs were truncated on the page, so check them). The thread also notes pure SFT failed on held-out prompts (0/32 compiled) and GRPO was needed to get working, self-repairing code.
+  posted 2026-11-30 · @superalesha · 31.3K views · url: https://x.com/superalesha/status/2127470598016409981 · links: https://huggingface.co/alesha-pro/I-Deleted-Linux-ZeroApp-2B https://github.com/alesha-pro/llm.asm
+
+- **2026-12-01** | [Shayne Longpre](https://x.com/shayneredford/status/2127447146282770595) | research, dev-practices
+  Shayne Longpre shares his first Anthropic Engineering blog post, "Building strong safety evaluations" — a checklist for what makes a safety eval good: domain expertise, secure infrastructure, construct validity, real-world interactions, generalization, rigorous graders, preregistration, and responsible disclosure. Useful as a reference for designing any eval, not only safety ones.
+  posted 2026-11-30 · @shayneredford · 22.3K views · concept: Anthropic Skilljar — free AI academy & courses · url: https://x.com/shayneredford/status/2127447146282770595
+
+- **2026-12-01** | [Al Smallwood](https://x.com/smallwoodal_/status/2127388692222193959) | research, industry, adjacent
+  X Article from Al Smallwood (Primer) on a working paper, Discovering Hidden Company Relationships in Latent Space (primerapp.com/blog/discovering-hidden-company-relationships-in-latent-space/): instead of asking an LLM to list company peers in text, they train one small layer on a frozen Qwen2.5-3B's internal representations of earnings calls so companies sit close when management language and revenue surprises move together. Across 441 companies the latent map surfaced non-obvious cross-sector links that kept an out-of-sample earnings signal in 2025-26 where Opus 5.5's own cross-sector lists did not. The author frames it as discovery (latent space) followed by verification (analysts and deep-research agents) — a pattern that carries beyond finance to any embed-then-verify system.
+  posted 2026-11-30 · @smallwoodal_ · 19.8K views · concept: prediction-market & crypto trading bots · url: https://x.com/smallwoodal_/status/2127388692222193959 · links: https://www.primerapp.com/blog/discovering-hidden-company-relationships-in-latent-space https://www.primerapp.com/blog/improving-forecasting-with-language-models https://www.primerapp.com/blog/identifying-regime-shifts-with-language-models https://www.primerapp.com/blog/mosaic-theory-at-scale
 
 ### Nov 2026
 
@@ -10069,7 +10121,7 @@
 
 - **2026-05-19** | [Dami-Defi](https://x.com/damidefi/status/2056053698674270631) | claude-code, prompting, research
   Endorses the author's own article on feeding all 12 of MIT's free graduate-level AI textbooks — written by researchers who built the field — into Claude and using them to rebuild an entire research system. The underused-free-resource angle is the substance: the books exist, are free, and almost nobody uses them.
-  posted 2026-05-17 · @damidefi · 328.2K views · concept: Anthropic Skilljar — free AI academy & courses · url: https://x.com/damidefi/status/2056053698674270631
+  posted 2026-05-17 · @damidefi · 328.2K views · concept: agents-as-judges-of-agents — bossman supervisor / self-verification · url: https://x.com/damidefi/status/2056053698674270631
 
 - **2026-05-19** | [Yifeng He, Ethan Wang, Jicheng Wang, Xuanxin Ouyang, Hao Chen](https://arxiv.org/abs/2605.20473) | research, dev-practices
   DiffCodeGen, a test-time scaling method for code generation that needs no existing tests and no extra LLM inference for candidate selection. It samples diverse code candidates via varied prompting/sampling strategies, uses coverage-guided fuzzing to synthesize inputs, executes all candidates to capture their dynamic behavior, clusters them by behavioral similarity, and returns the medoid of the largest cluster. This sidesteps prior methods' reliance on unavailable public test cases or heavy LLM inference. Authors: Yifeng He, Ethan Wang, Jicheng Wang, Xuanxin Ouyang, Hao Chen (arxiv.org/abs/2605.20473).
@@ -10277,7 +10329,7 @@
 
 - **2026-05-13** | [コムテ (Komte)](https://x.com/commte/status/2054136870016356408) | industry, skills-mcp
   Japanese-language post noting Google shipped an official Agent Skills repository — github.com/google/skills — with 13 published skills for Google products and technologies, conforming to the Agent Skills standard and supported across Claude Code, Antigravity, Gemini CLI, Cursor and GitHub Copilot. Direct evidence of the skills format becoming cross-vendor rather than Anthropic-specific.
-  posted 2026-05-12 · @commte · 488.3K views · concept: context economy — routing tables beat big context · url: https://x.com/commte/status/2054136870016356408 · links: https://github.com/google/skills
+  posted 2026-05-12 · @commte · 488.3K views · concept: Anthropic Skilljar — free AI academy & courses · url: https://x.com/commte/status/2054136870016356408 · links: https://github.com/google/skills
 
 - **2026-05-12** | [Ronin](https://x.com/deronin_/status/2054255152555545079) | claude-code, dev-practices, prompting
   Ten specific token-waste patterns senior AI engineers reportedly stopped doing, opening on a Karpathy quote that 90% of an AI coding bill pays for context you didn't need to send: auto-context loading 50 files for a 30-line fix ($1.20/turn, ~80% input waste); running Opus on lint, format and rename work that Haiku handles at 1/30th the cost; tool-call loops that re-send the full repo on every retry (5x context cost per agentic flow, 30-50% of the bill on its own); and defaulting to Sonnet when Kimi 2.6 matches it on most coding tasks at a sixth the price. Quotes the author's guide claiming a personal drop from $4,200 to $312/month via routing, prompt caching and five fixed leaks.
@@ -10563,7 +10615,7 @@
 
 - **2026-04-23** | [Mario Zechner](https://x.com/badlogicgames/status/2047055760236916759) | agent-design
   Mario Zechner: 'recommended reading.' Quote-tweets @walden_yan's 'Multi-Agents: What's Actually Working' — a 10-months-later follow-up to his earlier 'Don't Build Multi-Agents' essay. The two-essay arc is worth reading together: an evolving view from a thoughtful critic of multi-agent overreach.
-  posted 2026-04-22 · @badlogicgames · 169.5K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/badlogicgames/status/2047055760236916759
+  posted 2026-04-22 · @badlogicgames · 169.5K views · concept: Anthropic Skilljar — free AI academy & courses · url: https://x.com/badlogicgames/status/2047055760236916759
 
 - **2026-04-23** | [Vida](https://x.com/vida_agent/status/2047007924279767332) | agent-design, skills-mcp
   Vida open-sourced OpenChronicle (github.com/Einsia/OpenChronicle) — a local-first memory layer for tool-capable LLMs and agents, framed as a free alternative to OpenAI Chronicle's $100/mo paywall. Fits the agent-memory infrastructure concept thread.
@@ -10807,7 +10859,7 @@
 
 - **2026-04-14** | [Tech with Mak](https://x.com/technmak/status/2043683120319520806) | claude-code, dev-practices, prompting
   Distills three Karpathy critiques of coding agents (wrong assumptions unchecked, overcomplication/bloat, editing code they don't understand) into a drop-in CLAUDE.md with four principles: (1) think before coding / surface ambiguity and push back, (2) simplicity first / no unrequested abstractions, (3) surgical changes / don't touch adjacent code, (4) goal-driven execution / turn tasks into failing tests then loop to green. Practical, copy-paste engineering guardrails.
-  posted 2026-04-13 · @technmak · 190.4K views · concept: Claude Code setup & usage · url: https://x.com/technmak/status/2043683120319520806
+  posted 2026-04-13 · @technmak · 190.4K views · concept: context economy — routing tables beat big context · url: https://x.com/technmak/status/2043683120319520806
 
 - **2026-04-14** | [Lorenzo Rondan](https://x.com/lorenrd/status/2043677918262395235) | agent-design
   Highlights Viv (@Vtrivedy10)'s diagram/mental-model of an agent harness — memory, context fragments, and the search 'bitter lesson' — calling it one of the best harness diagrams around. Pointer into the harness-design discourse.

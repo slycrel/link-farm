@@ -1,5 +1,123 @@
 [
   {
+    "date": "2026-12-01",
+    "author": "Claude",
+    "handle": "@claudeai",
+    "subject": "Post by Claude on X",
+    "url": "https://x.com/claudeai/status/2127510153205608636",
+    "summary": "Anthropic announced Claude Projects in beta for Team and Enterprise plans: hand Claude a large job (an RFP response, a code migration) and it splits the work into threads that run in parallel and keep working after you close your laptop. It starts from a single conversation in Claude Code; org admins decide whether it's enabled, and it's also in beta for select Pro/Max users in cloud sessions.",
+    "topics": [
+      "claude-code",
+      "agent-design",
+      "industry"
+    ],
+    "audience": [
+      "me",
+      "dev-team",
+      "leadership"
+    ],
+    "priority": "now",
+    "sourceType": "tweet",
+    "views": "1M",
+    "notes": "",
+    "enriched": true,
+    "content": "Projects are now in beta on Team and Enterprise plans.\n\nGive Claude a large job, like answering an RFP or a code migration, and it splits the work into threads and runs them in parallel.\n\nProjects now run from one conversation, starting in Claude Code. You describe what needs doing, and Claude directs parallel threads that keep working after you close your laptop.\n\nIn beta today for select Pro and Max users in cloud sessions; coming to all Claude users soon.\n\nAdmins decide whether it's on for their organization.\n\nRead more: [link card: Claude projects now in beta on Team and Enterprise plans]",
+    "posted_at": "2026-11-30T21:08:42",
+    "concept": "managing agent teams",
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
+    "date": "2026-12-01",
+    "author": "Alexey Fateev",
+    "handle": "@superalesha",
+    "subject": "Post by Alexey Fateev on X",
+    "url": "https://x.com/superalesha/status/2127470598016409981",
+    "summary": "Alexey Fateev's \"I deleted Linux\" thread: a 113 KB pure x86-64 assembly OS that boots with no disk, runs a ~2B LLM (MiniCPM5-2B) on bare-metal CPU, and has the model write games like Flappy Bird, Tetris and Arkanoid in raw assembly that the kernel assembles and launches at runtime. This emailed post is the release link — weights, kernel and bootable ISO at huggingface.co/alesha-pro/I-Deleted-Linux-ZeroApp-2B, source at github.com/alesha-pro/llm.asm (both URLs were truncated on the page, so check them). The thread also notes pure SFT failed on held-out prompts (0/32 compiled) and GRPO was needed to get working, self-repairing code.",
+    "topics": [
+      "research",
+      "dev-practices"
+    ],
+    "audience": [
+      "me"
+    ],
+    "priority": "long-term",
+    "sourceType": "tweet",
+    "views": "31.3K",
+    "notes": "",
+    "enriched": true,
+    "content": "Model weights (BF16, Q8_0 GGUF, bare-metal NVDIMM .zappm), the 113 KB pure NASM kernel, and the 12 MB bootable GRUB2 ISO are all up on Hugging Face:\n\nhuggingface.co/alesha-pro/I-Deleted-Linux-ZeroApp-2B…\n\nPure NASM OS source code:\n\ngithub.com/alesha-pro/llm.asm…\n\n[thread root, truncated on page] I deleted Linux AND every app on the OS. My 113 KB pure x86-64 assembly OS boots with 0 GB of disk, runs a 2.5B LLM on bare-metal CPU, writes Flappy Bird in raw x86-64 assembly, assembles it at runtime, and launches it live when you prompt \"flappy bird\".\n\nNo Linux, no Windows, no…\n\ntetris\n\nMiniCPM5-2B streams 2,524 tokens of compact x86-64 assembly into the Ring-0 assembler, emits 328 instructions (1,366 bytes of machine code), and drops a playable 10-column Tetris board straight into Ring 3.\n\narkanoid\n\n1,243 tokens of generated assembly, 177 instructions, 755 bytes of machine code. 5 neon brick rows, collision physics, paddle steering on arrows, all compiled on the fly inside a 113 KB assembly kernel.\n\n[truncated on page] How we trained a 2B model to write bare-metal x86-64 apps and repair its own CPU faults (on 4x RTX 3090):\n\nPure SFT failed completely on held-out prompts (0/32 compiled) because it got stuck unrolling memory loops until the token ceiling.\n\nRunning 120 steps of GRPO against 16…\n\nHugging Face: model weights, kernel and bootable ISO (link truncated on page)\n\nGitHub: pure NASM OS source (link truncated on page)",
+    "posted_at": "2026-11-30T18:31:31",
+    "links": [
+      "https://huggingface.co/alesha-pro/I-Deleted-Linux-ZeroApp-2B",
+      "https://github.com/alesha-pro/llm.asm"
+    ],
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
+    "date": "2026-12-01",
+    "author": "Shayne Longpre",
+    "handle": "@shayneredford",
+    "subject": "Post by Shayne Longpre on X",
+    "url": "https://x.com/shayneredford/status/2127447146282770595",
+    "summary": "Shayne Longpre shares his first Anthropic Engineering blog post, \"Building strong safety evaluations\" — a checklist for what makes a safety eval good: domain expertise, secure infrastructure, construct validity, real-world interactions, generalization, rigorous graders, preregistration, and responsible disclosure. Useful as a reference for designing any eval, not only safety ones.",
+    "topics": [
+      "research",
+      "dev-practices"
+    ],
+    "audience": [
+      "me",
+      "dev-team"
+    ],
+    "priority": "near-term",
+    "sourceType": "tweet",
+    "views": "22.3K",
+    "notes": "",
+    "enriched": true,
+    "content": "Thrilled to share my first @AnthropicAI Engineering blog post (belatedly)!\n\nHow do you build a good safety eval?\n\nConsiderations: Domain expertise, secure infra, construct validity, real-world interactions, generalization, rigorous graders, preregistration, & responsible disclosure.\n\nAnthropic Engineering blog: Building strong safety evaluations",
+    "posted_at": "2026-11-30T16:58:20",
+    "concept": "Anthropic Skilljar — free AI academy & courses",
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
+    "date": "2026-12-01",
+    "author": "Al Smallwood",
+    "handle": "@smallwoodal_",
+    "subject": "Post by Al Smallwood on X",
+    "url": "https://x.com/smallwoodal_/status/2127388692222193959",
+    "summary": "X Article from Al Smallwood (Primer) on a working paper, Discovering Hidden Company Relationships in Latent Space (primerapp.com/blog/discovering-hidden-company-relationships-in-latent-space/): instead of asking an LLM to list company peers in text, they train one small layer on a frozen Qwen2.5-3B's internal representations of earnings calls so companies sit close when management language and revenue surprises move together. Across 441 companies the latent map surfaced non-obvious cross-sector links that kept an out-of-sample earnings signal in 2025-26 where Opus 5.5's own cross-sector lists did not. The author frames it as discovery (latent space) followed by verification (analysts and deep-research agents) — a pattern that carries beyond finance to any embed-then-verify system.",
+    "topics": [
+      "research",
+      "industry",
+      "adjacent"
+    ],
+    "audience": [
+      "me"
+    ],
+    "priority": "long-term",
+    "sourceType": "tweet",
+    "views": "19.8K",
+    "notes": "",
+    "enriched": true,
+    "content": "Teaching AI the Heuristic Side of Investing\n\nWhy LLMs miss non-obvious links between companies, how working inside their 'latent space' fixes it, and what this means for the future of equity research.\n\nAsk a veteran PM why they made their best call of the last 5 years and the answer rarely sounds like a formulaic, textbook answer.\nYes, they knew the company's direct competitors, customers and suppliers. Every good analyst knows those (and their economic transmission) for the 15-20 stocks they follow closely.\nWhat separates investors who have lived through a few market cycles is something much harder to write down: heuristics.\nPatter recognition built over thousands of meetings and dozens of quarters. The instinct that tells you a medical device distributor is going through the exact same channel-destocking squeeze you saw in semis two years ago.\nNot a single AI tool in finance today touches this part of investing at all.\nIn our new paper, Discovering Hidden Company Relationships in Latent Space, we tested what we think is the first real step towards scaling the heuristic side of investing across thousands of companies.\n\nExplicit mentions and point-blank LLM lists vs. latent cross-sector links\n\nWhy existing AI hits a wall on non-obvious connections between companies\nA great human investor can hold a rich mental map for 20 stocks (maybe more for some), but nobody can hold one for 4,000 stocks which could be roughly 8 million pairs...\nWhen you try to build that map for 1000s of companies autonomously, three obvious approaches break down:\nScraping all 'named' peers, suppliers, customers from public filings: Across 441 US and EU public companies, we scanned every public document through to the end of 2024. Only 0.61% of company pairs ever mentioned each other by name.\nPure quantitative correlation breaks down very easily: as you would expect, correlation ≠ causation and these break down very quickly out of sample.\nAsking a frontier LLM directly for a list of the peers, suppliers, customers: We asked Claude Opus 5.5 point-blank to list every competitor, supplier, customer and supply chain partner for our 441 companies. It was very good at obvious same sector competitors, but on its 1,006 cross-sector supply chain links, the signal completely vanished out of sample.\nWe saw the same failure in our earlier forecasting work (Improving Forecasting with Language Models). When we handed a strong language model structurally similar companies facing a similar situation but there wasn't an understood commercial 'link', the LLM repeatedly dismissed them as indirect.\n\nWhy does this happen?\nThere is a deeper reason that this happens, and it comes down to how language models actually generate answers.\nWhat a language model understands internally is not the same as what it writes out loud. When a model reads and earnings call, its internal layers build a rich picture of the business.\nThe moment you ask the model to answer in text, however, it has to squeeze all of that through a very narrow straw: predicting the next work, one token at a time. Next token generation is trained to product smooth, plausible, well-supported prose that resembles what humans write in reports and articles. That naturally pulls the model toward well understood relationships between companies from its training data. Anything subtle, hard to articulate, or lacking a clean commercial link gets filtered out before a single word has hit the screen.\nIn other words, language models working in text default to what they can neatly defend in a sentence. If there is no textbook sentence connecting Company A to Company B, they look away, even when their internal reading of both transcripts picked up the same underlying dynamics.\n\nThe idea: step one layer beneath the words\nThat gap between what a model represents internally and what it outputs through next-token generation pointed to a simpler approach: stop forcing the model to explain company links in words, and work directly inside its internal map (its latent space) before text generation compresses the nuance away.\nSo we ran a clean test.\nWe took a small, frozen language model (Qwen2.5-3B, released in September 2024) and let it read earnings releases, prepared remarks, and analyst Q&A across 441 companies through the end of 2024. We never asked it to write a peer list. We never gave it a single sector, industry, or country label.\nInstead, we trained one tiny layer on top of its internal readings with a single rule: put two companies close together on the map when both what management is talking about and their quarterly revenue surprises repeatedly move together over time.\nThen we froze the entire map on December 31, 2024, and tested it untouched on 3,154 brand-new quarters in 2025 and 2026.\n\nWhat we found\nEven after we stripped out every obvious peer from the map (every same-sector pair, every company that ever named another on a call, and every competitor or supply-chain link named by Claude Opus 5.5), the latent map still surfaced thousands of non-obvious cross-sector connections across 441 companies.\nWhen we tested those links live on untouched 2025–2026 quarters, two things stood out:\nThe non-obvious links carried a real, statistically significant early earnings signal. When linked peers reported earlier in the quarter, their revenue surprises pointed in the right direction for the upcoming print, nearly matching Opus 5.5's entire list of obvious direct peers while Opus 5.5's own cross-sector links produced no useful signal.\nThe map held up on a multi-year basis. Unlike pure quantitative correlation, which largely scrambles itself once a new period begins, the latent map kept nearly half of each company's closest peers intact from 2022–2024 into 2025–2026. It also placed brand-new, unseen companies onto the map from their call transcripts alone, and naturally ignored unrelated placebo stocks without ever seeing a sector labe\n(All of the detailed tests, baselines, and placebo audits are in the full 6-page working paper linked in comments)\n\nWhat this actually means for equity research?\nThe chart numbers are encouraging, but the real story is not a single earnings-season signal. It's what this unlocks for how equity research gets done.\n1. A first step toward solving the heuristic element of investing\nGood investing has always had two halves.\nThe first half is explicit analysis: building a segment-by-segment model, checking customer contracts, tracking pricing, verifying a thesis line by line. Language models are already getting remarkably good at this half, as we showed in Improving Forecasting with Language Models and Identifying Regime Shifts with Language Models.\nThe second half is heuristic judgment: knowing where to look before the story is obvious. Recognising that something happening in industrial distribution, staffing, or European tech acquirers rhymes with a company sitting three sectors away.\nUntil now, AI has struggled badly with that second half because we kept judging models only by their text output. Next-token generation rewards clean, textbook prose and filters out the subtler parallels that are hard to justify in a single sentence.\nWorking inside latent space flips that around. It gives a language model a way to develop something closer to structured intuition: compressing what management actually says and matching it against what actually happened to the numbers across hundreds of businesses.\n2. Learning deeply across thousands of cases and every sector\nA human analyst has a hard biological cap. Over a twenty-year career, you might cover 100-150 companies deeply and live through three or four genuine regime shifts. Your heuristics are valuable precisely because they are hard-won, and limited precisely because one person can only watch and learn from so many businesses at once.\nA latent map trained across sectors does not have that ceiling.\nIn this first test, the model learned from 441 companies and roughly 2,700 historical quarters across all 11 GICS sectors. That is already enough for it to rediscover real-world groupings without ever being told what sector or country a company belongs to. Scale that same idea across 4,000 global companies, multiple business cycles, and segment-level results, and the model is absorbing tens of thousands of real business episodes across every corner of the market.\nThat is how you start building cross-sector pattern recognition that no single desk can replicate manually.\n3. Why it belongs inside a broader research system, not as a black box\nWe want to be clear-eyed about what this map is not.\nIt does not replace GICS or an analyst's knowledge of direct peers. Inside the same sub-industry, direct competitors still have the strongest read-across. The latent map is for everything outside those walls.\nIt does not replace deep single-company research. On big revenue surprises (more than 10% beats or misses), deep single-company document work still beats a small cross-company model by a wide margin.\nYou cannot blindly dump latent peers into a forecasting prompt. When we tried handing unverified latent peers straight to a forecasting model, it applied the read-across cleanly whenever the link had a clear operating story (like industrial distributor Fastenal pointing to industrial staffing firm ManpowerGroup), and explicitly rejected subtler structural peers as too indirect.\nThat is exactly why we think of this as Stage 00 of a broader research system (what we lay out in Mosaic Theory at Scale).\nThe architecture splits cleanly into two jobs:\nDiscovery (Latent Space): Scan millions of company pairs across every sector and surface the handful of non-obvious companies whose language and fundamentals are moving together.\nVerification (Analysts & Deep Research Agents): Take that shortlist, read the underlying filings and calls, check whether a real economic mechanism explains the link (or whether it is just a broad macro factor), and decide how it fits into a forecast or thesis.\nDiscovery solves the \"where do I even look?\" bottleneck. Verification makes sure you never trade on a plausible story or a hidden macro coincidence.\n\nWhat comes next?\nThis paper is a starting line, not the finished product.\nIf the first wave of AI in equity research was about reading one company faster, we think the next wave is about connecting the dots across all of them, giving analysts and AI systems the kind of cross-sector heuristics that used to take a career to build.\n\nDiscovering Hidden Company Relationships in Latent Space\n\nImproving Forecasting with Language Models\n\nIdentifying Regime Shifts with Language Models\n\nMosaic Theory at Scale",
+    "posted_at": "2026-11-30T13:06:03",
+    "links": [
+      "https://www.primerapp.com/blog/discovering-hidden-company-relationships-in-latent-space",
+      "https://www.primerapp.com/blog/improving-forecasting-with-language-models",
+      "https://www.primerapp.com/blog/identifying-regime-shifts-with-language-models",
+      "https://www.primerapp.com/blog/mosaic-theory-at-scale"
+    ],
+    "concept": "prediction-market & crypto trading bots",
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
     "date": "2026-11-24",
     "author": "Lee Hebel",
     "handle": "@lee_hebel",
@@ -15128,7 +15246,7 @@
     "enriched": true,
     "content": "Life after discovering MIT put a world class AI education online for free. This is what happens when you actually feed all 12 into Claude. A completely rebuilt research system.\n\nX Article (Apr 29): \"I Fed 12 Free MIT AI Textbooks Into Claude. It Rebuilt My Entire Research System.\" MIT published 12 graduate-level AI textbooks written by the researchers who built the field. Every one is free. Almost nobody is using them. I downloaded all 12 books and fed them into a Claude...",
     "posted_at": "2026-05-17T16:46:16",
-    "concept": "Anthropic Skilljar — free AI academy & courses",
+    "concept": "agents-as-judges-of-agents — bossman supervisor / self-verification",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 2
@@ -16606,7 +16724,7 @@
     "links": [
       "https://github.com/google/skills"
     ],
-    "concept": "context economy — routing tables beat big context",
+    "concept": "Anthropic Skilljar — free AI academy & courses",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 2
@@ -18600,7 +18718,7 @@
     "enriched": true,
     "content": "recommended reading. QT @walden_yan: Multi-Agents: What's Actually Working — 10 months ago, I wrote Don't Build Multi-Agents, arguing that most people shouldn't try to build multi-agent systems [1]. Parallel agents make implicit choices about style, edge cases, and code...",
     "posted_at": "2026-04-22T20:51:40",
-    "concept": "persistent always-on agents — bot mode & agent desktops",
+    "concept": "Anthropic Skilljar — free AI academy & courses",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 1
@@ -20330,7 +20448,7 @@
     "enriched": true,
     "content": "Tech with Mak @techNmak. Andrej Karpathy on what every Claude Code user feels: models make wrong assumptions without checking, don't seek clarification/surface inconsistencies/push back; overcomplicate code, bloat abstractions, don't clean dead code (1000 lines when 100 would do); change/remove code they don't understand. Someone turned this into a CLAUDE.md with 4 principles: 1) Think before coding (state ambiguity, present interpretations, push back, ask not guess), 2) Simplicity first (no unasked features/abstractions/flexibility/error-handling; senior-engineer test), 3) Surgical changes (don't improve adjacent code, don't refactor unbroken, match style, mention dead code don't delete, every line traces to request), 4) Goal-driven execution (turn 'fix bug' into 'write failing test then pass'; give success criteria and loop). Single drop-in file. 190.4K views.",
     "posted_at": "2026-04-13T13:30:00",
-    "concept": "Claude Code setup & usage",
+    "concept": "context economy — routing tables beat big context",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 1
