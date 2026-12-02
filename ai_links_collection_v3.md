@@ -6,28 +6,16 @@
 ---
 ## Morning view
 
-*Generated 2026-12-01T16:49:54Z. Hard-capped surface — see CURATION_DESIGN.md.*
+*Generated 2026-12-02T16:10:30Z. Hard-capped surface — see CURATION_DESIGN.md.*
 
 ### Read now
 - **2026-12-01** — [Claude](https://x.com/claudeai/status/2127510153205608636) — *now • Claude Code • 1M views • v1 enriched*  
   Anthropic announced Claude Projects in beta for Team and Enterprise plans: hand Claude a large job (an RFP response, a code migration) and it splits the work into threads that run in parallel and keep working after you close your laptop. It starts from a single conversation in Claude Code; org admins decide whether it's enabled, and it's also in beta for select Pro/Max users in cloud sessions.
 - **2026-12-01** — [Shayne Longpre](https://x.com/shayneredford/status/2127447146282770595) — *near-term • Research • 22.3K views • v1 enriched*  
   Shayne Longpre shares his first Anthropic Engineering blog post, "Building strong safety evaluations" — a checklist for what makes a safety eval good: domain expertise, secure infrastructure, construct validity, real-world interactions, generalization, rigorous graders, preregistration, and responsible disclosure. Useful as a reference for designing any eval, not only safety ones.
-- **2026-11-24** — [Lee Hebel](https://x.com/lee_hebel/status/2124907706695966726) — *near-term • Adjacent • 169.3K views • v1 enriched*  
-  Lee Hebel condenses a viral Gemini-generated answer (shared by @PromptLLM) into a one-page "Memory Reconsolidation Protocol": instead of extinction-style habit building that only suppresses an old emotional reaction, reactivate the visceral trigger, introduce a felt prediction error that contradicts it, hold both in awareness, and repeat within the ~4-6 hour reconsolidation window (citing Karim Nader's 2000 work) before verifying against the original trigger. A compact behavior-change reference for procrastination loops, social hesitation and stress responses; the mechanism is real research but the confident step-by-step packaging is LLM-authored, and one replier notes it resembles exposure therapy.
 
 ### Recurring this week
 *Concepts with new evidence in the last 14 days. Ranked by recent post count.*
-
-- **Claude Code setup & usage** (39 posts, +1 this week)  
-  Claude Code setup guides, cheatsheets, starter packs, and day-to-day usage / steering practices.
-    - 2026-11-17 — [ClaudeDevs](https://x.com/claudedevs/status/2122457608963395586): ClaudeDevs shares the claude.dev post "How the Claude Code team thinks about verification" by Addy Osmani (claude.dev/blog/how-the-claude-co…
-    - 2026-11-11 — [damkin](https://x.com/damkina7/status/2119897805343117476): damkin pitches a nine-step Claude Code harness recipe: an immutable task_contract.json, ephemeral git worktrees, fast Haiku hooks that block…
-
-- **Forward Deployed Engineers — the durable AI-era role** (29 posts, +1 this week)  
-  Argument that FDEs are the right shape of role for the AI rollout era. Touches every employee's workflow.
-    - 2026-11-17 — [Viv](https://x.com/vtrivedy10/status/2122395548208762905): Viv (LangChain) argues that being more ambitious with agents means putting them in charge of persistent goals rather than one-off tasks: not…
-    - 2026-11-08 — [Matt Stockton](https://x.com/mstockton/status/2119129806084210844): Matt Stockton reacts to Brian Armstrong's post on changing how he works with AI, arguing autonomous human-in-the-loop-on-demand systems now …
 
 - **managing agent teams** (26 posts, +1 this week)  
   Running and managing fleets of agents: multi-agent teams, agent orchestration for teams, onboarding/managing agents, org adoption of coding agents.
@@ -43,6 +31,11 @@
   Polymarket and crypto trading-bot content: sweeper and arbitrage bots, Markov-chain trade models, tick-data neural nets, plus one genuinely useful 72M-trade dataset. Heavily promotional and largely off-topic for AI engineering — kept and labelled rather than dropped.
     - 2026-12-01 — [Al Smallwood](https://x.com/smallwoodal_/status/2127388692222193959): X Article from Al Smallwood (Primer) on a working paper, Discovering Hidden Company Relationships in Latent Space (primerapp.com/blog/discov…
     - 2026-11-08 — [Guillaume Bardet](https://x.com/guillaumebardet/status/2118657239217041552): Claude-driven go-to-market research recipe: load competitor sites, earnings calls, reviews and forum threads, ask adversarial questions, the…
+
+- **mindset & self-motivation — imagination, self-talk, inner drive** (8 posts, +1 this week)  
+  Discovered by orphan clustering on 2026-11-13 from 7 posts with no prior concept (cohesion 0.66); renamed by the sync run. Pop-psychology / coaching material on motivation, self-talk, imagination-over-analysis and willpower (Jung, Hudson's dirty-vs-clean fuel, marshmallow-test reframing).
+    - 2026-11-24 — [Lee Hebel](https://x.com/lee_hebel/status/2124907706695966726): Lee Hebel condenses a viral Gemini-generated answer (shared by @PromptLLM) into a one-page "Memory Reconsolidation Protocol": instead of ext…
+    - 2026-11-13 — [Lorwen Harris Nagle, PhD](https://x.com/lorwen108/status/2121234985328034061): Psychologist Lorwen Harris Nagle's thread framing a Jung-inspired 10-day practice for anxiety and self-direction: admit what you actually wa…
 
 
 ### Revisit from last month
