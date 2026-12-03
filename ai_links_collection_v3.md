@@ -6,7 +6,7 @@
 ---
 ## Morning view
 
-*Generated 2026-12-02T16:10:30Z. Hard-capped surface — see CURATION_DESIGN.md.*
+*Generated 2026-12-03T16:11:08Z. Hard-capped surface — see CURATION_DESIGN.md.*
 
 ### Read now
 - **2026-12-01** — [Claude](https://x.com/claudeai/status/2127510153205608636) — *now • Claude Code • 1M views • v1 enriched*  
