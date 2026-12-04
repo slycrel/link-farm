@@ -1,5 +1,89 @@
 [
   {
+    "date": "2026-12-04",
+    "author": "Martin Scott",
+    "handle": "@fizzychicken",
+    "subject": "Post by Martin Scott on X",
+    "url": "https://x.com/fizzychicken/status/2128779375457812875",
+    "summary": "Martin Scott reports pasting the first paragraph of a prompt from @poteto into Opus: \"Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually...\" The run moved rules out of agent markdown into a Python check script the agent calls to validate its work, cut his agent markdown by 50%, and spun up 79 headless subagents to verify — about $17 of tokens in 10 minutes. His takeaway: rules enforced by a script cost no context tokens and apply 100% of the time; the \"prove empirically\" wording is what triggered the subagent fan-out.",
+    "topics": [
+      "prompting",
+      "claude-code",
+      "agent-design",
+      "dev-practices"
+    ],
+    "audience": [
+      "me",
+      "dev-team"
+    ],
+    "priority": "now",
+    "sourceType": "tweet",
+    "views": "57.8K",
+    "notes": "",
+    "enriched": true,
+    "content": "This prompt is dynamite. I just pasted the first paragraph and Opus went away, moved a load of rules context into python, span up 79 subagents to verify, stripped my agent markdown by 50% and hardened my workflow rules.\n\nBurnt through $17 of tokens is 10 mins.\n\nWorth it. If a little scary.\n\n[truncated on page] here's a prompt you can try\n\nAudit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually\n\nSpawning 79 headless claude instances caught me somewhat off guard. I think this is what happens when the prompt says 'prove empirically' 8).\n\n[truncated on page] It looked at the rules in my agent files and moved relevant ones out and added those rules to a python script. Now the agent calls the rules script to validate work rather than rely on itself. Rules are now applied 100% and token use is reduced. It also did a validation pass on\n\nExactly. Agent just runs the check script. Rules now cost no tokens and are 100% enforced.",
+    "posted_at": "2026-12-04T09:12:08",
+    "concept": "agent identity files (SOUL.md, CLAUDE.md, persona scaffolds)",
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
+    "date": "2026-12-04",
+    "author": "Nicolò Boschi",
+    "handle": "@nicoloboschi",
+    "subject": "Post by Nicolò Boschi on X",
+    "url": "https://x.com/nicoloboschi/status/2128511684197183957",
+    "summary": "Nicolò Boschi, lead engineer of the Hindsight memory system, rebuts @arjunkmrm's \"bitter lesson for agent memory\" post (an agent running SQL over its own raw event logs hits SOTA on memory benchmarks). He agrees on keeping the raw log and giving agents full-text search, but argues the benchmarks (BEAM, LongMemEval, DolphinBench, LoCoMo) test one-shot answering for interactive agents, while the post ran a loop of searches without reporting latency. His framing: three agent families (interactive, deep work, background), memory either answers or advises, and every approach trades off four dilemmas — when to store, when to search, what to search for, and how to keep memory true; raw logs are free at write time but pay on every query. Also claims mem0's published DolphinBench numbers for Hindsight used a broken setup. Note the author has a stake in the outcome, which he states up front.",
+    "topics": [
+      "agent-design",
+      "research"
+    ],
+    "audience": [
+      "me",
+      "dev-team"
+    ],
+    "priority": "near-term",
+    "sourceType": "tweet",
+    "views": "22.7K",
+    "notes": "",
+    "enriched": true,
+    "content": "many people sent me this post and asked my thoughts. i co-created hindsight, one of the most popular memory systems out there, and i'm its lead engineer. i'll try not to be biased and share what i've learned working on this problem for more than a year.\n\nthis post makes some fair points, but it misses the point and has almost no connection with reality.\n\nkeeping the raw log is absolutely correct, and giving the main agent tools to search smarter than grep (fts) is a good idea.\n\nthe problem is that the benchmarks it uses don't apply to real agent use cases. they test one-shot search, which is very different from coding agents or personal assistants.\n\nthe main problem is confusion about what agents are and what role memory plays.\n\nthere are mostly 3 families of agents: interactive, deep work and background.\n\ninteractive agents (e.g. support agents) need to answer fast, handle a large volume of chats and be correct. they have a direct impact on the user.\n\ndeep work agents (e.g. coding agents) can take their time. they usually run on frontier models, have fewer sessions in total and can verify their work.\n\nbackground or autonomous agents work repeatedly on similar tasks, accumulate feedback and steer themselves toward a kpi or north star goal. they can be slow, but they usually run on mid-tier models, have a high volume of runs, and must learn from feedback, from the inner loop or from outside.\n\nthe main misconception is the role of memory in each of these.\n\nmemory can either answer or advise.\n\nanswering is what the classic memory benchmarks test: what did alice do on september 18th? beam, longmemeval, dolphinbench and locomo all fit here.\n\nthey're designed for interactive agents. that's why the state of the art is measured with a single search: you optimize for search time.\n\nthe post missed this completely and ran a loop of searches. it doesn't even say how long an answer took.\n\nthe other role is advising. it isn't the goal of the task you give the agent, but it complements it and steers the agent toward better results, where \"better\" is hard to define.\n\ncl-bench points more in this direction, but they didn't compare against any memory system there.\n\nin both cases, the agent has to solve 4 dilemmas: when to store conversations, when to search memory, what to search for, and how to keep memory (roughly) true. each approach has different trade-offs. with raw logs, you pay nothing at write time but pay on every query, because all the unrelated results go into the main model, which is usually very expensive. memory systems are generally cost-optimized at write and processing time.\n\nin their beam chart, hindsight beats raw logs on 2 of their 3 models at every size. on longmemeval-s it's a tie at 94.6%.\n\nin the end, all of these are derived views over the raw data, and each serves a different purpose.\n\nwe're going to publish more benchmarks to show this, so stay tuned.\n\noh, and by the way: the dolphinbench results are completely wrong. mem0 published hindsight results with a wrong setup (no recall was injected into the agent), and they manually tuned their own system for the benchmark. we're going to rerun them with the fix.\n\n[truncated on page] I wrote about the bitter lesson for agent memory.\n\nWe show that an agent running SQL queries on its own event logs achieves SOTA on all major memory benchmarks, and scales with model intelligence.\n\nWe also found that dreaming doesn't add meaningful gains over raw logs as models",
+    "posted_at": "2026-12-03T15:28:26",
+    "concept": "vector / hybrid databases as agent-memory infrastructure",
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
+    "date": "2026-12-04",
+    "author": "Drew Breunig",
+    "handle": "@dbreunig",
+    "subject": "Post by Drew Breunig on X",
+    "url": "https://x.com/dbreunig/status/2127796615297613967",
+    "summary": "Drew Breunig introduces SideQuestions, a DSPy optimizer built for Jev-style decision (\"system one\") models: it evaluates a program, has a large LLM propose extra questions that might inform the task, then fits a regression over the answers and drops questions that add nothing, repeating the propose-and-fit loop with GEPA. It exploits the fact that these models cache one state for many questions and return floats, so extra questions are cheap — reported average +26 accuracy across benchmarks for ~6 ms added latency and $0.02 per 1k calls, beating ReAnchor on almost every benchmark at higher cost. The post carries a 22-second video; no repo or paper link was visible on the page.",
+    "topics": [
+      "prompting",
+      "research",
+      "agent-design"
+    ],
+    "audience": [
+      "me",
+      "dev-team"
+    ],
+    "priority": "near-term",
+    "sourceType": "tweet",
+    "views": "90.2K",
+    "notes": "",
+    "enriched": true,
+    "content": "What's the best way to optimize a Jev-powered program? Asking more questions.\n\nSideQuestions is a DSPy optimizer built for decision models. Across a slate of benchmarks, SideQuestions raised Jev's accuracy by an avg of 26, while adding ~6 ms of latency and $0.02 per 1k calls.\n\n[video, 0:22]\n\nSideQuestions evaluates a program, then asks a large LLM model to suggest new questions that may inform the task. A regression fits weights to each question's answers, dropping the questions that add nothing.\n\nGEPA repeats this propose-and-fit process.\n\n[truncated on page] SideQuestions is made for the strengths and weaknesses of system one models.\n\nS1 models cache one state for many questions, meaning the cost and time needed for additional questions is a fraction of the first.\n\nThe answers they return are floats, letting us programmatically\n\nFurther: this is even better when we want to answer more than one question in our program. Our core questions can benefit from a shared pool of questions.\n\nSideQuestions outperformed ReAnchor on almost every benchmark we tried, though at a higher cost and slight latency increase. (It always beat the unoptimized program).",
+    "posted_at": "2026-12-01T16:07:00",
+    "concept": "applied decision-model routing — gating agents with Jev",
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
     "date": "2026-12-01",
     "author": "Claude",
     "handle": "@claudeai",
@@ -2060,7 +2144,7 @@
     "notes": "flag: added manually | related: AI-assistant fact-check of a viral X post about this paper (shared by Jeremy, secondhand, unverified): paper is real, from Tencent Hy Frontier plus NUS/UMD/UGA/Indiana collaborators, base model Qwen3.8-27B; gains are verifier-driven and specific to terminal agents (four-suite Terminal-Bench avg ~20.7% to ~50.6%; modest on long-horizon LHTB); the 'cracking RSI' / data-center-moat / alignment-doom framing was judged hype, not from the paper.",
     "enriched": true,
     "content": "Terminal-RSI: Recursive Self-Improving Terminal Agents via Recursive Self-Rewrite and Policy-Refine. Converting verifier outcomes into useful policy updates and partial progress into complete task resolution is crucial for terminal agents. We present Terminal-RSI, which alternates Recursive Self-Rewrite (RSR) of verified trajectories with critic-inheriting Recursive Policy-Refine (RPR). The five-stage sequence from Qwen3.8-27B base through RSR-1, RPR-1, RSR-2, RPR-2 yields Terminal-RSI-27B: 19.84% on Terminal-Bench 4.0, 86.52% on Terminal-Bench 2.1, 16.95% on Terminal-Bench 3.0, 79.00% on Terminal-Bench Hard. On LHTB, process reward rises from 0.21 to 0.37 and strict completion from 0/46 to 5/46.",
-    "concept": "loop engineering",
+    "concept": "agentic code review at production scale",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 1
@@ -5095,7 +5179,7 @@
     "enriched": true,
     "content": "rvaniaaa @rvaniaaaa\nA team running $200 in AI compute got a noticeably better result than the team running $9. Same task. Same model. The only difference was who checked the work.\n\nTheir setup split the job across three separate AIs instead of one. One turned the request into a spec. One built it. One drove the finished thing in a browser and graded it, with no memory of having built it.\n\nThe unharnessed version finished the same task in 20 minutes. The split version took 6 hours and cost 20 times as much.\n\nThree decisions explain the gap:\n\n1. The builder never grades its own work. A fresh session checks it, carrying none of the reasoning that produced the bug in the first place.\n\n2. Dangerous actions aren’t asked about, they’re removed. One team boxed their agent into an environment with no network access and no reach outside a sealed folder, and permission prompts dropped 84% because there was nothing left to click through.\n\n3. Rules live outside compr",
     "posted_at": "2026-09-15T15:23:27",
-    "concept": "elite-skill masterclass content",
+    "concept": "agent identity files (SOUL.md, CLAUDE.md, persona scaffolds)",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 2
@@ -7345,7 +7429,7 @@
     "enriched": true,
     "content": "New work I'm very excited about: Physics of Agents!\n\nAs AI agents become more prevalent, they'll interact and influence one another.\n\nCan we predict the collective behavior that emerges?\n\nSurprisingly, their dynamics follow compact, predictive laws of statistical physics",
     "posted_at": "2026-08-19T15:11:40",
-    "concept": "agentic code review at production scale",
+    "concept": "agents-as-judges-of-agents — bossman supervisor / self-verification",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 3
@@ -11099,7 +11183,7 @@
     "enriched": true,
     "content": "Dhilip Subramanian @sdhilip\nMy Claude Code setup used to be 3 skills. Now it's 7. Each one earned its spot.\ndata engineering (@AnthropicAI) → dbt and Airflow skills that slot into data pipeline work.\ngstack (@garrytan) → Turns Claude Code into a virtual team that questions what you're building before code starts.\ngrill me (@mattpocockuk) → Asks sharp questions first, so Claude builds what you actually meant.\nsuperpowers (obra) → Forces spec, plan, then test-driven development. Solid code, not vibe-coded slop.\nimpeccable (@pbakaus) → One command to audit and polish a dashboard or UI.\nlast30days (@mvanhorn) → Finds what's working now across Reddit, X, YouTube, HN.\nprinting press (@mvanhorn @trevin) → Turns any API or website into a clean, token-light CLI.\nStart small. Add one only when you hit a job your current skills can't do.\nNext: compound engineering (@trevin).",
     "posted_at": "2026-07-01T15:00:03",
-    "concept": "context economy — routing tables beat big context",
+    "concept": "Claude Code setup & usage",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 3
@@ -11711,7 +11795,7 @@
     "enriched": true,
     "content": "Andrew Ng: 100% of my tasks are now done by AI agents; loops are next; in 3-6 months everyone will use self-improving loops, no more prompting. A 30-min talk on building self-improving agentic systems from scratch.\n\nThe Self-Improving Loop: a 300-agent swarm on Kimi K2.6, verified by Opus 4.8. A free open-source model running 300 parallel agents across 4,000 coordinated steps from a single prompt, scoring higher on real research tasks than pricier models.",
     "posted_at": "2026-06-21T18:29:25",
-    "concept": "persistent always-on agents — bot mode & agent desktops",
+    "concept": "loop engineering",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 2
@@ -25460,7 +25544,7 @@
     "enriched": true,
     "content": "The Bitter Lesson of Agent Frameworks. All the value is in the RL'd model, not your 10,000 lines of abstractions. An agent is just a for-loop of messages: keep going until the model stops calling tools. Browser Use's first agents had thousands of lines of abstractions - worked until we tried to change anything; every experiment fought the framework. Abstractions freeze assumptions about how intelligence should work; RL breaks them. The Bitter Lesson: general methods that leverage computation beat hand-crafted knowledge. 99% of the work is in the model - Claude Code can just write AppleScript directly instead of needing a bespoke tool. Key insight: frameworks fail because action spaces are incomplete; start from 'the model can do almost anything' then restrict based on evals. We threw everything away and reverse-engineered Claude Code and Gemini CLI (good simple primitives). BU Agent gives the model raw Chrome DevTools Protocol instructions plus browser extension APIs = nearly complete action space; the model routes around failures. Inversion: start with maximal capability, then layer safety/structure. Wrote our own minimal model-agnostic Chat classes (ChatAnthropic/ChatOpenAI/ChatGoogle, same ainvoke interface) for full control over caching/serialization. Ephemeral messages keep only the last N huge browser-state outputs so context doesn't balloon. The naive for-loop finishes prematurely - use a done() tool that raises TaskComplete; CLI mode stops on no tool calls, autonomous mode stops only on done(). Robustness (retries, backoff, rate limits, compaction, token tracking) is ops, not the agent. The less you build, the more it works. Open-sourcing as agent-sdk; prefer to paste the context into Claude Code and build your own.",
     "posted_at": "2026-01-16T06:39:46",
-    "concept": "agents as constrained software — making bad shapes unexpressible",
+    "concept": "persistent always-on agents — bot mode & agent desktops",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 1

@@ -1,41 +1,52 @@
 # AI Links Collection
-**Total Posts**: 979  
-**Date Range**: 2024-06-11 – 2026-12-01  
-**Enriched**: 979/979 (100%)
+**Total Posts**: 982  
+**Date Range**: 2024-06-11 – 2026-12-04  
+**Enriched**: 982/982 (100%)
 
 ---
 ## Morning view
 
-*Generated 2026-12-03T16:11:08Z. Hard-capped surface — see CURATION_DESIGN.md.*
+*Generated 2026-12-04T16:44:41Z. Hard-capped surface — see CURATION_DESIGN.md.*
 
 ### Read now
+- **2026-12-04** — [Martin Scott](https://x.com/fizzychicken/status/2128779375457812875) — *now • Prompting • 57.8K views • v1 enriched*  
+  Martin Scott reports pasting the first paragraph of a prompt from @poteto into Opus: "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually..." The run moved rules out of agent markdown into a Python check script the agent calls to validate its work, cut his agent markdown by 50%, and spun up 79 headless subagents to verify — about $17 of tokens in 10 minutes. His takeaway: rules enforced by a script cost no context tokens and apply 100% of the time; the "prove empirically" wording is what triggered the subagent fan-out.
 - **2026-12-01** — [Claude](https://x.com/claudeai/status/2127510153205608636) — *now • Claude Code • 1M views • v1 enriched*  
   Anthropic announced Claude Projects in beta for Team and Enterprise plans: hand Claude a large job (an RFP response, a code migration) and it splits the work into threads that run in parallel and keep working after you close your laptop. It starts from a single conversation in Claude Code; org admins decide whether it's enabled, and it's also in beta for select Pro/Max users in cloud sessions.
+- **2026-12-04** — [Nicolò Boschi](https://x.com/nicoloboschi/status/2128511684197183957) — *near-term • Agent Design • 22.7K views • v1 enriched*  
+  Nicolò Boschi, lead engineer of the Hindsight memory system, rebuts @arjunkmrm's "bitter lesson for agent memory" post (an agent running SQL over its own raw event logs hits SOTA on memory benchmarks). He agrees on keeping the raw log and giving agents full-text search, but argues the benchmarks (BEAM, LongMemEval, DolphinBench, LoCoMo) test one-shot answering for interactive agents, while the post ran a loop of searches without reporting latency. His framing: three agent families (interactive, deep work, background), memory either answers or advises, and every approach trades off four dilemmas — when to store, when to search, what to search for, and how to keep memory true; raw logs are free at write time but pay on every query. Also claims mem0's published DolphinBench numbers for Hindsight used a broken setup. Note the author has a stake in the outcome, which he states up front.
+- **2026-12-04** — [Drew Breunig](https://x.com/dbreunig/status/2127796615297613967) — *near-term • Prompting • 90.2K views • v1 enriched*  
+  Drew Breunig introduces SideQuestions, a DSPy optimizer built for Jev-style decision ("system one") models: it evaluates a program, has a large LLM propose extra questions that might inform the task, then fits a regression over the answers and drops questions that add nothing, repeating the propose-and-fit loop with GEPA. It exploits the fact that these models cache one state for many questions and return floats, so extra questions are cheap — reported average +26 accuracy across benchmarks for ~6 ms added latency and $0.02 per 1k calls, beating ReAnchor on almost every benchmark at higher cost. The post carries a 22-second video; no repo or paper link was visible on the page.
 - **2026-12-01** — [Shayne Longpre](https://x.com/shayneredford/status/2127447146282770595) — *near-term • Research • 22.3K views • v1 enriched*  
   Shayne Longpre shares his first Anthropic Engineering blog post, "Building strong safety evaluations" — a checklist for what makes a safety eval good: domain expertise, secure infrastructure, construct validity, real-world interactions, generalization, rigorous graders, preregistration, and responsible disclosure. Useful as a reference for designing any eval, not only safety ones.
 
 ### Recurring this week
 *Concepts with new evidence in the last 14 days. Ranked by recent post count.*
 
+- **vector / hybrid databases as agent-memory infrastructure** (47 posts, +1 this week)  
+  HelixDB, turbovec, agentmemory — substrate AI agents need to scale beyond context windows.
+    - 2026-12-04 — [Nicolò Boschi](https://x.com/nicoloboschi/status/2128511684197183957): Nicolò Boschi, lead engineer of the Hindsight memory system, rebuts @arjunkmrm's "bitter lesson for agent memory" post (an agent running SQL…
+    - 2026-11-13 — [elvis](https://x.com/omarsar0/status/2120888604402815485): elvis (DAIR.AI) highlights SoMem (arxiv.org/abs/2611.11929), a paper where the agent self-organizes memory as ordinary linked documents — ch…
+
+- **applied decision-model routing — gating agents with Jev** (41 posts, +1 this week)  
+  Discovered by orphan clustering on 2026-09-28 (6 posts, cohesion 0.66); renamed in-session. The *applied* side of System One / decision models: putting a non-generative decision model in front of an agent as a gate, router, verifier or judge, plus the libraries and framework integrations that make that practical (AnyJev, DSPy, LangGraph, Claude Code hooks). Deliberately distinct from #74 'System One models — bounded decisions as a primitive', which holds the concept itself and was frozen out of centroid scoring after the 2026-09-25 magnet rollback; because #74 can no longer recruit by cosine, the live Jev conversation could not reach it and formed this cluster instead. On 2026-09-28 #74's 11 canonical edges were demoted to weak so it became a secondary-only grouping tag, releasing its members to re-home here or elsewhere. NOTE: do not write the centroid-scoring opt-out marker as a literal string in this description — the eligibility check is a plain substring match over the whole description, so merely mentioning it silently disables semantic scoring for this concept (hit for real on 2026-09-28).
+    - 2026-12-04 — [Drew Breunig](https://x.com/dbreunig/status/2127796615297613967): Drew Breunig introduces SideQuestions, a DSPy optimizer built for Jev-style decision ("system one") models: it evaluates a program, has a la…
+    - 2026-11-16 — [Viv](https://x.com/vtrivedy10/status/2122089550529151126): Viv (LangChain) on an easy win for eval-building: agents design far more reliable evals and benchmarks when seeded with examples of good and…
+
 - **managing agent teams** (26 posts, +1 this week)  
   Running and managing fleets of agents: multi-agent teams, agent orchestration for teams, onboarding/managing agents, org adoption of coding agents.
     - 2026-12-01 — [Claude](https://x.com/claudeai/status/2127510153205608636): Anthropic announced Claude Projects in beta for Team and Enterprise plans: hand Claude a large job (an RFP response, a code migration) and i…
     - 2026-11-04 — [Yarchi](https://x.com/undefinedki/status/2117620474981101940): Yarchi (@undefinedKi) summarizes Anthropic's write-up on rebuilding its dev workflow around agents: code merges grew from ~2,500/day in May …
 
+- **agent identity files (SOUL.md, CLAUDE.md, persona scaffolds)** (23 posts, +1 this week)  
+  Recurring pattern of giving an agent a persistent identity file that loads automatically and shapes behavior.
+    - 2026-12-04 — [Martin Scott](https://x.com/fizzychicken/status/2128779375457812875): Martin Scott reports pasting the first paragraph of a prompt from @poteto into Opus: "Audit all unstructured agent-facing text in this repo …
+    - 2026-11-13 — [distort](https://x.com/distortgeekin/status/2120856919359258814): X Article 'Verification Engineering' (third in distort's harness → graph → verification series): treat an agent's 'done' as a claim and buil…
+
 - **Anthropic Skilljar — free AI academy & courses** (23 posts, +1 this week)  
   Posts referencing https://anthropic.skilljar.com
     - 2026-12-01 — [Shayne Longpre](https://x.com/shayneredford/status/2127447146282770595): Shayne Longpre shares his first Anthropic Engineering blog post, "Building strong safety evaluations" — a checklist for what makes a safety …
     - 2026-10-30 — [hayato](https://x.com/hayatomaruu/status/2115937640730022139): Thread (attributed to an unnamed Anthropic engineer, hype-packaged with 'save this' framing) laying out a self-improving eval loop: target ~…
-
-- **prediction-market & crypto trading bots** (23 posts, +1 this week)  
-  Polymarket and crypto trading-bot content: sweeper and arbitrage bots, Markov-chain trade models, tick-data neural nets, plus one genuinely useful 72M-trade dataset. Heavily promotional and largely off-topic for AI engineering — kept and labelled rather than dropped.
-    - 2026-12-01 — [Al Smallwood](https://x.com/smallwoodal_/status/2127388692222193959): X Article from Al Smallwood (Primer) on a working paper, Discovering Hidden Company Relationships in Latent Space (primerapp.com/blog/discov…
-    - 2026-11-08 — [Guillaume Bardet](https://x.com/guillaumebardet/status/2118657239217041552): Claude-driven go-to-market research recipe: load competitor sites, earnings calls, reviews and forum threads, ask adversarial questions, the…
-
-- **mindset & self-motivation — imagination, self-talk, inner drive** (8 posts, +1 this week)  
-  Discovered by orphan clustering on 2026-11-13 from 7 posts with no prior concept (cohesion 0.66); renamed by the sync run. Pop-psychology / coaching material on motivation, self-talk, imagination-over-analysis and willpower (Jung, Hudson's dirty-vs-clean fuel, marshmallow-test reframing).
-    - 2026-11-24 — [Lee Hebel](https://x.com/lee_hebel/status/2124907706695966726): Lee Hebel condenses a viral Gemini-generated answer (shared by @PromptLLM) into a one-page "Memory Reconsolidation Protocol": instead of ext…
-    - 2026-11-13 — [Lorwen Harris Nagle, PhD](https://x.com/lorwen108/status/2121234985328034061): Psychologist Lorwen Harris Nagle's thread framing a Jung-inspired 10-day practice for anxiety and self-direction: admit what you actually wa…
 
 
 ### Revisit from last month
@@ -48,23 +59,26 @@
 ## Topic Distribution
 | Topic | Count | % |
 |-------|-------|---|
-| agent-design | 627 | 64.0% |
-| claude-code | 237 | 24.2% |
-| dev-practices | 466 | 47.6% |
-| skills-mcp | 221 | 22.6% |
-| prompting | 156 | 15.9% |
-| research | 291 | 29.7% |
-| industry | 167 | 17.1% |
+| agent-design | 630 | 64.2% |
+| claude-code | 238 | 24.2% |
+| dev-practices | 467 | 47.6% |
+| skills-mcp | 221 | 22.5% |
+| prompting | 158 | 16.1% |
+| research | 293 | 29.8% |
+| industry | 167 | 17.0% |
 | management | 151 | 15.4% |
 | adjacent | 58 | 5.9% |
 | solo-operator | 17 | 1.7% |
-| questionable | 170 | 17.4% |
+| questionable | 170 | 17.3% |
 | general | 45 | 4.6% |
 
 ---
 ## Quick Reference (50 Most Recent)
 | Date | Author | Topic | Summary |
 |------|--------|-------|--------|
+| 2026-12-04 | Martin Scott | prompting | Martin Scott reports pasting the first paragraph of a prompt from @pot... |
+| 2026-12-04 | Nicolò Boschi | agent-design | Nicolò Boschi, lead engineer of the Hindsight memory system, rebuts @a... |
+| 2026-12-04 | Drew Breunig | prompting | Drew Breunig introduces SideQuestions, a DSPy optimizer built for Jev-... |
 | 2026-12-01 | Claude | claude-code | Anthropic announced Claude Projects in beta for Team and Enterprise pl... |
 | 2026-12-01 | Alexey Fateev | research | Alexey Fateev's "I deleted Linux" thread: a 113 KB pure x86-64 assembl... |
 | 2026-12-01 | Shayne Longpre | research | Shayne Longpre shares his first Anthropic Engineering blog post, "Buil... |
@@ -112,14 +126,20 @@
 | 2026-10-30 | hayato | agent-design | Thread (attributed to an unnamed Anthropic engineer, hype-packaged wit... |
 | 2026-10-30 | Onur Solmaz | agent-design | Onur Solmaz open-sourced Switch (github.com/osolmaz/switch), a harness... |
 | 2026-10-30 | Joseph Cox | industry | Joseph Cox (404 Media) reports on Proton's CTO's internal AI manifesto... |
-| 2026-10-30 | Alexander Yue | agent-design | Alexander Yue argues context compaction in Claude Code/Codex is a mist... |
-| 2026-10-28 | Mo Elgaraihy | questionable | Engagement-bait post claiming Anthropic released a free guide/workshop... |
-| 2026-10-28 | Allie the Icon | prompting | Allie the Icon describes a 'line-by-line search' pattern (from a Jev c... |
 
 ---
 ## Posts by Topic
 
-### Agent Design (627)
+### Agent Design (630)
+
+- [Martin Scott](https://x.com/fizzychicken/status/2128779375457812875) — 2026-12-04: Martin Scott reports pasting the first paragraph of a prompt from @poteto into Opus: "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually..." The run moved rules out of agent markdown into a Python check script the agent calls to validate its work, cut his agent markdown by 50%, and spun up 79 headless subagents to verify — about $17 of tokens in 10 minutes. His takeaway: rules enforced by a script cost no context tokens and apply 100% of the time; the "prove empirically" wording is what triggered the subagent fan-out.
+  posted 2026-12-04 · @fizzychicken · 57.8K views · concept: agent identity files (SOUL.md, CLAUDE.md, persona scaffolds) · url: https://x.com/fizzychicken/status/2128779375457812875
+
+- [Nicolò Boschi](https://x.com/nicoloboschi/status/2128511684197183957) — 2026-12-04: Nicolò Boschi, lead engineer of the Hindsight memory system, rebuts @arjunkmrm's "bitter lesson for agent memory" post (an agent running SQL over its own raw event logs hits SOTA on memory benchmarks). He agrees on keeping the raw log and giving agents full-text search, but argues the benchmarks (BEAM, LongMemEval, DolphinBench, LoCoMo) test one-shot answering for interactive agents, while the post ran a loop of searches without reporting latency. His framing: three agent families (interactive, deep work, background), memory either answers or advises, and every approach trades off four dilemmas — when to store, when to search, what to search for, and how to keep memory true; raw logs are free at write time but pay on every query. Also claims mem0's published DolphinBench numbers for Hindsight used a broken setup. Note the author has a stake in the outcome, which he states up front.
+  posted 2026-12-03 · @nicoloboschi · 22.7K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/nicoloboschi/status/2128511684197183957
+
+- [Drew Breunig](https://x.com/dbreunig/status/2127796615297613967) — 2026-12-04: Drew Breunig introduces SideQuestions, a DSPy optimizer built for Jev-style decision ("system one") models: it evaluates a program, has a large LLM propose extra questions that might inform the task, then fits a regression over the answers and drops questions that add nothing, repeating the propose-and-fit loop with GEPA. It exploits the fact that these models cache one state for many questions and return floats, so extra questions are cheap — reported average +26 accuracy across benchmarks for ~6 ms added latency and $0.02 per 1k calls, beating ReAnchor on almost every benchmark at higher cost. The post carries a 22-second video; no repo or paper link was visible on the page.
+  posted 2026-12-01 · @dbreunig · 90.2K views · concept: applied decision-model routing — gating agents with Jev · url: https://x.com/dbreunig/status/2127796615297613967
 
 - [Claude](https://x.com/claudeai/status/2127510153205608636) — 2026-12-01: Anthropic announced Claude Projects in beta for Team and Enterprise plans: hand Claude a large job (an RFP response, a code migration) and it splits the work into threads that run in parallel and keep working after you close your laptop. It starts from a single conversation in Claude Code; org admins decide whether it's enabled, and it's also in beta for select Pro/Max users in cloud sessions.
   posted 2026-11-30 · @claudeai · 1M views · concept: managing agent teams · url: https://x.com/claudeai/status/2127510153205608636
@@ -260,7 +280,7 @@
   posted 2026-10-22 · @choopyplug1 · concept: managing agent teams · url: https://x.com/choopyplug1/status/2113379716975538332
 
 - [Junyao Yang et al.](https://arxiv.org/abs/2610.22192) — 2026-10-23: arXiv paper (Oct 15, 2026, cs.AI) from Junyao Yang et al.: Terminal-RSI trains terminal agents by alternating Recursive Self-Rewrite of verified trajectories with critic-inheriting Recursive Policy-Refine (RL with TB-GAE and dense/success-prioritized rewards). The resulting 27B model (Qwen3.8 base) scores 19.84% on Terminal-Bench 4.0 and 86.52% on 2.1, with strict completion on LHTB rising from 0/46 to 5/46. Self-improvement and RL recipe for agentic terminal/coding tasks.
-  concept: loop engineering · url: https://arxiv.org/abs/2610.22192
+  concept: agentic code review at production scale · url: https://arxiv.org/abs/2610.22192
 
 - [Yarchi](https://x.com/undefinedKi/status/2113253566295027888) — 2026-10-22: Yarchi's thread summarizing Meta's reported internal agent setup (3-4 days down to under 1 hour): a rule-driven router agent in front of 14 siloed expert agents with a uniform structure and on-demand knowledge files, plus tips for copying it. Secondhand summary of Meta's claims; quotes his own agent-harness design article.
   posted 2026-10-22 · @undefinedki · 6.9K views · concept: agents as constrained software — making bad shapes unexpressible · url: https://x.com/undefinedKi/status/2113253566295027888
@@ -491,7 +511,7 @@
   posted 2026-09-15 · @vtrivedy10 · 11.5K views · concept: vibecode-to-production via agent skills · url: https://x.com/vtrivedy10/status/2099902899341926641
 
 - [rvaniaaa](https://x.com/rvaniaaaa/status/2099881788826902678) — 2026-09-16: Compares two teams on the same task with the same model where one spent $200 on compute and one $9, and attributes the quality gap to who checked the work. The better setup split the job across three separate agents (one writes a spec, one builds, one drives the result in a browser and grades it with no memory of having built it) and took 6 hours versus 20 minutes. Three decisions explain the gap: the builder never grades its own work, dangerous actions are removed from the environment rather than prompted about (a sealed folder with no network dropped permission prompts 84%), and rules live outside the context window.
-  posted 2026-09-15 · @rvaniaaaa · 996 views · concept: elite-skill masterclass content · url: https://x.com/rvaniaaaa/status/2099881788826902678
+  posted 2026-09-15 · @rvaniaaaa · 996 views · concept: agent identity files (SOUL.md, CLAUDE.md, persona scaffolds) · url: https://x.com/rvaniaaaa/status/2099881788826902678
 
 - [George from prodmgmt.world](https://x.com/nurijanian/status/2099876646400753923) — 2026-09-16: Argues against asking an agent 'what should we build next?' (which returns a feature list) and instead prompting it to build a MECE issue tree for the opportunity, withholding solutions until the tree is complete and flagging any branch with no evidence. Packaged as a reusable /mckinsey-issue-tree command; quotes the author's own longer X Article on issue trees.
   posted 2026-09-15 · @nurijanian · 29.2K views · url: https://x.com/nurijanian/status/2099876646400753923
@@ -644,7 +664,7 @@
   posted 2026-08-20 · @elonmusk · 3.9M views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/elonmusk/status/2090393510956401073
 
 - [James Zou](https://x.com/james_y_zou/status/2090094352307736801) — 2026-08-21: Zou announces 'Physics of Agents,' new work on what happens when many AI agents interact and influence each other at scale. The claim is that the collective dynamics of interacting agent populations follow compact, predictive laws borrowed from statistical physics, making emergent multi-agent behavior forecastable rather than purely empirical. No paper link in the post itself.
-  posted 2026-08-19 · @james_y_zou · 117.6K views · concept: agentic code review at production scale · url: https://x.com/james_y_zou/status/2090094352307736801
+  posted 2026-08-19 · @james_y_zou · 117.6K views · concept: agents-as-judges-of-agents — bossman supervisor / self-verification · url: https://x.com/james_y_zou/status/2090094352307736801
 
 - [marfin](https://x.com/marfinxx/status/2088234998654472340) — 2026-08-14: Synthesis article arguing the standard agent failure (re-explaining your stack every session, drift by message 15, contradictions by message 30) is architectural rather than a model-intelligence problem: the context window is being treated as a hard drive when it is volatile RAM. Splits the fix into Context Engineering (what enters the active inference window now) and Memory Engineering (what survives across sessions), joined in a dual-loop architecture -- a sub-second fast inner loop doing hybrid retrieval (dense vector + BM25 + graph traversal) with MMR re-ranking at lambda=0.7 into a KV-cache-friendly prompt, and an asynchronous slow outer loop doing atomic fact extraction, knowledge-graph entity linking and Ebbinghaus-style decay eviction while the agent is idle. Concrete pieces worth stealing: a three-tier prompt layout (immutable Byte-0 system prefix / semi-static memory and repo slice / append-only volatile tail), Tree-sitter AST scope elision that maps 100+ files into under 3,000 tokens, and an ADD/UPDATE/DELETE/NOOP CRUD framework for memory writes that avoids the retrieval drift you get from dumping raw transcripts into a vector DB. Names the 2026 stack: Letta (ex-MemGPT), Zep, Cognee, Microsoft GraphRAG, Aider, Claude Code; cites A-MEM and Memory-R1. Caveat on packaging: the headline numbers (60% token reduction, 90%+ cache hit rate, 90% cost cut) are unsourced round figures, and the post ends in an 'additional alpha' Telegram funnel -- the architecture is sound, the metrics are assertions.
   posted 2026-08-14 · @marfinxx · 269.7K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/marfinxx/status/2088234998654472340 · links: https://t.me/+-e0O9zoaMvQ1NjAy
@@ -995,7 +1015,7 @@
   posted 2026-06-22 · @SakanaAILabs · 1.3M views · url: https://x.com/sakanaailabs/status/2068862070062485867 · links: https://sakana.ai/fugu-release
 
 - [Movez](https://x.com/0xmovez/status/2068763235587694769) — 2026-06-23: Movez highlights an Andrew Ng talk on building self-improving agentic systems from scratch, quoting Ng that AI agents now handle 100% of his tasks and that self-improving loops will replace prompting within 3-6 months. Quote-tweets his own article on a 300-agent swarm running on Kimi K2.6 verified by Opus 4.8. Heavy promotional framing.
-  posted 2026-06-21 · @0xMovez · 922.4K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/0xmovez/status/2068763235587694769
+  posted 2026-06-21 · @0xMovez · 922.4K views · concept: loop engineering · url: https://x.com/0xmovez/status/2068763235587694769
 
 - [Avi Chawla](https://x.com/_avichawla/status/2068657496936616314) — 2026-06-23: Avi Chawla explains why BM25, a 30-year-old keyword ranking algorithm with no training or embeddings, still powers Elasticsearch/OpenSearch and excels at exact-match retrieval where embeddings struggle, making hybrid (BM25 + vector) search the default in top RAG systems. He closes on the UX problem of highlighting which span actually drove a semantic match, pointing to his co-founder's article.
   posted 2026-06-21 · @_avichawla · 61.5K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/_avichawla/status/2068657496936616314
@@ -1898,7 +1918,7 @@
   posted 2026-01-17 · @justsisyphus · 216.7K views · concept: agents as constrained software — making bad shapes unexpressible · url: https://x.com/justsisyphus/status/2012441415398109192 · links: https://x.com/ghumare64
 
 - [Gregor Zunic](https://x.com/gregpr07/status/2012052139384979773) — 2026-01-16: Gregor Zunic (Browser Use) argues 'The Bitter Lesson of Agent Frameworks': all the value is in the RL'd model, not thousands of lines of abstractions. An agent is just a for-loop of tool calls that runs until the model stops. Abstractions freeze assumptions and fight what the model already learned; agent frameworks fail because their action spaces are incomplete, not because models are weak. Their fix: start with maximal capability then restrict ('vibe-restrict' via evals). BU Agent gives the model raw Chrome DevTools Protocol + extension APIs for a near-complete action space. Also covers a minimal model-agnostic Chat wrapper (Anthropic/OpenAI/Google), ephemeral messages to keep massive DOM/screenshot state out of context, and the done() tool for explicit completion. Reliability (retries, rate limits, compaction) is ops, not the agent. Open-sourcing as agent-sdk (includes a Claude Code re-implementation).
-  posted 2026-01-16 · @gregpr07 · 255.4K views · concept: agents as constrained software — making bad shapes unexpressible · url: https://x.com/gregpr07/status/2012052139384979773
+  posted 2026-01-16 · @gregpr07 · 255.4K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/gregpr07/status/2012052139384979773
 
 - [Paul Solt](https://x.com/paulsolt/status/2012010080414081188) — 2026-01-16: Paul Solt's 7 beginner tips for OpenAI Codex: (1) start with GPT-5.2-Codex 'high' reasoning - enough for most work, avoid xhigh unless tricky; (2) when reasoning doesn't help, give agents better up-to-date local docs (he uses DocSetQuery to turn Dash DocSets into local Markdown); (3) read Peter Steinberger's (@steipete) 'shipping at inference speed' post; (4) borrow from Peter's agents.md and agent-scripts (e.g. 'committer' for atomic commits with multiple agents in one folder); (5) just talk to Codex - no complex rules or huge plan files; work one aspect at a time and parallelize projects while waiting; (6) ask agents to copy structure/Makefiles from other projects; (7) you'll likely need YOLO/danger mode to avoid constant approval nagging.
   posted 2026-01-16 · @PaulSolt · 237.3K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/paulsolt/status/2012010080414081188 · links: https://x.com/joelreymont https://github.com/PaulSolt/DocSetQuery https://github.com/steipete/agent-scripts
@@ -2002,7 +2022,10 @@
 - [curvedinf](https://github.com/curvedinf/dir-assistant) — 2024-06-18: dir-assistant is a pip-installable CLI that recursively indexes the text files in your directory so you can chat with them via a local or API LLM, auto-injecting the most contextually relevant files. It uses CGRAG (Contextually Guided RAG) for file selection, supports interactive and single-prompt modes (including auto file edits + git commits), many local acceleration backends and all major LLM APIs via LiteLLM, and optimizes prompt/context caching (50-90% cache hits).
   @curvedinf · url: https://github.com/curvedinf/dir-assistant
 
-### Claude Code (237)
+### Claude Code (238)
+
+- [Martin Scott](https://x.com/fizzychicken/status/2128779375457812875) — 2026-12-04: Martin Scott reports pasting the first paragraph of a prompt from @poteto into Opus: "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually..." The run moved rules out of agent markdown into a Python check script the agent calls to validate its work, cut his agent markdown by 50%, and spun up 79 headless subagents to verify — about $17 of tokens in 10 minutes. His takeaway: rules enforced by a script cost no context tokens and apply 100% of the time; the "prove empirically" wording is what triggered the subagent fan-out.
+  posted 2026-12-04 · @fizzychicken · 57.8K views · concept: agent identity files (SOUL.md, CLAUDE.md, persona scaffolds) · url: https://x.com/fizzychicken/status/2128779375457812875
 
 - [Claude](https://x.com/claudeai/status/2127510153205608636) — 2026-12-01: Anthropic announced Claude Projects in beta for Team and Enterprise plans: hand Claude a large job (an RFP response, a code migration) and it splits the work into threads that run in parallel and keep working after you close your laptop. It starts from a single conversation in Claude Code; org admins decide whether it's enabled, and it's also in beta for select Pro/Max users in cloud sessions.
   posted 2026-11-30 · @claudeai · 1M views · concept: managing agent teams · url: https://x.com/claudeai/status/2127510153205608636
@@ -2248,7 +2271,7 @@
   posted 2026-07-03 · @danielmiessler · 21.6K views · concept: Fable 5 access & usage · url: https://x.com/danielmiessler/status/2073076322390384798
 
 - [Dhilip Subramanian](https://x.com/sdhilip/status/2072334422414876957) — 2026-07-02: Dhilip walks through his 7-skill Claude Code setup and what each earns its spot for: data engineering (dbt/Airflow), gstack, grill-me, superpowers (spec/plan/TDD), impeccable (UI audit), last30days, and printing-press (API/site to token-light CLI). Advice: start small, add a skill only when you hit a job your current ones can't do.
-  posted 2026-07-01 · @sdhilip · 26.6K views · concept: context economy — routing tables beat big context · url: https://x.com/sdhilip/status/2072334422414876957
+  posted 2026-07-01 · @sdhilip · 26.6K views · concept: Claude Code setup & usage · url: https://x.com/sdhilip/status/2072334422414876957
 
 - [Andrew Ng](https://x.com/andrewyng/status/2071988145667928442) — 2026-07-02: Andrew Ng's 'loop engineering' letter lays out three nested loops for building 0-to-1 products: the fast agentic coding loop (agent writes/tests/iterates every few minutes), the developer feedback loop (human steers over tens of minutes to hours), and the slow external feedback loop (alpha testers, A/B tests over days). Humans retain a context advantage, so engineers increasingly play a partial product-management role.
   posted 2026-06-30 · @AndrewYNg · 622.9K views · concept: loop engineering · url: https://x.com/andrewyng/status/2071988145667928442 · links: https://x.com/AndrewYNg/status/2071988145667928442
@@ -2668,7 +2691,7 @@
   posted 2026-01-17 · @giyu_codes · 805.9K views · concept: Claude Code setup & usage · url: https://x.com/giyu_codes/status/2012420750855012428 · links: https://x.com/affaan
 
 - [Gregor Zunic](https://x.com/gregpr07/status/2012052139384979773) — 2026-01-16: Gregor Zunic (Browser Use) argues 'The Bitter Lesson of Agent Frameworks': all the value is in the RL'd model, not thousands of lines of abstractions. An agent is just a for-loop of tool calls that runs until the model stops. Abstractions freeze assumptions and fight what the model already learned; agent frameworks fail because their action spaces are incomplete, not because models are weak. Their fix: start with maximal capability then restrict ('vibe-restrict' via evals). BU Agent gives the model raw Chrome DevTools Protocol + extension APIs for a near-complete action space. Also covers a minimal model-agnostic Chat wrapper (Anthropic/OpenAI/Google), ephemeral messages to keep massive DOM/screenshot state out of context, and the done() tool for explicit completion. Reliability (retries, rate limits, compaction) is ops, not the agent. Open-sourcing as agent-sdk (includes a Claude Code re-implementation).
-  posted 2026-01-16 · @gregpr07 · 255.4K views · concept: agents as constrained software — making bad shapes unexpressible · url: https://x.com/gregpr07/status/2012052139384979773
+  posted 2026-01-16 · @gregpr07 · 255.4K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/gregpr07/status/2012052139384979773
 
 - [Jarrod Watts](https://x.com/jarrodwatts/status/2009200810870428123) — 2026-01-08: Jarrod Watts open-sourced his 'claude-code-config' repo containing all the agents, commands, hooks, rules, skills, and plugins he's made or collected over the past few months — described as simple but effective enhancements he'll keep updating. A ready-made reference config for a team standardizing Claude Code setups.
   posted 2026-01-08 · @jarrodwatts · 168.1K views · concept: Claude Code session workflows — handoffs, messaging & retention · url: https://x.com/jarrodwatts/status/2009200810870428123
@@ -2715,7 +2738,10 @@
 - [curvedinf](https://github.com/curvedinf/dir-assistant) — 2024-06-18: dir-assistant is a pip-installable CLI that recursively indexes the text files in your directory so you can chat with them via a local or API LLM, auto-injecting the most contextually relevant files. It uses CGRAG (Contextually Guided RAG) for file selection, supports interactive and single-prompt modes (including auto file edits + git commits), many local acceleration backends and all major LLM APIs via LiteLLM, and optimizes prompt/context caching (50-90% cache hits).
   @curvedinf · url: https://github.com/curvedinf/dir-assistant
 
-### Dev Practices (466)
+### Dev Practices (467)
+
+- [Martin Scott](https://x.com/fizzychicken/status/2128779375457812875) — 2026-12-04: Martin Scott reports pasting the first paragraph of a prompt from @poteto into Opus: "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually..." The run moved rules out of agent markdown into a Python check script the agent calls to validate its work, cut his agent markdown by 50%, and spun up 79 headless subagents to verify — about $17 of tokens in 10 minutes. His takeaway: rules enforced by a script cost no context tokens and apply 100% of the time; the "prove empirically" wording is what triggered the subagent fan-out.
+  posted 2026-12-04 · @fizzychicken · 57.8K views · concept: agent identity files (SOUL.md, CLAUDE.md, persona scaffolds) · url: https://x.com/fizzychicken/status/2128779375457812875
 
 - [Alexey Fateev](https://x.com/superalesha/status/2127470598016409981) — 2026-12-01: Alexey Fateev's "I deleted Linux" thread: a 113 KB pure x86-64 assembly OS that boots with no disk, runs a ~2B LLM (MiniCPM5-2B) on bare-metal CPU, and has the model write games like Flappy Bird, Tetris and Arkanoid in raw assembly that the kernel assembles and launches at runtime. This emailed post is the release link — weights, kernel and bootable ISO at huggingface.co/alesha-pro/I-Deleted-Linux-ZeroApp-2B, source at github.com/alesha-pro/llm.asm (both URLs were truncated on the page, so check them). The thread also notes pure SFT failed on held-out prompts (0/32 compiled) and GRPO was needed to get working, self-repairing code.
   posted 2026-11-30 · @superalesha · 31.3K views · url: https://x.com/superalesha/status/2127470598016409981 · links: https://huggingface.co/alesha-pro/I-Deleted-Linux-ZeroApp-2B https://github.com/alesha-pro/llm.asm
@@ -2844,7 +2870,7 @@
   posted 2026-10-22 · @choopyplug1 · concept: managing agent teams · url: https://x.com/choopyplug1/status/2113379716975538332
 
 - [Junyao Yang et al.](https://arxiv.org/abs/2610.22192) — 2026-10-23: arXiv paper (Oct 15, 2026, cs.AI) from Junyao Yang et al.: Terminal-RSI trains terminal agents by alternating Recursive Self-Rewrite of verified trajectories with critic-inheriting Recursive Policy-Refine (RL with TB-GAE and dense/success-prioritized rewards). The resulting 27B model (Qwen3.8 base) scores 19.84% on Terminal-Bench 4.0 and 86.52% on 2.1, with strict completion on LHTB rising from 0/46 to 5/46. Self-improvement and RL recipe for agentic terminal/coding tasks.
-  concept: loop engineering · url: https://arxiv.org/abs/2610.22192
+  concept: agentic code review at production scale · url: https://arxiv.org/abs/2610.22192
 
 - [Yarchi](https://x.com/undefinedKi/status/2113253566295027888) — 2026-10-22: Yarchi's thread summarizing Meta's reported internal agent setup (3-4 days down to under 1 hour): a rule-driven router agent in front of 14 siloed expert agents with a uniform structure and on-demand knowledge files, plus tips for copying it. Secondhand summary of Meta's claims; quotes his own agent-harness design article.
   posted 2026-10-22 · @undefinedki · 6.9K views · concept: agents as constrained software — making bad shapes unexpressible · url: https://x.com/undefinedKi/status/2113253566295027888
@@ -2994,7 +3020,7 @@
   posted 2026-09-15 · @vtrivedy10 · 11.5K views · concept: vibecode-to-production via agent skills · url: https://x.com/vtrivedy10/status/2099902899341926641
 
 - [rvaniaaa](https://x.com/rvaniaaaa/status/2099881788826902678) — 2026-09-16: Compares two teams on the same task with the same model where one spent $200 on compute and one $9, and attributes the quality gap to who checked the work. The better setup split the job across three separate agents (one writes a spec, one builds, one drives the result in a browser and grades it with no memory of having built it) and took 6 hours versus 20 minutes. Three decisions explain the gap: the builder never grades its own work, dangerous actions are removed from the environment rather than prompted about (a sealed folder with no network dropped permission prompts 84%), and rules live outside the context window.
-  posted 2026-09-15 · @rvaniaaaa · 996 views · concept: elite-skill masterclass content · url: https://x.com/rvaniaaaa/status/2099881788826902678
+  posted 2026-09-15 · @rvaniaaaa · 996 views · concept: agent identity files (SOUL.md, CLAUDE.md, persona scaffolds) · url: https://x.com/rvaniaaaa/status/2099881788826902678
 
 - [Charlie Hills](https://x.com/charliejhills/status/2099879785363304546) — 2026-09-16: A four-step method for imposing a graph on an overloaded Claude Code folder (charliehills.substack.com/p/graph-engineering-claude-code): prompt one writes MAP.md, then check for conflicts, duplicates and unlinked work, approve the smallest fixes, and use a third prompt to update CLAUDE.md. The author ran it on his own folders and found 1,840 of 2,364 documents (78%) with nothing pointing at them. Notes he verifies whether each connection is FOUND or GUESSED before trusting it, and frames the goal as onboarding a team into his system without him in the middle.
   posted 2026-09-15 · @charliejhills · 57K views · concept: Claude Code session workflows — handoffs, messaging & retention · url: https://x.com/charliejhills/status/2099879785363304546 · links: https://charliehills.substack.com/p/graph-engineering-claude-code
@@ -3291,7 +3317,7 @@
   posted 2026-07-02 · @sairahul1 · 241.3K views · concept: loop engineering · url: https://x.com/sairahul1/status/2072749611471835229 · links: https://signals.forwardfuture.com/loop-library
 
 - [Dhilip Subramanian](https://x.com/sdhilip/status/2072334422414876957) — 2026-07-02: Dhilip walks through his 7-skill Claude Code setup and what each earns its spot for: data engineering (dbt/Airflow), gstack, grill-me, superpowers (spec/plan/TDD), impeccable (UI audit), last30days, and printing-press (API/site to token-light CLI). Advice: start small, add a skill only when you hit a job your current ones can't do.
-  posted 2026-07-01 · @sdhilip · 26.6K views · concept: context economy — routing tables beat big context · url: https://x.com/sdhilip/status/2072334422414876957
+  posted 2026-07-01 · @sdhilip · 26.6K views · concept: Claude Code setup & usage · url: https://x.com/sdhilip/status/2072334422414876957
 
 - [Andrew Ng](https://x.com/andrewyng/status/2071988145667928442) — 2026-07-02: Andrew Ng's 'loop engineering' letter lays out three nested loops for building 0-to-1 products: the fast agentic coding loop (agent writes/tests/iterates every few minutes), the developer feedback loop (human steers over tens of minutes to hours), and the slow external feedback loop (alpha testers, A/B tests over days). Humans retain a context advantage, so engineers increasingly play a partial product-management role.
   posted 2026-06-30 · @AndrewYNg · 622.9K views · concept: loop engineering · url: https://x.com/andrewyng/status/2071988145667928442 · links: https://x.com/AndrewYNg/status/2071988145667928442
@@ -4002,7 +4028,7 @@
   posted 2026-01-17 · @giyu_codes · 805.9K views · concept: Claude Code setup & usage · url: https://x.com/giyu_codes/status/2012420750855012428 · links: https://x.com/affaan
 
 - [Gregor Zunic](https://x.com/gregpr07/status/2012052139384979773) — 2026-01-16: Gregor Zunic (Browser Use) argues 'The Bitter Lesson of Agent Frameworks': all the value is in the RL'd model, not thousands of lines of abstractions. An agent is just a for-loop of tool calls that runs until the model stops. Abstractions freeze assumptions and fight what the model already learned; agent frameworks fail because their action spaces are incomplete, not because models are weak. Their fix: start with maximal capability then restrict ('vibe-restrict' via evals). BU Agent gives the model raw Chrome DevTools Protocol + extension APIs for a near-complete action space. Also covers a minimal model-agnostic Chat wrapper (Anthropic/OpenAI/Google), ephemeral messages to keep massive DOM/screenshot state out of context, and the done() tool for explicit completion. Reliability (retries, rate limits, compaction) is ops, not the agent. Open-sourcing as agent-sdk (includes a Claude Code re-implementation).
-  posted 2026-01-16 · @gregpr07 · 255.4K views · concept: agents as constrained software — making bad shapes unexpressible · url: https://x.com/gregpr07/status/2012052139384979773
+  posted 2026-01-16 · @gregpr07 · 255.4K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/gregpr07/status/2012052139384979773
 
 - [Paul Solt](https://x.com/paulsolt/status/2012010080414081188) — 2026-01-16: Paul Solt's 7 beginner tips for OpenAI Codex: (1) start with GPT-5.2-Codex 'high' reasoning - enough for most work, avoid xhigh unless tricky; (2) when reasoning doesn't help, give agents better up-to-date local docs (he uses DocSetQuery to turn Dash DocSets into local Markdown); (3) read Peter Steinberger's (@steipete) 'shipping at inference speed' post; (4) borrow from Peter's agents.md and agent-scripts (e.g. 'committer' for atomic commits with multiple agents in one folder); (5) just talk to Codex - no complex rules or huge plan files; work one aspect at a time and parallelize projects while waiting; (6) ask agents to copy structure/Makefiles from other projects; (7) you'll likely need YOLO/danger mode to avoid constant approval nagging.
   posted 2026-01-16 · @PaulSolt · 237.3K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/paulsolt/status/2012010080414081188 · links: https://x.com/joelreymont https://github.com/PaulSolt/DocSetQuery https://github.com/steipete/agent-scripts
@@ -4340,7 +4366,7 @@
   posted 2026-07-03 · @archiveexplorer · concept: Claude Code setup & usage · url: https://x.com/archiveexplorer/status/2073136973162872897
 
 - [Dhilip Subramanian](https://x.com/sdhilip/status/2072334422414876957) — 2026-07-02: Dhilip walks through his 7-skill Claude Code setup and what each earns its spot for: data engineering (dbt/Airflow), gstack, grill-me, superpowers (spec/plan/TDD), impeccable (UI audit), last30days, and printing-press (API/site to token-light CLI). Advice: start small, add a skill only when you hit a job your current ones can't do.
-  posted 2026-07-01 · @sdhilip · 26.6K views · concept: context economy — routing tables beat big context · url: https://x.com/sdhilip/status/2072334422414876957
+  posted 2026-07-01 · @sdhilip · 26.6K views · concept: Claude Code setup & usage · url: https://x.com/sdhilip/status/2072334422414876957
 
 - [Akshay](https://x.com/akshay_pachaar/status/2071509401224261823) — 2026-06-29: Walkthrough of Google's Agents CLI as tooling for Karpathy's "agentic engineering" (spec design, eval loops, security). One setup command injects 7 ADK-specific skills into a coding agent; author built and deployed a RAG agent end-to-end with Claude Code, including 20 LLM-as-judge eval scenarios and enterprise registration.
   posted 2026-06-29 · @akshay_pachaar · 224.1K views · concept: agents as constrained software — making bad shapes unexpressible · url: https://x.com/akshay_pachaar/status/2071509401224261823
@@ -4780,7 +4806,13 @@
 - [Mervin Praison](https://x.com/mervinpraison/status/1881788246684013011) — 2025-01-22: Shows a 100% local RAG AI agent with reasoning: DeepSeek via Ollama for the LLM, PraisonAI to build the agent in a few lines, Nomic embeddings, and a Streamlit UI—code included in the thread.
   posted 2025-01-21 · @MervinPraison · 59.8K views · url: https://x.com/mervinpraison/status/1881788246684013011
 
-### Prompting (156)
+### Prompting (158)
+
+- [Martin Scott](https://x.com/fizzychicken/status/2128779375457812875) — 2026-12-04: Martin Scott reports pasting the first paragraph of a prompt from @poteto into Opus: "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually..." The run moved rules out of agent markdown into a Python check script the agent calls to validate its work, cut his agent markdown by 50%, and spun up 79 headless subagents to verify — about $17 of tokens in 10 minutes. His takeaway: rules enforced by a script cost no context tokens and apply 100% of the time; the "prove empirically" wording is what triggered the subagent fan-out.
+  posted 2026-12-04 · @fizzychicken · 57.8K views · concept: agent identity files (SOUL.md, CLAUDE.md, persona scaffolds) · url: https://x.com/fizzychicken/status/2128779375457812875
+
+- [Drew Breunig](https://x.com/dbreunig/status/2127796615297613967) — 2026-12-04: Drew Breunig introduces SideQuestions, a DSPy optimizer built for Jev-style decision ("system one") models: it evaluates a program, has a large LLM propose extra questions that might inform the task, then fits a regression over the answers and drops questions that add nothing, repeating the propose-and-fit loop with GEPA. It exploits the fact that these models cache one state for many questions and return floats, so extra questions are cheap — reported average +26 accuracy across benchmarks for ~6 ms added latency and $0.02 per 1k calls, beating ReAnchor on almost every benchmark at higher cost. The post carries a 22-second video; no repo or paper link was visible on the page.
+  posted 2026-12-01 · @dbreunig · 90.2K views · concept: applied decision-model routing — gating agents with Jev · url: https://x.com/dbreunig/status/2127796615297613967
 
 - [Viv](https://x.com/vtrivedy10/status/2122395548208762905) — 2026-11-17: Viv (LangChain) argues that being more ambitious with agents means putting them in charge of persistent goals rather than one-off tasks: not "go research agent benchmarks" but "you're in charge of our benchmarks — research daily and orchestrate work so we keep building better ones." He names the tension between how well agents fill in nuance and how well we specify goals (any room for agent choice often turns to slop), and says the systems to build are ones that accept somewhat fuzzy goals while giving agents the tooling and context to self-verify. Quotes Harrison Chase's X Article "From tasks to goals" on how that shift changes what an agent does, needs, and how it's built.
   posted 2026-11-16 · @vtrivedy10 · 4,332 views · concept: Forward Deployed Engineers — the durable AI-era role · url: https://x.com/vtrivedy10/status/2122395548208762905
@@ -4981,7 +5013,7 @@
   posted 2026-06-27 · @zostaff · 176.6K views · concept: managing agent teams · url: https://x.com/zostaff/status/2070852153594290195
 
 - [Movez](https://x.com/0xmovez/status/2068763235587694769) — 2026-06-23: Movez highlights an Andrew Ng talk on building self-improving agentic systems from scratch, quoting Ng that AI agents now handle 100% of his tasks and that self-improving loops will replace prompting within 3-6 months. Quote-tweets his own article on a 300-agent swarm running on Kimi K2.6 verified by Opus 4.8. Heavy promotional framing.
-  posted 2026-06-21 · @0xMovez · 922.4K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/0xmovez/status/2068763235587694769
+  posted 2026-06-21 · @0xMovez · 922.4K views · concept: loop engineering · url: https://x.com/0xmovez/status/2068763235587694769
 
 - [Codez](https://x.com/0xcodez/status/2064374643729773029) — 2026-06-23: A long-form Loop engineering roadmap arguing the leverage point in agentic coding has moved from writing prompts to designing self-running loops. Covers the 4-condition test for when a loop is worth building (task repeats, automated verification, token budget, senior-engineer tooling), the five building blocks (automations like /loop and /goal, git worktrees, skills, MCP connectors, sub-agents), the maker/checker split, the Ralph Wiggum quiet-failure mode, comprehension debt and cognitive surrender, and the security tax of unattended loops. Cites Anthropic engineering docs and Addy Osmani.
   posted 2026-06-09 · @0xCodez · 4M views · concept: loop engineering · url: https://x.com/0xcodez/status/2064374643729773029
@@ -5250,7 +5282,13 @@
 - [Tom Dörr](https://github.com/tom-doerr/dotfiles/blob/master/instruction.md) — 2025-01-04: Tom Dörr's AI-coding-agent instruction file (an AGENTS.md-style rules doc): single-letter command aliases (c=continue, rc=reduce complexity, acp=add/commit/push, t=add tests), strict engineering rules (no fallbacks, don't swallow exceptions, TDD with many asserts, uv over pip, work on git branches, keep complexity low, don't weaken the linter), and ready-to-paste DSPy optimizer snippets (BootstrapFewShotWithRandomSearch, MIPROv2, SIMBA).
   @tom-doerr · concept: agent identity files (SOUL.md, CLAUDE.md, persona scaffolds) · url: https://github.com/tom-doerr/dotfiles/blob/master/instruction.md
 
-### Research (291)
+### Research (293)
+
+- [Nicolò Boschi](https://x.com/nicoloboschi/status/2128511684197183957) — 2026-12-04: Nicolò Boschi, lead engineer of the Hindsight memory system, rebuts @arjunkmrm's "bitter lesson for agent memory" post (an agent running SQL over its own raw event logs hits SOTA on memory benchmarks). He agrees on keeping the raw log and giving agents full-text search, but argues the benchmarks (BEAM, LongMemEval, DolphinBench, LoCoMo) test one-shot answering for interactive agents, while the post ran a loop of searches without reporting latency. His framing: three agent families (interactive, deep work, background), memory either answers or advises, and every approach trades off four dilemmas — when to store, when to search, what to search for, and how to keep memory true; raw logs are free at write time but pay on every query. Also claims mem0's published DolphinBench numbers for Hindsight used a broken setup. Note the author has a stake in the outcome, which he states up front.
+  posted 2026-12-03 · @nicoloboschi · 22.7K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/nicoloboschi/status/2128511684197183957
+
+- [Drew Breunig](https://x.com/dbreunig/status/2127796615297613967) — 2026-12-04: Drew Breunig introduces SideQuestions, a DSPy optimizer built for Jev-style decision ("system one") models: it evaluates a program, has a large LLM propose extra questions that might inform the task, then fits a regression over the answers and drops questions that add nothing, repeating the propose-and-fit loop with GEPA. It exploits the fact that these models cache one state for many questions and return floats, so extra questions are cheap — reported average +26 accuracy across benchmarks for ~6 ms added latency and $0.02 per 1k calls, beating ReAnchor on almost every benchmark at higher cost. The post carries a 22-second video; no repo or paper link was visible on the page.
+  posted 2026-12-01 · @dbreunig · 90.2K views · concept: applied decision-model routing — gating agents with Jev · url: https://x.com/dbreunig/status/2127796615297613967
 
 - [Alexey Fateev](https://x.com/superalesha/status/2127470598016409981) — 2026-12-01: Alexey Fateev's "I deleted Linux" thread: a 113 KB pure x86-64 assembly OS that boots with no disk, runs a ~2B LLM (MiniCPM5-2B) on bare-metal CPU, and has the model write games like Flappy Bird, Tetris and Arkanoid in raw assembly that the kernel assembles and launches at runtime. This emailed post is the release link — weights, kernel and bootable ISO at huggingface.co/alesha-pro/I-Deleted-Linux-ZeroApp-2B, source at github.com/alesha-pro/llm.asm (both URLs were truncated on the page, so check them). The thread also notes pure SFT failed on held-out prompts (0/32 compiled) and GRPO was needed to get working, self-repairing code.
   posted 2026-11-30 · @superalesha · 31.3K views · url: https://x.com/superalesha/status/2127470598016409981 · links: https://huggingface.co/alesha-pro/I-Deleted-Linux-ZeroApp-2B https://github.com/alesha-pro/llm.asm
@@ -5331,7 +5369,7 @@
   posted 2026-10-22 · @anthropicai · 1.3M views · concept: Claude Code setup & usage · url: https://x.com/anthropicai/status/2113390212911083894 · links: https://github.com/slop-lang/slop
 
 - [Junyao Yang et al.](https://arxiv.org/abs/2610.22192) — 2026-10-23: arXiv paper (Oct 15, 2026, cs.AI) from Junyao Yang et al.: Terminal-RSI trains terminal agents by alternating Recursive Self-Rewrite of verified trajectories with critic-inheriting Recursive Policy-Refine (RL with TB-GAE and dense/success-prioritized rewards). The resulting 27B model (Qwen3.8 base) scores 19.84% on Terminal-Bench 4.0 and 86.52% on 2.1, with strict completion on LHTB rising from 0/46 to 5/46. Self-improvement and RL recipe for agentic terminal/coding tasks.
-  concept: loop engineering · url: https://arxiv.org/abs/2610.22192
+  concept: agentic code review at production scale · url: https://arxiv.org/abs/2610.22192
 
 - [Arvid Kahl](https://x.com/arvidkahl/status/2113090822115889410) — 2026-10-22: Arvid Kahl endorses Proof Driven Development: GitHub Next / Microsoft Research's PDD Kit turns a plan into a formal spec and proves agent-written code satisfies it for every input, as an answer to cheap, rarely-reviewed agent-written tests. Flagged 'read today'.
   posted 2026-10-22 · @arvidkahl · 26.6K views · url: https://x.com/arvidkahl/status/2113090822115889410
@@ -5529,7 +5567,7 @@
   posted 2026-08-20 · @MiaAI_lab · 47K views · concept: local model serving on consumer GPUs — quantization & throughput · url: https://x.com/miaai_lab/status/2090327658508763516 · links: https://github.com/MiaAI-Lab/Qwen3.8-27B-RTX-6000-PRO-SGLang-DSpark
 
 - [James Zou](https://x.com/james_y_zou/status/2090094352307736801) — 2026-08-21: Zou announces 'Physics of Agents,' new work on what happens when many AI agents interact and influence each other at scale. The claim is that the collective dynamics of interacting agent populations follow compact, predictive laws borrowed from statistical physics, making emergent multi-agent behavior forecastable rather than purely empirical. No paper link in the post itself.
-  posted 2026-08-19 · @james_y_zou · 117.6K views · concept: agentic code review at production scale · url: https://x.com/james_y_zou/status/2090094352307736801
+  posted 2026-08-19 · @james_y_zou · 117.6K views · concept: agents-as-judges-of-agents — bossman supervisor / self-verification · url: https://x.com/james_y_zou/status/2090094352307736801
 
 - [Brian Roemmele](https://x.com/brianroemmele/status/2088069286850179288) — 2026-08-14: Walkthrough of 'Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity' (arxiv.org/pdf/2510.01171), a Stanford-involved paper arguing RLHF alignment induces mode collapse and typicality bias that flattens model creativity. Offers a training-free prompt-side fix to recover output diversity without retraining.
   posted 2026-08-14 · @brianroemmele · — views · concept: agentic code review at production scale · url: https://x.com/brianroemmele/status/2088069286850179288 · links: https://arxiv.org/pdf/2510.01171
@@ -7576,7 +7614,7 @@
   posted 2026-06-24 · @HuggingModels · 206.1K views · concept: local model serving on consumer GPUs — quantization & throughput · url: https://x.com/huggingmodels/status/2069750892287721960
 
 - [Movez](https://x.com/0xmovez/status/2068763235587694769) — 2026-06-23: Movez highlights an Andrew Ng talk on building self-improving agentic systems from scratch, quoting Ng that AI agents now handle 100% of his tasks and that self-improving loops will replace prompting within 3-6 months. Quote-tweets his own article on a 300-agent swarm running on Kimi K2.6 verified by Opus 4.8. Heavy promotional framing.
-  posted 2026-06-21 · @0xMovez · 922.4K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/0xmovez/status/2068763235587694769
+  posted 2026-06-21 · @0xMovez · 922.4K views · concept: loop engineering · url: https://x.com/0xmovez/status/2068763235587694769
 
 - [How To Prompt](https://x.com/howtoprompt__/status/2067176008445513800) — 2026-06-17: Engagement-farmed post claiming an open-source repo compresses 60M text chunks from 201GB to ~6GB (97% smaller) with no accuracy loss, running fully private on a standard laptop with no cloud or GPU — pitched as making vector databases obsolete. No repo link was surfaced in the post or visible replies, so the project would need to be located before the claim can be evaluated.
   posted 2026-06-17 · @howtoprompt__ · 90.1K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/howtoprompt__/status/2067176008445513800
@@ -7966,6 +8004,18 @@
 
 ### Dec 2026
 
+- **2026-12-04** | [Martin Scott](https://x.com/fizzychicken/status/2128779375457812875) | prompting, claude-code, agent-design, dev-practices
+  Martin Scott reports pasting the first paragraph of a prompt from @poteto into Opus: "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually..." The run moved rules out of agent markdown into a Python check script the agent calls to validate its work, cut his agent markdown by 50%, and spun up 79 headless subagents to verify — about $17 of tokens in 10 minutes. His takeaway: rules enforced by a script cost no context tokens and apply 100% of the time; the "prove empirically" wording is what triggered the subagent fan-out.
+  posted 2026-12-04 · @fizzychicken · 57.8K views · concept: agent identity files (SOUL.md, CLAUDE.md, persona scaffolds) · url: https://x.com/fizzychicken/status/2128779375457812875
+
+- **2026-12-04** | [Nicolò Boschi](https://x.com/nicoloboschi/status/2128511684197183957) | agent-design, research
+  Nicolò Boschi, lead engineer of the Hindsight memory system, rebuts @arjunkmrm's "bitter lesson for agent memory" post (an agent running SQL over its own raw event logs hits SOTA on memory benchmarks). He agrees on keeping the raw log and giving agents full-text search, but argues the benchmarks (BEAM, LongMemEval, DolphinBench, LoCoMo) test one-shot answering for interactive agents, while the post ran a loop of searches without reporting latency. His framing: three agent families (interactive, deep work, background), memory either answers or advises, and every approach trades off four dilemmas — when to store, when to search, what to search for, and how to keep memory true; raw logs are free at write time but pay on every query. Also claims mem0's published DolphinBench numbers for Hindsight used a broken setup. Note the author has a stake in the outcome, which he states up front.
+  posted 2026-12-03 · @nicoloboschi · 22.7K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/nicoloboschi/status/2128511684197183957
+
+- **2026-12-04** | [Drew Breunig](https://x.com/dbreunig/status/2127796615297613967) | prompting, research, agent-design
+  Drew Breunig introduces SideQuestions, a DSPy optimizer built for Jev-style decision ("system one") models: it evaluates a program, has a large LLM propose extra questions that might inform the task, then fits a regression over the answers and drops questions that add nothing, repeating the propose-and-fit loop with GEPA. It exploits the fact that these models cache one state for many questions and return floats, so extra questions are cheap — reported average +26 accuracy across benchmarks for ~6 ms added latency and $0.02 per 1k calls, beating ReAnchor on almost every benchmark at higher cost. The post carries a 22-second video; no repo or paper link was visible on the page.
+  posted 2026-12-01 · @dbreunig · 90.2K views · concept: applied decision-model routing — gating agents with Jev · url: https://x.com/dbreunig/status/2127796615297613967
+
 - **2026-12-01** | [Claude](https://x.com/claudeai/status/2127510153205608636) | claude-code, agent-design, industry
   Anthropic announced Claude Projects in beta for Team and Enterprise plans: hand Claude a large job (an RFP response, a code migration) and it splits the work into threads that run in parallel and keep working after you close your laptop. It starts from a single conversation in Claude Code; org admins decide whether it's enabled, and it's also in beta for select Pro/Max users in cloud sessions.
   posted 2026-11-30 · @claudeai · 1M views · concept: managing agent teams · url: https://x.com/claudeai/status/2127510153205608636
@@ -8260,7 +8310,7 @@
 
 - **2026-10-23** | [Junyao Yang et al.](https://arxiv.org/abs/2610.22192) | research, agent-design, dev-practices
   arXiv paper (Oct 15, 2026, cs.AI) from Junyao Yang et al.: Terminal-RSI trains terminal agents by alternating Recursive Self-Rewrite of verified trajectories with critic-inheriting Recursive Policy-Refine (RL with TB-GAE and dense/success-prioritized rewards). The resulting 27B model (Qwen3.8 base) scores 19.84% on Terminal-Bench 4.0 and 86.52% on 2.1, with strict completion on LHTB rising from 0/46 to 5/46. Self-improvement and RL recipe for agentic terminal/coding tasks.
-  concept: loop engineering · url: https://arxiv.org/abs/2610.22192
+  concept: agentic code review at production scale · url: https://arxiv.org/abs/2610.22192
 
 - **2026-10-22** | [Yarchi](https://x.com/undefinedKi/status/2113253566295027888) | agent-design, dev-practices, industry
   Yarchi's thread summarizing Meta's reported internal agent setup (3-4 days down to under 1 hour): a rule-driven router agent in front of 14 siloed expert agents with a uniform structure and on-demand knowledge files, plus tips for copying it. Secondhand summary of Meta's claims; quotes his own agent-harness design article.
@@ -8682,7 +8732,7 @@
 
 - **2026-09-16** | [rvaniaaa](https://x.com/rvaniaaaa/status/2099881788826902678) | agent-design, dev-practices
   Compares two teams on the same task with the same model where one spent $200 on compute and one $9, and attributes the quality gap to who checked the work. The better setup split the job across three separate agents (one writes a spec, one builds, one drives the result in a browser and grades it with no memory of having built it) and took 6 hours versus 20 minutes. Three decisions explain the gap: the builder never grades its own work, dangerous actions are removed from the environment rather than prompted about (a sealed folder with no network dropped permission prompts 84%), and rules live outside the context window.
-  posted 2026-09-15 · @rvaniaaaa · 996 views · concept: elite-skill masterclass content · url: https://x.com/rvaniaaaa/status/2099881788826902678
+  posted 2026-09-15 · @rvaniaaaa · 996 views · concept: agent identity files (SOUL.md, CLAUDE.md, persona scaffolds) · url: https://x.com/rvaniaaaa/status/2099881788826902678
 
 - **2026-09-16** | [Charlie Hills](https://x.com/charliejhills/status/2099879785363304546) | claude-code, dev-practices, prompting
   A four-step method for imposing a graph on an overloaded Claude Code folder (charliehills.substack.com/p/graph-engineering-claude-code): prompt one writes MAP.md, then check for conflicts, duplicates and unlinked work, approve the smallest fixes, and use a third prompt to update CLAUDE.md. The author ran it on his own folders and found 1,840 of 2,364 documents (78%) with nothing pointing at them. Notes he verifies whether each connection is FOUND or GUESSED before trusting it, and frames the goal as onboarding a team into his system without him in the middle.
@@ -8992,7 +9042,7 @@
 
 - **2026-08-21** | [James Zou](https://x.com/james_y_zou/status/2090094352307736801) | research, agent-design
   Zou announces 'Physics of Agents,' new work on what happens when many AI agents interact and influence each other at scale. The claim is that the collective dynamics of interacting agent populations follow compact, predictive laws borrowed from statistical physics, making emergent multi-agent behavior forecastable rather than purely empirical. No paper link in the post itself.
-  posted 2026-08-19 · @james_y_zou · 117.6K views · concept: agentic code review at production scale · url: https://x.com/james_y_zou/status/2090094352307736801
+  posted 2026-08-19 · @james_y_zou · 117.6K views · concept: agents-as-judges-of-agents — bossman supervisor / self-verification · url: https://x.com/james_y_zou/status/2090094352307736801
 
 - **2026-08-21** | [BasedBiohacker](https://x.com/basedbiohacker/status/2071982410082734111) | biohacking, questionable
   Nootropics thread arguing modafinil plus bromantane is a complementary pairing because modafinil prolongs synaptic dopamine while bromantane upregulates tyrosine hydroxylase to increase production, with the author claiming 12+ hours of focus and no tolerance or dependency. The mechanism sketch is the substantive part; the safety claims are asserted rather than sourced and the author appends 'not medical advice.' Modafinil is a prescription-only Schedule IV drug in the US and bromantane is not approved there at all, though both are regulated differently elsewhere.
@@ -9522,7 +9572,7 @@
 
 - **2026-07-02** | [Dhilip Subramanian](https://x.com/sdhilip/status/2072334422414876957) | claude-code, skills-mcp, dev-practices
   Dhilip walks through his 7-skill Claude Code setup and what each earns its spot for: data engineering (dbt/Airflow), gstack, grill-me, superpowers (spec/plan/TDD), impeccable (UI audit), last30days, and printing-press (API/site to token-light CLI). Advice: start small, add a skill only when you hit a job your current ones can't do.
-  posted 2026-07-01 · @sdhilip · 26.6K views · concept: context economy — routing tables beat big context · url: https://x.com/sdhilip/status/2072334422414876957
+  posted 2026-07-01 · @sdhilip · 26.6K views · concept: Claude Code setup & usage · url: https://x.com/sdhilip/status/2072334422414876957
 
 - **2026-07-02** | [Andrew Ng](https://x.com/andrewyng/status/2071988145667928442) | agent-design, dev-practices, claude-code, management
   Andrew Ng's 'loop engineering' letter lays out three nested loops for building 0-to-1 products: the fast agentic coding loop (agent writes/tests/iterates every few minutes), the developer feedback loop (human steers over tens of minutes to hours), and the slow external feedback loop (alpha testers, A/B tests over days). Humans retain a context advantage, so engineers increasingly play a partial product-management role.
@@ -9608,7 +9658,7 @@
 
 - **2026-06-23** | [Movez](https://x.com/0xmovez/status/2068763235587694769) | agent-design, prompting, questionable
   Movez highlights an Andrew Ng talk on building self-improving agentic systems from scratch, quoting Ng that AI agents now handle 100% of his tasks and that self-improving loops will replace prompting within 3-6 months. Quote-tweets his own article on a 300-agent swarm running on Kimi K2.6 verified by Opus 4.8. Heavy promotional framing.
-  posted 2026-06-21 · @0xMovez · 922.4K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/0xmovez/status/2068763235587694769
+  posted 2026-06-21 · @0xMovez · 922.4K views · concept: loop engineering · url: https://x.com/0xmovez/status/2068763235587694769
 
 - **2026-06-23** | [Avi Chawla](https://x.com/_avichawla/status/2068657496936616314) | research, agent-design, dev-practices
   Avi Chawla explains why BM25, a 30-year-old keyword ranking algorithm with no training or embeddings, still powers Elasticsearch/OpenSearch and excels at exact-match retrieval where embeddings struggle, making hybrid (BM25 + vector) search the default in top RAG systems. He closes on the UX problem of highlighting which span actually drove a semantic match, pointing to his co-founder's article.
@@ -11570,7 +11620,7 @@
 
 - **2026-01-16** | [Gregor Zunic](https://x.com/gregpr07/status/2012052139384979773) | agent-design, dev-practices, claude-code
   Gregor Zunic (Browser Use) argues 'The Bitter Lesson of Agent Frameworks': all the value is in the RL'd model, not thousands of lines of abstractions. An agent is just a for-loop of tool calls that runs until the model stops. Abstractions freeze assumptions and fight what the model already learned; agent frameworks fail because their action spaces are incomplete, not because models are weak. Their fix: start with maximal capability then restrict ('vibe-restrict' via evals). BU Agent gives the model raw Chrome DevTools Protocol + extension APIs for a near-complete action space. Also covers a minimal model-agnostic Chat wrapper (Anthropic/OpenAI/Google), ephemeral messages to keep massive DOM/screenshot state out of context, and the done() tool for explicit completion. Reliability (retries, rate limits, compaction) is ops, not the agent. Open-sourcing as agent-sdk (includes a Claude Code re-implementation).
-  posted 2026-01-16 · @gregpr07 · 255.4K views · concept: agents as constrained software — making bad shapes unexpressible · url: https://x.com/gregpr07/status/2012052139384979773
+  posted 2026-01-16 · @gregpr07 · 255.4K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/gregpr07/status/2012052139384979773
 
 - **2026-01-16** | [Paul Solt](https://x.com/paulsolt/status/2012010080414081188) | dev-practices, agent-design, prompting
   Paul Solt's 7 beginner tips for OpenAI Codex: (1) start with GPT-5.2-Codex 'high' reasoning - enough for most work, avoid xhigh unless tricky; (2) when reasoning doesn't help, give agents better up-to-date local docs (he uses DocSetQuery to turn Dash DocSets into local Markdown); (3) read Peter Steinberger's (@steipete) 'shipping at inference speed' post; (4) borrow from Peter's agents.md and agent-scripts (e.g. 'committer' for atomic commits with multiple agents in one folder); (5) just talk to Codex - no complex rules or huge plan files; work one aspect at a time and parallelize projects while waiting; (6) ask agents to copy structure/Makefiles from other projects; (7) you'll likely need YOLO/danger mode to avoid constant approval nagging.
