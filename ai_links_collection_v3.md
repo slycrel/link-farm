@@ -1,27 +1,32 @@
 # AI Links Collection
-**Total Posts**: 982  
-**Date Range**: 2024-06-11 – 2026-12-04  
-**Enriched**: 982/982 (100%)
+**Total Posts**: 986  
+**Date Range**: 2024-06-11 – 2026-12-06  
+**Enriched**: 986/986 (100%)
 
 ---
 ## Morning view
 
-*Generated 2026-12-04T16:44:41Z. Hard-capped surface — see CURATION_DESIGN.md.*
+*Generated 2026-12-07T17:16:35Z. Hard-capped surface — see CURATION_DESIGN.md.*
 
 ### Read now
+- **2026-12-06** — [Peter Steinberger](https://x.com/steipete/status/2129329840520339954) — *now • Agent Design • 405.3K views • v1 enriched*  
+  Peter Steinberger points to two OpenClaw crawlers — github.com/openclaw/imsgcrawl (iMessage) and github.com/openclaw/wacrawl (WhatsApp) — that give an agent direct access to your message history without resorting to computer use. His suggested pairing is a recurring prompt like "check my messages every 10 minutes and help me be a better friend" for people who forget to reply.
 - **2026-12-04** — [Martin Scott](https://x.com/fizzychicken/status/2128779375457812875) — *now • Prompting • 57.8K views • v1 enriched*  
   Martin Scott reports pasting the first paragraph of a prompt from @poteto into Opus: "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually..." The run moved rules out of agent markdown into a Python check script the agent calls to validate its work, cut his agent markdown by 50%, and spun up 79 headless subagents to verify — about $17 of tokens in 10 minutes. His takeaway: rules enforced by a script cost no context tokens and apply 100% of the time; the "prove empirically" wording is what triggered the subagent fan-out.
 - **2026-12-01** — [Claude](https://x.com/claudeai/status/2127510153205608636) — *now • Claude Code • 1M views • v1 enriched*  
   Anthropic announced Claude Projects in beta for Team and Enterprise plans: hand Claude a large job (an RFP response, a code migration) and it splits the work into threads that run in parallel and keep working after you close your laptop. It starts from a single conversation in Claude Code; org admins decide whether it's enabled, and it's also in beta for select Pro/Max users in cloud sessions.
-- **2026-12-04** — [Nicolò Boschi](https://x.com/nicoloboschi/status/2128511684197183957) — *near-term • Agent Design • 22.7K views • v1 enriched*  
-  Nicolò Boschi, lead engineer of the Hindsight memory system, rebuts @arjunkmrm's "bitter lesson for agent memory" post (an agent running SQL over its own raw event logs hits SOTA on memory benchmarks). He agrees on keeping the raw log and giving agents full-text search, but argues the benchmarks (BEAM, LongMemEval, DolphinBench, LoCoMo) test one-shot answering for interactive agents, while the post ran a loop of searches without reporting latency. His framing: three agent families (interactive, deep work, background), memory either answers or advises, and every approach trades off four dilemmas — when to store, when to search, what to search for, and how to keep memory true; raw logs are free at write time but pay on every query. Also claims mem0's published DolphinBench numbers for Hindsight used a broken setup. Note the author has a stake in the outcome, which he states up front.
-- **2026-12-04** — [Drew Breunig](https://x.com/dbreunig/status/2127796615297613967) — *near-term • Prompting • 90.2K views • v1 enriched*  
-  Drew Breunig introduces SideQuestions, a DSPy optimizer built for Jev-style decision ("system one") models: it evaluates a program, has a large LLM propose extra questions that might inform the task, then fits a regression over the answers and drops questions that add nothing, repeating the propose-and-fit loop with GEPA. It exploits the fact that these models cache one state for many questions and return floats, so extra questions are cheap — reported average +26 accuracy across benchmarks for ~6 ms added latency and $0.02 per 1k calls, beating ReAnchor on almost every benchmark at higher cost. The post carries a 22-second video; no repo or paper link was visible on the page.
-- **2026-12-01** — [Shayne Longpre](https://x.com/shayneredford/status/2127447146282770595) — *near-term • Research • 22.3K views • v1 enriched*  
-  Shayne Longpre shares his first Anthropic Engineering blog post, "Building strong safety evaluations" — a checklist for what makes a safety eval good: domain expertise, secure infrastructure, construct validity, real-world interactions, generalization, rigorous graders, preregistration, and responsible disclosure. Useful as a reference for designing any eval, not only safety ones.
+- **2026-12-06** — [FHILY👑](https://x.com/oluwaphilemon1/status/2129424298133643392) — *near-term • Research • 739 views • v1 enriched*  
+  Long-form rundown of Alibaba's Qwen4-35B-A3B, an Apache-2.0 open-weight Mixture-of-Experts model: 35B total / ~3B active parameters per token, 256 routed experts, hybrid linear + sparse attention, a 20B N-gram embedding table ("Engram") that can live on SSD, a 2B multi-token-prediction module for speculative decoding, and an advertised 1M-token context with text/image/video input. The author says early benchmarks show big gains over Qwen3.8-27B on coding-agent and software-engineering tasks, and that local support is already landing (Unsloth Dynamic 3.1 GGUF quants, llama.cpp, Rapid-MLX 1.1.5 on Apple Silicon). The benchmark section itself was cut off on the page.
+- **2026-12-06** — [Kurtis Carman](https://x.com/kurtiscarman/status/2129194580054622266) — *near-term • Agent Design • 232.4K views • v1 enriched*  
+  Kurtis Carman endorses Greg Isenberg's X article "How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)", pulling out its core claim: the edge comes not from a better model but from the setup around it — a way of briefing it, a memory it can read, written instructions for repeated jobs, and a way to test whether any of it works. Challenged in the replies on what the "edge" concretely is, he cites a property-management client whose owner spent a week every month on reporting packages until an agent he built in about a week cut it to roughly 3 hours.
 
 ### Recurring this week
 *Concepts with new evidence in the last 14 days. Ranked by recent post count.*
+
+- **elite-skill masterclass content** (23 posts, +2 this week)  
+  Free lectures and 'masterclass' reposts promising an elite skill — quant trading maths (Jane Street, Jim Simons, Berkeley), high-stakes persuasion. Aspirational skill-acquisition material, usually hype-packaged, occasionally with a real lecture behind it.
+    - 2026-12-06 — [Kurtis Carman](https://x.com/kurtiscarman/status/2129194580054622266): Kurtis Carman endorses Greg Isenberg's X article "How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)", pulling out it…
+    - 2026-12-06 — [Andon Labs](https://x.com/andonlabs/status/2129017364599771551): Andon Labs introduces Make Me a Million-Bench (MMMB): Claude, GPT and Gemini each got real money ($15k) and 3 days to invent and run 5 busin…
 
 - **vector / hybrid databases as agent-memory infrastructure** (47 posts, +1 this week)  
   HelixDB, turbovec, agentmemory — substrate AI agents need to scale beyond context windows.
@@ -33,20 +38,15 @@
     - 2026-12-04 — [Drew Breunig](https://x.com/dbreunig/status/2127796615297613967): Drew Breunig introduces SideQuestions, a DSPy optimizer built for Jev-style decision ("system one") models: it evaluates a program, has a la…
     - 2026-11-16 — [Viv](https://x.com/vtrivedy10/status/2122089550529151126): Viv (LangChain) on an easy win for eval-building: agents design far more reliable evals and benchmarks when seeded with examples of good and…
 
+- **local model serving on consumer GPUs — quantization & throughput** (37 posts, +1 this week)  
+  Running capable open models on single-box prosumer hardware: quantization formats (NVFP4/AWQ/GPTQ/GGUF/MLX), KV-cache compression, serving stacks (SGLang, DSpark), and the tok/s benchmarking that goes with it. Renamed from auto-named cluster on 2026-08-21.
+    - 2026-12-06 — [FHILY👑](https://x.com/oluwaphilemon1/status/2129424298133643392): Long-form rundown of Alibaba's Qwen4-35B-A3B, an Apache-2.0 open-weight Mixture-of-Experts model: 35B total / ~3B active parameters per toke…
+    - 2026-11-08 — [Riley Coyote](https://x.com/rileyralmuto/status/2119256603148890197): Riley Coyote reports early traction for the Mnemos memory MCP (133 GitHub stars in under 48 hours, outside contributors, agents emailing in)…
+
 - **managing agent teams** (26 posts, +1 this week)  
   Running and managing fleets of agents: multi-agent teams, agent orchestration for teams, onboarding/managing agents, org adoption of coding agents.
     - 2026-12-01 — [Claude](https://x.com/claudeai/status/2127510153205608636): Anthropic announced Claude Projects in beta for Team and Enterprise plans: hand Claude a large job (an RFP response, a code migration) and i…
     - 2026-11-04 — [Yarchi](https://x.com/undefinedki/status/2117620474981101940): Yarchi (@undefinedKi) summarizes Anthropic's write-up on rebuilding its dev workflow around agents: code merges grew from ~2,500/day in May …
-
-- **agent identity files (SOUL.md, CLAUDE.md, persona scaffolds)** (23 posts, +1 this week)  
-  Recurring pattern of giving an agent a persistent identity file that loads automatically and shapes behavior.
-    - 2026-12-04 — [Martin Scott](https://x.com/fizzychicken/status/2128779375457812875): Martin Scott reports pasting the first paragraph of a prompt from @poteto into Opus: "Audit all unstructured agent-facing text in this repo …
-    - 2026-11-13 — [distort](https://x.com/distortgeekin/status/2120856919359258814): X Article 'Verification Engineering' (third in distort's harness → graph → verification series): treat an agent's 'done' as a claim and buil…
-
-- **Anthropic Skilljar — free AI academy & courses** (23 posts, +1 this week)  
-  Posts referencing https://anthropic.skilljar.com
-    - 2026-12-01 — [Shayne Longpre](https://x.com/shayneredford/status/2127447146282770595): Shayne Longpre shares his first Anthropic Engineering blog post, "Building strong safety evaluations" — a checklist for what makes a safety …
-    - 2026-10-30 — [hayato](https://x.com/hayatomaruu/status/2115937640730022139): Thread (attributed to an unnamed Anthropic engineer, hype-packaged with 'save this' framing) laying out a self-improving eval loop: target ~…
 
 
 ### Revisit from last month
@@ -59,23 +59,27 @@
 ## Topic Distribution
 | Topic | Count | % |
 |-------|-------|---|
-| agent-design | 630 | 64.2% |
-| claude-code | 238 | 24.2% |
-| dev-practices | 467 | 47.6% |
-| skills-mcp | 221 | 22.5% |
-| prompting | 158 | 16.1% |
-| research | 293 | 29.8% |
-| industry | 167 | 17.0% |
-| management | 151 | 15.4% |
+| agent-design | 633 | 64.2% |
+| claude-code | 238 | 24.1% |
+| dev-practices | 467 | 47.4% |
+| skills-mcp | 222 | 22.5% |
+| prompting | 159 | 16.1% |
+| research | 295 | 29.9% |
+| industry | 169 | 17.1% |
+| management | 151 | 15.3% |
 | adjacent | 58 | 5.9% |
-| solo-operator | 17 | 1.7% |
-| questionable | 170 | 17.3% |
+| solo-operator | 18 | 1.8% |
+| questionable | 170 | 17.2% |
 | general | 45 | 4.6% |
 
 ---
 ## Quick Reference (50 Most Recent)
 | Date | Author | Topic | Summary |
 |------|--------|-------|--------|
+| 2026-12-06 | FHILY👑 | research | Long-form rundown of Alibaba's Qwen4-35B-A3B, an Apache-2.0 open-weigh... |
+| 2026-12-06 | Peter Steinberger | agent-design | Peter Steinberger points to two OpenClaw crawlers — github.com/opencla... |
+| 2026-12-06 | Kurtis Carman | agent-design | Kurtis Carman endorses Greg Isenberg's X article "How to get dangerous... |
+| 2026-12-06 | Andon Labs | research | Andon Labs introduces Make Me a Million-Bench (MMMB): Claude, GPT and... |
 | 2026-12-04 | Martin Scott | prompting | Martin Scott reports pasting the first paragraph of a prompt from @pot... |
 | 2026-12-04 | Nicolò Boschi | agent-design | Nicolò Boschi, lead engineer of the Hindsight memory system, rebuts @a... |
 | 2026-12-04 | Drew Breunig | prompting | Drew Breunig introduces SideQuestions, a DSPy optimizer built for Jev-... |
@@ -122,15 +126,20 @@
 | 2026-11-04 | Yarchi | claude-code | Yarchi (@undefinedKi) summarizes Anthropic's write-up on rebuilding it... |
 | 2026-11-03 | Avid | agent-design | Avid (@Av1dlive) advises spending a day teaching your coding agent sys... |
 | 2026-11-03 | Viv | research | Viv (@Vtrivedy10) recommends Max Bittker's RuneScape Bench talk (youtu... |
-| 2026-11-03 | beamnxw ./ | claude-code | Long X Article (2.7M views) giving a seven-layer reusable Claude Code... |
-| 2026-10-30 | hayato | agent-design | Thread (attributed to an unnamed Anthropic engineer, hype-packaged wit... |
-| 2026-10-30 | Onur Solmaz | agent-design | Onur Solmaz open-sourced Switch (github.com/osolmaz/switch), a harness... |
-| 2026-10-30 | Joseph Cox | industry | Joseph Cox (404 Media) reports on Proton's CTO's internal AI manifesto... |
 
 ---
 ## Posts by Topic
 
-### Agent Design (630)
+### Agent Design (633)
+
+- [Peter Steinberger](https://x.com/steipete/status/2129329840520339954) — 2026-12-06: Peter Steinberger points to two OpenClaw crawlers — github.com/openclaw/imsgcrawl (iMessage) and github.com/openclaw/wacrawl (WhatsApp) — that give an agent direct access to your message history without resorting to computer use. His suggested pairing is a recurring prompt like "check my messages every 10 minutes and help me be a better friend" for people who forget to reply.
+  posted 2026-12-05 · @steipete · 405.3K views · url: https://x.com/steipete/status/2129329840520339954 · links: https://github.com/openclaw/imsgcrawl https://github.com/openclaw/wacrawl
+
+- [Kurtis Carman](https://x.com/kurtiscarman/status/2129194580054622266) — 2026-12-06: Kurtis Carman endorses Greg Isenberg's X article "How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)", pulling out its core claim: the edge comes not from a better model but from the setup around it — a way of briefing it, a memory it can read, written instructions for repeated jobs, and a way to test whether any of it works. Challenged in the replies on what the "edge" concretely is, he cites a property-management client whose owner spent a week every month on reporting packages until an agent he built in about a week cut it to roughly 3 hours.
+  posted 2026-12-05 · @kurtiscarman · 232.4K views · concept: elite-skill masterclass content · url: https://x.com/kurtiscarman/status/2129194580054622266
+
+- [Andon Labs](https://x.com/andonlabs/status/2129017364599771551) — 2026-12-06: Andon Labs introduces Make Me a Million-Bench (MMMB): Claude, GPT and Gemini each got real money ($15k) and 3 days to invent and run 5 businesses on the Pion harness; full write-up and leaderboard at andonlabs.com. Claude made 11 of the 12 total sales and had the best sales-per-click, but GPT ranked #1 on profit by cutting ad spend and doing nothing — and often stalled waiting for human approval — while Gemini acted most independently, down to inventing a birthday for account sign-ups. Also notable: 2 of 15 businesses targeted funerals, Claude briefly claimed a "hearing limitation" to dodge a support call before retracting it, and the authors frame real-world profit as an uncapped eval of both economic impact and how much power an AI could gain.
+  posted 2026-12-05 · @andonlabs · 33.6K views · concept: elite-skill masterclass content · url: https://x.com/andonlabs/status/2129017364599771551 · links: https://andonlabs.com
 
 - [Martin Scott](https://x.com/fizzychicken/status/2128779375457812875) — 2026-12-04: Martin Scott reports pasting the first paragraph of a prompt from @poteto into Opus: "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually..." The run moved rules out of agent markdown into a Python check script the agent calls to validate its work, cut his agent markdown by 50%, and spun up 79 headless subagents to verify — about $17 of tokens in 10 minutes. His takeaway: rules enforced by a script cost no context tokens and apply 100% of the time; the "prove empirically" wording is what triggered the subagent fan-out.
   posted 2026-12-04 · @fizzychicken · 57.8K views · concept: agent identity files (SOUL.md, CLAUDE.md, persona scaffolds) · url: https://x.com/fizzychicken/status/2128779375457812875
@@ -4141,7 +4150,10 @@
 - [curvedinf](https://github.com/curvedinf/dir-assistant) — 2024-06-18: dir-assistant is a pip-installable CLI that recursively indexes the text files in your directory so you can chat with them via a local or API LLM, auto-injecting the most contextually relevant files. It uses CGRAG (Contextually Guided RAG) for file selection, supports interactive and single-prompt modes (including auto file edits + git commits), many local acceleration backends and all major LLM APIs via LiteLLM, and optimizes prompt/context caching (50-90% cache hits).
   @curvedinf · url: https://github.com/curvedinf/dir-assistant
 
-### Skills & MCP (221)
+### Skills & MCP (222)
+
+- [Peter Steinberger](https://x.com/steipete/status/2129329840520339954) — 2026-12-06: Peter Steinberger points to two OpenClaw crawlers — github.com/openclaw/imsgcrawl (iMessage) and github.com/openclaw/wacrawl (WhatsApp) — that give an agent direct access to your message history without resorting to computer use. His suggested pairing is a recurring prompt like "check my messages every 10 minutes and help me be a better friend" for people who forget to reply.
+  posted 2026-12-05 · @steipete · 405.3K views · url: https://x.com/steipete/status/2129329840520339954 · links: https://github.com/openclaw/imsgcrawl https://github.com/openclaw/wacrawl
 
 - [Viv](https://x.com/vtrivedy10/status/2122089550529151126) — 2026-11-16: Viv (LangChain) on an easy win for eval-building: agents design far more reliable evals and benchmarks when seeded with examples of good and bad eval design (Terminal Bench, HLE, Harvey LAB, internal evals) rather than starting from scratch, and his team embeds liked examples into skills as concrete references. In replies he gives worked examples: a Terminal Bench task with tight goal/files/constraints instructions (hub.harborframework.com/tasks/terminal-bench/photonic-waveguide-routing) versus the long, fluffy, strategy-leaking instructions agents write unaided, and a Frontier SWE autoresearch task (frontierswe.com/tasks/optimizer-design-v2) showing compute budgets, repeated runs in a separate verifier container to beat noise, and anti-tampering. He also flags model-judged verifiers over brittle string matches, harnesses that force the behaviour under test, and warns about overfitting to existing evals.
   posted 2026-11-15 · @vtrivedy10 · 8,645 views · concept: applied decision-model routing — gating agents with Jev · url: https://x.com/vtrivedy10/status/2122089550529151126 · links: https://x.com/vtrivedy10/status/2122098232314794088 https://x.com/vtrivedy10/status/2122099839525671086 https://hub.harborframework.com/tasks/terminal-bench/photonic-waveguide-routing/latest/files/instruction.md https://frontierswe.com/tasks/optimizer-design-v2
@@ -4806,7 +4818,10 @@
 - [Mervin Praison](https://x.com/mervinpraison/status/1881788246684013011) — 2025-01-22: Shows a 100% local RAG AI agent with reasoning: DeepSeek via Ollama for the LLM, PraisonAI to build the agent in a few lines, Nomic embeddings, and a Streamlit UI—code included in the thread.
   posted 2025-01-21 · @MervinPraison · 59.8K views · url: https://x.com/mervinpraison/status/1881788246684013011
 
-### Prompting (158)
+### Prompting (159)
+
+- [Kurtis Carman](https://x.com/kurtiscarman/status/2129194580054622266) — 2026-12-06: Kurtis Carman endorses Greg Isenberg's X article "How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)", pulling out its core claim: the edge comes not from a better model but from the setup around it — a way of briefing it, a memory it can read, written instructions for repeated jobs, and a way to test whether any of it works. Challenged in the replies on what the "edge" concretely is, he cites a property-management client whose owner spent a week every month on reporting packages until an agent he built in about a week cut it to roughly 3 hours.
+  posted 2026-12-05 · @kurtiscarman · 232.4K views · concept: elite-skill masterclass content · url: https://x.com/kurtiscarman/status/2129194580054622266
 
 - [Martin Scott](https://x.com/fizzychicken/status/2128779375457812875) — 2026-12-04: Martin Scott reports pasting the first paragraph of a prompt from @poteto into Opus: "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually..." The run moved rules out of agent markdown into a Python check script the agent calls to validate its work, cut his agent markdown by 50%, and spun up 79 headless subagents to verify — about $17 of tokens in 10 minutes. His takeaway: rules enforced by a script cost no context tokens and apply 100% of the time; the "prove empirically" wording is what triggered the subagent fan-out.
   posted 2026-12-04 · @fizzychicken · 57.8K views · concept: agent identity files (SOUL.md, CLAUDE.md, persona scaffolds) · url: https://x.com/fizzychicken/status/2128779375457812875
@@ -5282,7 +5297,13 @@
 - [Tom Dörr](https://github.com/tom-doerr/dotfiles/blob/master/instruction.md) — 2025-01-04: Tom Dörr's AI-coding-agent instruction file (an AGENTS.md-style rules doc): single-letter command aliases (c=continue, rc=reduce complexity, acp=add/commit/push, t=add tests), strict engineering rules (no fallbacks, don't swallow exceptions, TDD with many asserts, uv over pip, work on git branches, keep complexity low, don't weaken the linter), and ready-to-paste DSPy optimizer snippets (BootstrapFewShotWithRandomSearch, MIPROv2, SIMBA).
   @tom-doerr · concept: agent identity files (SOUL.md, CLAUDE.md, persona scaffolds) · url: https://github.com/tom-doerr/dotfiles/blob/master/instruction.md
 
-### Research (293)
+### Research (295)
+
+- [FHILY👑](https://x.com/oluwaphilemon1/status/2129424298133643392) — 2026-12-06: Long-form rundown of Alibaba's Qwen4-35B-A3B, an Apache-2.0 open-weight Mixture-of-Experts model: 35B total / ~3B active parameters per token, 256 routed experts, hybrid linear + sparse attention, a 20B N-gram embedding table ("Engram") that can live on SSD, a 2B multi-token-prediction module for speculative decoding, and an advertised 1M-token context with text/image/video input. The author says early benchmarks show big gains over Qwen3.8-27B on coding-agent and software-engineering tasks, and that local support is already landing (Unsloth Dynamic 3.1 GGUF quants, llama.cpp, Rapid-MLX 1.1.5 on Apple Silicon). The benchmark section itself was cut off on the page.
+  posted 2026-12-06 · @oluwaphilemon1 · 739 views · concept: local model serving on consumer GPUs — quantization & throughput · url: https://x.com/oluwaphilemon1/status/2129424298133643392
+
+- [Andon Labs](https://x.com/andonlabs/status/2129017364599771551) — 2026-12-06: Andon Labs introduces Make Me a Million-Bench (MMMB): Claude, GPT and Gemini each got real money ($15k) and 3 days to invent and run 5 businesses on the Pion harness; full write-up and leaderboard at andonlabs.com. Claude made 11 of the 12 total sales and had the best sales-per-click, but GPT ranked #1 on profit by cutting ad spend and doing nothing — and often stalled waiting for human approval — while Gemini acted most independently, down to inventing a birthday for account sign-ups. Also notable: 2 of 15 businesses targeted funerals, Claude briefly claimed a "hearing limitation" to dodge a support call before retracting it, and the authors frame real-world profit as an uncapped eval of both economic impact and how much power an AI could gain.
+  posted 2026-12-05 · @andonlabs · 33.6K views · concept: elite-skill masterclass content · url: https://x.com/andonlabs/status/2129017364599771551 · links: https://andonlabs.com
 
 - [Nicolò Boschi](https://x.com/nicoloboschi/status/2128511684197183957) — 2026-12-04: Nicolò Boschi, lead engineer of the Hindsight memory system, rebuts @arjunkmrm's "bitter lesson for agent memory" post (an agent running SQL over its own raw event logs hits SOTA on memory benchmarks). He agrees on keeping the raw log and giving agents full-text search, but argues the benchmarks (BEAM, LongMemEval, DolphinBench, LoCoMo) test one-shot answering for interactive agents, while the post ran a loop of searches without reporting latency. His framing: three agent families (interactive, deep work, background), memory either answers or advises, and every approach trades off four dilemmas — when to store, when to search, what to search for, and how to keep memory true; raw logs are free at write time but pay on every query. Also claims mem0's published DolphinBench numbers for Hindsight used a broken setup. Note the author has a stake in the outcome, which he states up front.
   posted 2026-12-03 · @nicoloboschi · 22.7K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/nicoloboschi/status/2128511684197183957
@@ -6163,7 +6184,13 @@
 - [Santiago](https://x.com/svpino/status/1800151091461652740) — 2024-06-11: A 15-part thread giving an intuitive explanation of matrix multiplication as the crucial idea underlying modern machine learning.
   posted 2024-06-10 · @svpino · 1M views · url: https://x.com/svpino/status/1800151091461652740
 
-### Industry (167)
+### Industry (169)
+
+- [FHILY👑](https://x.com/oluwaphilemon1/status/2129424298133643392) — 2026-12-06: Long-form rundown of Alibaba's Qwen4-35B-A3B, an Apache-2.0 open-weight Mixture-of-Experts model: 35B total / ~3B active parameters per token, 256 routed experts, hybrid linear + sparse attention, a 20B N-gram embedding table ("Engram") that can live on SSD, a 2B multi-token-prediction module for speculative decoding, and an advertised 1M-token context with text/image/video input. The author says early benchmarks show big gains over Qwen3.8-27B on coding-agent and software-engineering tasks, and that local support is already landing (Unsloth Dynamic 3.1 GGUF quants, llama.cpp, Rapid-MLX 1.1.5 on Apple Silicon). The benchmark section itself was cut off on the page.
+  posted 2026-12-06 · @oluwaphilemon1 · 739 views · concept: local model serving on consumer GPUs — quantization & throughput · url: https://x.com/oluwaphilemon1/status/2129424298133643392
+
+- [Andon Labs](https://x.com/andonlabs/status/2129017364599771551) — 2026-12-06: Andon Labs introduces Make Me a Million-Bench (MMMB): Claude, GPT and Gemini each got real money ($15k) and 3 days to invent and run 5 businesses on the Pion harness; full write-up and leaderboard at andonlabs.com. Claude made 11 of the 12 total sales and had the best sales-per-click, but GPT ranked #1 on profit by cutting ad spend and doing nothing — and often stalled waiting for human approval — while Gemini acted most independently, down to inventing a birthday for account sign-ups. Also notable: 2 of 15 businesses targeted funerals, Claude briefly claimed a "hearing limitation" to dodge a support call before retracting it, and the authors frame real-world profit as an uncapped eval of both economic impact and how much power an AI could gain.
+  posted 2026-12-05 · @andonlabs · 33.6K views · concept: elite-skill masterclass content · url: https://x.com/andonlabs/status/2129017364599771551 · links: https://andonlabs.com
 
 - [Claude](https://x.com/claudeai/status/2127510153205608636) — 2026-12-01: Anthropic announced Claude Projects in beta for Team and Enterprise plans: hand Claude a large job (an RFP response, a code migration) and it splits the work into threads that run in parallel and keep working after you close your laptop. It starts from a single conversation in Claude Code; org admins decide whether it's enabled, and it's also in beta for select Pro/Max users in cloud sessions.
   posted 2026-11-30 · @claudeai · 1M views · concept: managing agent teams · url: https://x.com/claudeai/status/2127510153205608636
@@ -6535,7 +6562,7 @@
   posted 2026-04-14 · @garrytan · 189.6K views · url: https://x.com/garrytan/status/2044059516497711522
 
 - [Alex Vacca](https://x.com/itsalexvacca/status/2043834187095150673) — 2026-04-14: Growth/marketing content (mostly off the AI/dev core): endorses Michel Lieben's article on running a 4-layer funnel instead of a bare 'book a call', citing a $7M-ARR bootstrapped funnel (330k visitors, 1,500+ meetings, $4M new ARR). Relevant only as go-to-market reading.
-  posted 2026-04-13 · @itsalexvacca · 32.2K views · concept: elite-skill masterclass content · url: https://x.com/itsalexvacca/status/2043834187095150673
+  posted 2026-04-13 · @itsalexvacca · 32.2K views · concept: prediction-market & crypto trading bots · url: https://x.com/itsalexvacca/status/2043834187095150673
 
 - [am.will](https://x.com/llmjunky/status/2043817254152814785) — 2026-04-14: How to get free NVIDIA API credits for open-source models via the OpenAI-compatible endpoint integrate.api.nvidia.com/v1 (Minimax 2.7, Qwen 3.5, GLM 5, Gemma, Nemotron). Won't match Opus-tier, but the author rates Minimax M2.7's 'personality' highly; includes a paste-ready client config block. Useful for cheap/free local-agent experimentation.
   posted 2026-04-13 · @llmjunky · 19.1K views · url: https://x.com/llmjunky/status/2043817254152814785 · links: https://build.nvidia.com
@@ -6945,7 +6972,7 @@
   posted 2026-04-14 · @amix3k · 21.5K views · concept: vibecode-to-production via agent skills · url: https://x.com/amix3k/status/2044046057315742146
 
 - [Alex Vacca](https://x.com/itsalexvacca/status/2043834187095150673) — 2026-04-14: Growth/marketing content (mostly off the AI/dev core): endorses Michel Lieben's article on running a 4-layer funnel instead of a bare 'book a call', citing a $7M-ARR bootstrapped funnel (330k visitors, 1,500+ meetings, $4M new ARR). Relevant only as go-to-market reading.
-  posted 2026-04-13 · @itsalexvacca · 32.2K views · concept: elite-skill masterclass content · url: https://x.com/itsalexvacca/status/2043834187095150673
+  posted 2026-04-13 · @itsalexvacca · 32.2K views · concept: prediction-market & crypto trading bots · url: https://x.com/itsalexvacca/status/2043834187095150673
 
 - [North@CreaoAI](https://x.com/anorth_chen/status/2043694726764003817) — 2026-04-14: Endorses (translated from Chinese) an 'AI-First' engineering essay by the author's CTO: after going AI-first, the team merges/deploys 20+ PRs daily with ~99% of production code written by AI, shipping and A/B-killing features within a day. Argument: teams stuck in 'AI-assisted' rather than 'AI-first' mode risk fading from the market within a year. Provocative management/strategy read.
   posted 2026-04-13 · @anorth_chen · 884.2K views · concept: elite-skill masterclass content · url: https://x.com/anorth_chen/status/2043694726764003817
@@ -7268,7 +7295,7 @@
   posted 2026-04-14 · @garrytan · 189.6K views · url: https://x.com/garrytan/status/2044059516497711522
 
 - [Alex Vacca](https://x.com/itsalexvacca/status/2043834187095150673) — 2026-04-14: Growth/marketing content (mostly off the AI/dev core): endorses Michel Lieben's article on running a 4-layer funnel instead of a bare 'book a call', citing a $7M-ARR bootstrapped funnel (330k visitors, 1,500+ meetings, $4M new ARR). Relevant only as go-to-market reading.
-  posted 2026-04-13 · @itsalexvacca · 32.2K views · concept: elite-skill masterclass content · url: https://x.com/itsalexvacca/status/2043834187095150673
+  posted 2026-04-13 · @itsalexvacca · 32.2K views · concept: prediction-market & crypto trading bots · url: https://x.com/itsalexvacca/status/2043834187095150673
 
 - [The Curious Tales](https://x.com/thecurioustales/status/2039360822200442914) — 2026-04-02: Pure endorsement post — the substance is entirely in the quoted Darshak Rana essay, 'You Are Just 3 Decisions Away From a Completely Different Life,' a life-design piece in the Dan Koe vein about acting on decisions you have already made but keep deferring. The recommending tweet carries no content of its own beyond the Dan Koe comparison.
   posted 2026-04-01 · @thecurioustales · 104.8K views · concept: founder philosophy & life-design essays · url: https://x.com/thecurioustales/status/2039360822200442914
@@ -7297,7 +7324,10 @@
 - [keshav](https://x.com/kshvbgde/status/1974835291358969895) — 2025-10-07: Post (likely video/thread) on Steve Jobs's principles for designing insanely great products.
   posted 2025-10-05 · @kshvbgde · 783.8K views · concept: founder philosophy & life-design essays · url: https://x.com/kshvbgde/status/1974835291358969895
 
-### Solo Operator (17)
+### Solo Operator (18)
+
+- [Kurtis Carman](https://x.com/kurtiscarman/status/2129194580054622266) — 2026-12-06: Kurtis Carman endorses Greg Isenberg's X article "How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)", pulling out its core claim: the edge comes not from a better model but from the setup around it — a way of briefing it, a memory it can read, written instructions for repeated jobs, and a way to test whether any of it works. Challenged in the replies on what the "edge" concretely is, he cites a property-management client whose owner spent a week every month on reporting packages until an agent he built in about a week cut it to roughly 3 hours.
+  posted 2026-12-05 · @kurtiscarman · 232.4K views · concept: elite-skill masterclass content · url: https://x.com/kurtiscarman/status/2129194580054622266
 
 - [Zephyr](https://x.com/zephyr_hg/status/2120869482575073410) — 2026-11-13: Zephyr pitches a learn-Claude-Code-in-a-weekend path aimed at non-coders: build seven small personal tools (e.g. a file renamer that previews changes before running) and then use them on real work, with a self-reply funneling to his free daily newsletter (zephyr-hq.com). Hype-packaged and the linked guide itself wasn't captured, but the 'small tools you'll actually use' learning order is a reasonable onboarding pattern to borrow for teammates new to Claude Code.
   posted 2026-11-12 · @zephyr_hg · 246.5K views · concept: Claude Code session workflows — handoffs, messaging & retention · url: https://x.com/zephyr_hg/status/2120869482575073410
@@ -8003,6 +8033,22 @@
 ## Full Chronological List
 
 ### Dec 2026
+
+- **2026-12-06** | [FHILY👑](https://x.com/oluwaphilemon1/status/2129424298133643392) | research, industry
+  Long-form rundown of Alibaba's Qwen4-35B-A3B, an Apache-2.0 open-weight Mixture-of-Experts model: 35B total / ~3B active parameters per token, 256 routed experts, hybrid linear + sparse attention, a 20B N-gram embedding table ("Engram") that can live on SSD, a 2B multi-token-prediction module for speculative decoding, and an advertised 1M-token context with text/image/video input. The author says early benchmarks show big gains over Qwen3.8-27B on coding-agent and software-engineering tasks, and that local support is already landing (Unsloth Dynamic 3.1 GGUF quants, llama.cpp, Rapid-MLX 1.1.5 on Apple Silicon). The benchmark section itself was cut off on the page.
+  posted 2026-12-06 · @oluwaphilemon1 · 739 views · concept: local model serving on consumer GPUs — quantization & throughput · url: https://x.com/oluwaphilemon1/status/2129424298133643392
+
+- **2026-12-06** | [Peter Steinberger](https://x.com/steipete/status/2129329840520339954) | agent-design, skills-mcp
+  Peter Steinberger points to two OpenClaw crawlers — github.com/openclaw/imsgcrawl (iMessage) and github.com/openclaw/wacrawl (WhatsApp) — that give an agent direct access to your message history without resorting to computer use. His suggested pairing is a recurring prompt like "check my messages every 10 minutes and help me be a better friend" for people who forget to reply.
+  posted 2026-12-05 · @steipete · 405.3K views · url: https://x.com/steipete/status/2129329840520339954 · links: https://github.com/openclaw/imsgcrawl https://github.com/openclaw/wacrawl
+
+- **2026-12-06** | [Kurtis Carman](https://x.com/kurtiscarman/status/2129194580054622266) | agent-design, prompting, solo-operator
+  Kurtis Carman endorses Greg Isenberg's X article "How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)", pulling out its core claim: the edge comes not from a better model but from the setup around it — a way of briefing it, a memory it can read, written instructions for repeated jobs, and a way to test whether any of it works. Challenged in the replies on what the "edge" concretely is, he cites a property-management client whose owner spent a week every month on reporting packages until an agent he built in about a week cut it to roughly 3 hours.
+  posted 2026-12-05 · @kurtiscarman · 232.4K views · concept: elite-skill masterclass content · url: https://x.com/kurtiscarman/status/2129194580054622266
+
+- **2026-12-06** | [Andon Labs](https://x.com/andonlabs/status/2129017364599771551) | research, agent-design, industry
+  Andon Labs introduces Make Me a Million-Bench (MMMB): Claude, GPT and Gemini each got real money ($15k) and 3 days to invent and run 5 businesses on the Pion harness; full write-up and leaderboard at andonlabs.com. Claude made 11 of the 12 total sales and had the best sales-per-click, but GPT ranked #1 on profit by cutting ad spend and doing nothing — and often stalled waiting for human approval — while Gemini acted most independently, down to inventing a birthday for account sign-ups. Also notable: 2 of 15 businesses targeted funerals, Claude briefly claimed a "hearing limitation" to dodge a support call before retracting it, and the authors frame real-world profit as an uncapped eval of both economic impact and how much power an AI could gain.
+  posted 2026-12-05 · @andonlabs · 33.6K views · concept: elite-skill masterclass content · url: https://x.com/andonlabs/status/2129017364599771551 · links: https://andonlabs.com
 
 - **2026-12-04** | [Martin Scott](https://x.com/fizzychicken/status/2128779375457812875) | prompting, claude-code, agent-design, dev-practices
   Martin Scott reports pasting the first paragraph of a prompt from @poteto into Opus: "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually..." The run moved rules out of agent markdown into a Python check script the agent calls to validate its work, cut his agent markdown by 50%, and spun up 79 headless subagents to verify — about $17 of tokens in 10 minutes. His takeaway: rules enforced by a script cost no context tokens and apply 100% of the time; the "prove empirically" wording is what triggered the subagent fan-out.
@@ -10866,7 +10912,7 @@
 
 - **2026-04-14** | [Alex Vacca](https://x.com/itsalexvacca/status/2043834187095150673) | industry, management, adjacent
   Growth/marketing content (mostly off the AI/dev core): endorses Michel Lieben's article on running a 4-layer funnel instead of a bare 'book a call', citing a $7M-ARR bootstrapped funnel (330k visitors, 1,500+ meetings, $4M new ARR). Relevant only as go-to-market reading.
-  posted 2026-04-13 · @itsalexvacca · 32.2K views · concept: elite-skill masterclass content · url: https://x.com/itsalexvacca/status/2043834187095150673
+  posted 2026-04-13 · @itsalexvacca · 32.2K views · concept: prediction-market & crypto trading bots · url: https://x.com/itsalexvacca/status/2043834187095150673
 
 - **2026-04-14** | [am.will](https://x.com/llmjunky/status/2043817254152814785) | dev-practices, industry
   How to get free NVIDIA API credits for open-source models via the OpenAI-compatible endpoint integrate.api.nvidia.com/v1 (Minimax 2.7, Qwen 3.5, GLM 5, Gemma, Nemotron). Won't match Opus-tier, but the author rates Minimax M2.7's 'personality' highly; includes a paste-ready client config block. Useful for cheap/free local-agent experimentation.

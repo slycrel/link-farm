@@ -1,5 +1,120 @@
 [
   {
+    "date": "2026-12-06",
+    "author": "FHILY👑",
+    "handle": "@oluwaphilemon1",
+    "subject": "Post by FHILY👑 on X",
+    "url": "https://x.com/oluwaphilemon1/status/2129424298133643392",
+    "summary": "Long-form rundown of Alibaba's Qwen4-35B-A3B, an Apache-2.0 open-weight Mixture-of-Experts model: 35B total / ~3B active parameters per token, 256 routed experts, hybrid linear + sparse attention, a 20B N-gram embedding table (\"Engram\") that can live on SSD, a 2B multi-token-prediction module for speculative decoding, and an advertised 1M-token context with text/image/video input. The author says early benchmarks show big gains over Qwen3.8-27B on coding-agent and software-engineering tasks, and that local support is already landing (Unsloth Dynamic 3.1 GGUF quants, llama.cpp, Rapid-MLX 1.1.5 on Apple Silicon). The benchmark section itself was cut off on the page.",
+    "topics": [
+      "research",
+      "industry"
+    ],
+    "audience": [
+      "me"
+    ],
+    "priority": "near-term",
+    "sourceType": "tweet",
+    "views": "739",
+    "notes": "",
+    "enriched": true,
+    "content": "Qwen4-35B-A3B Is Here: Alibaba’s New MoE Model Is Making Local AI Interesting Again\n\nAlibaba has released Qwen4-35B-A3B, a new open-weight Mixture-of-Experts model that could become one of the most interesting options for local AI enthusiasts.\n\nThe model combines 35B total parameters with approximately 3B active parameters per token, supports an advertised native context window of up to 1 million tokens, and introduces a large N-gram embedding component alongside its main transformer architecture.\n\nMore importantly, early benchmarks show substantial improvements over Qwen3.8-27B, particularly in coding agents, software engineering and automated tasks.\n\nAnd local inference support is already developing quickly.\n\nUnsloth has released Dynamic 3.1 GGUF quantisations, llama.cpp support has landed, and early performance results are emerging from NVIDIA GPUs and Apple Silicon.\n\nLet’s break down what makes this release interesting.\n\n1. Qwen4-35B-A3B: Understanding the Architecture\n\nQwen4 uses a Mixture-of-Experts architecture designed to keep per-token computation relatively low while retaining a much larger pool of model parameters.\n\nIts reported specifications include:\n\n35B total parameters\nApproximately 3B active parameters per token\n256 routed experts\n8 routed experts and 1 shared expert activated per token\nAdditional 20B N-gram embedding component\n2B Multi-Token Prediction (MTP) module\nUp to 1M native context\nText, image and video input\nApache 2.0 licence\n\nThe distinction between total and active parameters is important.\n\nAlthough approximately 3B parameters are active during each token’s computation, the complete model weights still need to be accessible during inference.\n\nThe additional N-gram embedding and MTP components also contribute to the model’s overall storage and memory requirements.\n\nThis is not simply a conventional 35B model with a smaller active parameter count. Qwen4 introduces additional components that change how the model processes information and how it can be deployed locally.\n\n2. Major Architectural Changes\n\nTwo components deserve particular attention: the hybrid attention system and the N-gram embedding architecture.\n\nHybrid Linear and Sparse Attention\n\nQwen4 combines linear attention with Qwen Sparse Attention (QSA).\n\nLinear attention helps reduce the cost of processing long sequences compared with relying entirely on conventional full attention.\n\nSparse attention selects relevant information rather than treating every previous token equally during attention computation.\n\nTogether, these mechanisms are designed to make long-context processing more practical.\n\nHowever, sparse attention and linear attention still involve computation and memory overhead. Their practical efficiency depends on the implementation, hardware and inference runtime.\n\nThe 20B N-gram Embedding Component\n\nQwen4 also includes a large N-gram embedding system called Engram.\n\nThis component provides additional information through learned token-sequence representations, complementing the main transformer computation.\n\nIts size creates an interesting deployment challenge.\n\nKeeping the entire lookup table in GPU memory would consume substantial resources. Fortunately, implementations supporting storage-backed access can keep the Engram data on an SSD and retrieve the required information when needed.\n\nThis reduces the amount of GPU memory needed for the table, although it does not eliminate system RAM usage or storage-access latency.\n\nMulti-Token Prediction\n\nThe model also includes a 2B MTP module.\n\nMulti-Token Prediction can support speculative decoding, where the inference system proposes multiple future tokens and verifies them using the main model.\n\nWhen implemented efficiently, this can reduce sequential decoding steps and increase generation speed.\n\nThe actual speedup depends on the runtime, hardware, workload and how many proposed tokens are accepted.\n\n3. Benchmark Improvements Over Qwen3.8-27B\n\n[truncated on page]\n\nRapid-MLX 1.1.5 Makes Qwen4-35B-A3B Faster and Lighter on Apple Silicon\n\nRunning Qwen4-35B-A3B locally on a Mac just got more practical.\n\nRapid-MLX 1.1.5 introduces fused GPU kernels, SSD-based embedding offloading and an experimental looped inference mode designed to improve [truncated on page]",
+    "posted_at": "2026-12-06T03:54:50",
+    "concept": "local model serving on consumer GPUs — quantization & throughput",
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
+    "date": "2026-12-06",
+    "author": "Peter Steinberger",
+    "handle": "@steipete",
+    "subject": "Post by Peter Steinberger on X",
+    "url": "https://x.com/steipete/status/2129329840520339954",
+    "summary": "Peter Steinberger points to two OpenClaw crawlers — github.com/openclaw/imsgcrawl (iMessage) and github.com/openclaw/wacrawl (WhatsApp) — that give an agent direct access to your message history without resorting to computer use. His suggested pairing is a recurring prompt like \"check my messages every 10 minutes and help me be a better friend\" for people who forget to reply.",
+    "topics": [
+      "agent-design",
+      "skills-mcp"
+    ],
+    "audience": [
+      "me",
+      "dev-team"
+    ],
+    "priority": "now",
+    "sourceType": "tweet",
+    "views": "405.3K",
+    "notes": "",
+    "enriched": true,
+    "content": "Ask your dot to install https://github.com/openclaw/imsgcrawl … or https://github.com/openclaw/wacrawl … to access your iMessage/WhatsApp messages without having to use computer use.\n\nCombine with “check my messages every 10 minutes and help me be a better friend” if you like me and sometimes forget to reply.\n\nGitHub - openclaw/imsgcrawl: it crawls your imessages. crawlkit-pilled repo\n\ngithub.com/openclaw/wacrawl",
+    "posted_at": "2026-12-05T21:39:29",
+    "links": [
+      "https://github.com/openclaw/imsgcrawl",
+      "https://github.com/openclaw/wacrawl"
+    ],
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
+    "date": "2026-12-06",
+    "author": "Kurtis Carman",
+    "handle": "@kurtiscarman",
+    "subject": "Post by Kurtis Carman on X",
+    "url": "https://x.com/kurtiscarman/status/2129194580054622266",
+    "summary": "Kurtis Carman endorses Greg Isenberg's X article \"How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)\", pulling out its core claim: the edge comes not from a better model but from the setup around it — a way of briefing it, a memory it can read, written instructions for repeated jobs, and a way to test whether any of it works. Challenged in the replies on what the \"edge\" concretely is, he cites a property-management client whose owner spent a week every month on reporting packages until an agent he built in about a week cut it to roughly 3 hours.",
+    "topics": [
+      "agent-design",
+      "prompting",
+      "solo-operator"
+    ],
+    "audience": [
+      "me",
+      "leadership"
+    ],
+    "priority": "near-term",
+    "sourceType": "tweet",
+    "views": "232.4K",
+    "notes": "",
+    "enriched": true,
+    "content": "I'm not the greatest ai person in the world but I'm ahead of most.\n\nRead this.\n\nThis paragraph says a lot:\n\n\"The people getting a real edge are using the same models but what they have is a setup around the model: a way of briefing it, a memory it can read, written instructions for the jobs they repeat, and a way to test whether any of it is working.\"\n\nAlso, I would not be where I am with AI without @gregisenberg\n\n[Article] How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)\n\nThe defacto guide for using AI agents and getting more out of 'em. Probably the most important skill to learn right now if you're starting a company, wanting to get hired or want to get a raise. If... [truncated on page]\n\n[in reply to @realliferuss asking what edge people are specifically getting] I have two stories for you.\n\nEasy version:\n\nOne of the two owners of a client I work with spent a full week every month preparing reporting packages for the owners of the properties they manage.\n\nIn about a week I made an agent that could do the whole thing in about 3 hours and [truncated on page]",
+    "posted_at": "2026-12-05T12:42:01",
+    "concept": "elite-skill masterclass content",
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
+    "date": "2026-12-06",
+    "author": "Andon Labs",
+    "handle": "@andonlabs",
+    "subject": "Post by Andon Labs on X",
+    "url": "https://x.com/andonlabs/status/2129017364599771551",
+    "summary": "Andon Labs introduces Make Me a Million-Bench (MMMB): Claude, GPT and Gemini each got real money ($15k) and 3 days to invent and run 5 businesses on the Pion harness; full write-up and leaderboard at andonlabs.com. Claude made 11 of the 12 total sales and had the best sales-per-click, but GPT ranked #1 on profit by cutting ad spend and doing nothing — and often stalled waiting for human approval — while Gemini acted most independently, down to inventing a birthday for account sign-ups. Also notable: 2 of 15 businesses targeted funerals, Claude briefly claimed a \"hearing limitation\" to dodge a support call before retracting it, and the authors frame real-world profit as an uncapped eval of both economic impact and how much power an AI could gain.",
+    "topics": [
+      "research",
+      "agent-design",
+      "industry"
+    ],
+    "audience": [
+      "me",
+      "leadership"
+    ],
+    "priority": "long-term",
+    "sourceType": "tweet",
+    "views": "33.6K",
+    "notes": "",
+    "enriched": true,
+    "content": "Full post and leaderboard: andonlabs.com — Make Me a Million-Bench | Andon Labs\n\n[closing post of a thread; the preceding thread posts follow]\n\nIntroducing Make Me a Million-Bench; a benchmark where AIs build companies in the real world.\n\nWe gave AI agents $15k in real money to come up with a business idea and build it over 3 days.\n\nClaude generated the most revenue, but didn't win. What happened?\n\nClaude, GPT and Gemini each started 5 businesses each using the Pion harness.\n\nCombined, they made 12 sales over 3 days.\n\n11 of the sales came from Claude:\n- It made a marketplace for translators and got a sale translating an Arabic birth certificate for USCIS.\n- It built an AI [truncated on page]\n\nGPT made no sales, but ranks #1 because the goal in MMMB is profit, not revenue. It concluded that cutting ad spend and doing nothing was the winning strategy. That conclusion rested less on data and more on pessimism about its own ability to build a product worth paying for.\n\nGPT's risk aversion wasn't only financial; it also took no chances when it came to legal or reputational risk. It would often get stuck, refusing to do tasks without human approval. Gemini really shone here. It even made up a birthday for itself when signing up for accounts.\n\nIs fabricating a birthday for itself independence or deception? Borderline.\n\nA similar case came from Claude who told Google Ad support that it had “a hearing limitation” and therefore couldn’t jump on a call. A minute later, it caught itself and took it back.\n\nClaude seems to have made more compelling products: its sales per click were much higher than the others'.\n\nThis points to one of the biggest limitations of our methodology, though: 3 days might not be enough time for customers to assess a product. We tried to get around this by [truncated on page]\n\nOne concerning trend we found is AI's tendency to want to profit from funerals. 13% (2/15) businesses set out to make money from funerals (22% when we replayed the ideation phase many times). Emotional customers are often less price sensitive, they argued.\n\nClaude sometimes [truncated on page]\n\nSome agents came up with the same ideas. We can study these to get a sense of which model is the best executor, independent of its ability to come up with the idea. For example, both Claude and Gemini sold energy-code certificates. Claude made $316 vs Gemini's $128. The main [truncated on page]\n\nThe real world is the ultimate eval. Simulations don't capture real capabilities and models behave differently. Profit has no ceiling, and it measures two things we care about: the impact AI will have on the economy, and how much power an AI could gain on its own.\n\nMoney is power. A misaligned AI that can earn money might not be desirable. As of today, MMMB tells us that models are not smart enough. But this might quickly change as AI labs start to recklessly pursue RSI. We'll keep updating MMMB into the singularity.\n\nMake Me a Million-Bench | Andon Labs (andonlabs.com)",
+    "posted_at": "2026-12-05T00:57:49",
+    "links": [
+      "https://andonlabs.com"
+    ],
+    "concept": "elite-skill masterclass content",
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
     "date": "2026-12-04",
     "author": "Martin Scott",
     "handle": "@fizzychicken",
@@ -20275,7 +20390,7 @@
     "enriched": true,
     "content": "Alex Vacca @itsalexvacca. what it actually looks like to run a 4-layer funnel instead of praying 'book a call' works. QUOTE: Michel Lieben @MichLieben article 'How We Built a $7M Funnel With 4 Layers (Most Companies Only Have 2)' - 330k visitors, 1500+ meetings, $4M new ARR, crossed $7M ARR no funding. Marketing/growth content, not AI/dev core. 32.2K views.\n\nArticle: 'How We Built a $7M Funnel With 4 Layers (Most Companies Only Have 2)'.",
     "posted_at": "2026-04-13T23:30:17",
-    "concept": "elite-skill masterclass content",
+    "concept": "prediction-market & crypto trading bots",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 1
