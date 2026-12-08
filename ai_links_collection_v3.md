@@ -6,7 +6,7 @@
 ---
 ## Morning view
 
-*Generated 2026-12-07T17:16:35Z. Hard-capped surface — see CURATION_DESIGN.md.*
+*Generated 2026-12-08T16:09:38Z. Hard-capped surface — see CURATION_DESIGN.md.*
 
 ### Read now
 - **2026-12-06** — [Peter Steinberger](https://x.com/steipete/status/2129329840520339954) — *now • Agent Design • 405.3K views • v1 enriched*  
