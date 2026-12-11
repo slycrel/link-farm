@@ -6,7 +6,7 @@
 ---
 ## Morning view
 
-*Generated 2026-12-10T16:09:32Z. Hard-capped surface — see CURATION_DESIGN.md.*
+*Generated 2026-12-11T16:09:21Z. Hard-capped surface — see CURATION_DESIGN.md.*
 
 ### Read now
 - **2026-12-08** — [Paul Klay](https://x.com/paulklayvc/status/2130311204581101864) — *now • Skills & MCP • 35.1K views • v1 enriched*  
