@@ -1,5 +1,36 @@
 [
   {
+    "date": "2026-12-12",
+    "author": "George from 🕹prodmgmt.world",
+    "handle": "@nurijanian",
+    "subject": "Post by George from 🕹prodmgmt.world on X",
+    "url": "https://x.com/nurijanian/status/2131426030925844849",
+    "summary": "George (prodmgmt.world) endorses his own /hypothesis-grid skill for day-to-day decision-making, quoting his Oct 16 X Article introducing it: an analytical skill for AI PMs \"straight out of the CIA playbook\" (competing-hypotheses style analysis) meant to stop a team from locking onto the first explanation offered when activation dips or a launch lands flat. Follow-up replies point to the free starter skills in his \"AI PM OS for Claude Code & Codex\" pack at prodmgmt.world — a concrete example of packaging a structured-reasoning method as a reusable agent skill.",
+    "topics": [
+      "skills-mcp",
+      "claude-code",
+      "management"
+    ],
+    "audience": [
+      "me",
+      "dev-team"
+    ],
+    "priority": "near-term",
+    "sourceType": "tweet",
+    "views": "4.7K",
+    "notes": "",
+    "enriched": true,
+    "content": "i kind of can't believe how good /hypothesis-grid is for day to day decision-making\n\nArticle (Oct 16): /hypothesis-grid: a new analytical skill for AI PMs (straight out of the CIA playbook)\n\nWhen activation dips or a launch lands flat, the team grabs the first explanation someone offers and turns it into the story. After that, any doubts sound like obstruction, and every new chart gets...\n\nfree ones to start with:\nAI PM OS for Claude Code & Codex (From prodmgmt.world)\n\nFor more, follow @nurijanian 🤘🏼\n\n👉 Upgrade your AI Agent with a PM Harness:\nAI PM OS for Claude Code & Codex (From prodmgmt.world)\n\nAI PM OS for Claude Code & Codex — prodmgmt.world",
+    "posted_at": "2026-12-11T16:29:00",
+    "links": [
+      "https://prodmgmt.world"
+    ],
+    "concept": "context economy — routing tables beat big context",
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
     "date": "2026-12-08",
     "author": "Paul Klay",
     "handle": "@paulklayvc",
@@ -16258,7 +16289,7 @@
     "links": [
       "http://warp.dev/oz"
     ],
-    "concept": "Forward Deployed Engineers — the durable AI-era role",
+    "concept": "self-improving skills (autoresearch pattern)",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 2

@@ -1,22 +1,20 @@
 # AI Links Collection
-**Total Posts**: 989  
-**Date Range**: 2024-06-11 – 2026-12-08  
-**Enriched**: 989/989 (100%)
+**Total Posts**: 990  
+**Date Range**: 2024-06-11 – 2026-12-12  
+**Enriched**: 990/990 (100%)
 
 ---
 ## Morning view
 
-*Generated 2026-12-11T16:09:21Z. Hard-capped surface — see CURATION_DESIGN.md.*
+*Generated 2026-12-14T17:38:25Z. Hard-capped surface — see CURATION_DESIGN.md.*
 
 ### Read now
 - **2026-12-08** — [Paul Klay](https://x.com/paulklayvc/status/2130311204581101864) — *now • Skills & MCP • 35.1K views • v1 enriched*  
   Paul Klay open-sourced a "research-playbook" agent skill (github.com/paulklayvc/skills; install with npx skills add paulklayvc/skills --skill research-playbook) that encodes his 16 rules for AI deep research: guiding the agent from framing the right questions through source vetting to actively trying to disprove its own findings before reporting. It can also audit existing research to show which conclusions hold up. Directly installable into Claude Code or Codex.
 - **2026-12-08** — [Mark Ajzenstadt](https://x.com/mardehaym/status/2130247767872377062) — *now • Agent Design • 78.7K views • v1 enriched*  
   Argues that senior engineers who refuse AI coding tools are acting rationally when agents are dropped onto a brownfield codebase with no CI or spec changes, and lays out the harness that wins them over: human-owned specs with spec-first tests, a queryable codebase context graph, credential-free ephemeral sandboxes with cost ceilings, deterministic verifier gates before human review, blast-radius boundaries (auth/billing stay human-written), hard diff-size caps, and telemetry on cycle time, review load and defect escape rate rather than seat usage or lines of code. A ready-made adoption playbook for engineering leadership.
-- **2026-12-06** — [Peter Steinberger](https://x.com/steipete/status/2129329840520339954) — *now • Agent Design • 405.3K views • v1 enriched*  
-  Peter Steinberger points to two OpenClaw crawlers — github.com/openclaw/imsgcrawl (iMessage) and github.com/openclaw/wacrawl (WhatsApp) — that give an agent direct access to your message history without resorting to computer use. His suggested pairing is a recurring prompt like "check my messages every 10 minutes and help me be a better friend" for people who forget to reply.
-- **2026-12-04** — [Martin Scott](https://x.com/fizzychicken/status/2128779375457812875) — *now • Prompting • 57.8K views • v1 enriched*  
-  Martin Scott reports pasting the first paragraph of a prompt from @poteto into Opus: "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually..." The run moved rules out of agent markdown into a Python check script the agent calls to validate its work, cut his agent markdown by 50%, and spun up 79 headless subagents to verify — about $17 of tokens in 10 minutes. His takeaway: rules enforced by a script cost no context tokens and apply 100% of the time; the "prove empirically" wording is what triggered the subagent fan-out.
+- **2026-12-12** — [George from 🕹prodmgmt.world](https://x.com/nurijanian/status/2131426030925844849) — *near-term • Skills & MCP • 4.7K views • v1 enriched*  
+  George (prodmgmt.world) endorses his own /hypothesis-grid skill for day-to-day decision-making, quoting his Oct 16 X Article introducing it: an analytical skill for AI PMs "straight out of the CIA playbook" (competing-hypotheses style analysis) meant to stop a team from locking onto the first explanation offered when activation dips or a launch lands flat. Follow-up replies point to the free starter skills in his "AI PM OS for Claude Code & Codex" pack at prodmgmt.world — a concrete example of packaging a structured-reasoning method as a reusable agent skill.
 - **2026-12-08** — [Akhilesh Mishra](https://x.com/livingdevops/status/2130213289846354003) — *near-term • Agent Design • 4.7K views • v1 enriched*  
   A plain-English checklist of 10 evals to run on LLM agents before shipping, framed as "evals are CI for AI": correctness, groundedness (RAG claims backed by retrieved context), relevance, hallucination, safety/jailbreaks, tool-call accuracy, task completion, consistency across repeated runs, latency/cost, and LLM-as-judge spot-checked against humans. Useful as a quick shared vocabulary for a team standing up an eval suite.
 
@@ -59,23 +57,24 @@
 ## Topic Distribution
 | Topic | Count | % |
 |-------|-------|---|
-| agent-design | 635 | 64.2% |
-| claude-code | 239 | 24.2% |
+| agent-design | 635 | 64.1% |
+| claude-code | 240 | 24.2% |
 | dev-practices | 469 | 47.4% |
-| skills-mcp | 223 | 22.5% |
+| skills-mcp | 224 | 22.6% |
 | prompting | 160 | 16.2% |
 | research | 296 | 29.9% |
 | industry | 169 | 17.1% |
-| management | 152 | 15.4% |
+| management | 153 | 15.5% |
 | adjacent | 58 | 5.9% |
 | solo-operator | 18 | 1.8% |
 | questionable | 170 | 17.2% |
-| general | 45 | 4.6% |
+| general | 45 | 4.5% |
 
 ---
 ## Quick Reference (50 Most Recent)
 | Date | Author | Topic | Summary |
 |------|--------|-------|--------|
+| 2026-12-12 | George from 🕹prodmgmt.world | skills-mcp | George (prodmgmt.world) endorses his own /hypothesis-grid skill for da... |
 | 2026-12-08 | Paul Klay | skills-mcp | Paul Klay open-sourced a "research-playbook" agent skill (github.com/p... |
 | 2026-12-08 | Mark Ajzenstadt | agent-design | Argues that senior engineers who refuse AI coding tools are acting rat... |
 | 2026-12-08 | Akhilesh Mishra | agent-design | A plain-English checklist of 10 evals to run on LLM agents before ship... |
@@ -125,7 +124,6 @@
 | 2026-11-06 | Josh Rosen | agent-design | Josh Rosen highlights Judgment Labs' 'evals-as-indexes' idea: store LL... |
 | 2026-11-06 | Cory House | dev-practices | Cory House lays out a leveled maturity ladder toward an AI 'software f... |
 | 2026-11-05 | Sergii Makarevych | dev-practices | Sergii Makarevych's evals cheat sheet, a condensed companion to his pl... |
-| 2026-11-04 | Blum | claude-code | Blum (@Blum_OG) shares an 8-step single prompt for Claude Code that ad... |
 
 ---
 ## Posts by Topic
@@ -1303,7 +1301,7 @@
   posted 2026-05-14 · @berryxia · 131.3K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/berryxia/status/2054924976835510337 · links: https://github.com/Tencent/TencentDB-Agent-Memory
 
 - [Petra Donka](https://x.com/petradonka/status/2054897826149101588) — 2026-05-15: X Article "Agents Need Feedback Loops, Not Perfect Prompts" from Warp — for judgement-heavy agent work the starting prompt is only the beginning, because the best prompt today won't be the best prompt in a month as the product, users, edge cases and the team's taste all change. Reframes the question from "how do we write the perfect prompt?" to "how do we build agents that keep learning from the team after they ship?", drawn from building an agent to help Warp's Developer Experience team respond to mentions (warp.dev/oz).
-  posted 2026-05-14 · @petradonka · 100.3K views · concept: Forward Deployed Engineers — the durable AI-era role · url: https://x.com/petradonka/status/2054897826149101588 · links: http://warp.dev/oz
+  posted 2026-05-14 · @petradonka · 100.3K views · concept: self-improving skills (autoresearch pattern) · url: https://x.com/petradonka/status/2054897826149101588 · links: http://warp.dev/oz
 
 - [Rohit Ghumare](https://x.com/ghumare64/status/2054625511897489423) — 2026-05-14: Endorses Mike Piccolo's piece on why agent codebases break at month six, and explicitly places it in the harness debate alongside Anthropic's and Glean's positions. The sharper claim Rohit draws out: surviving codebases don't survive through team discipline, they survive because the architecture made the bad shape harder to write than the right one — so production failures are reproducible across teams because the abstractions permit them. The four canonical month-six failures include class-level mutable defaults shared between agents once a second user appears, tool functions accepting any string and returning None on every failure, and session memory problems.
   posted 2026-05-13 · @ghumare64 · 17.7K views · concept: loop engineering · url: https://x.com/ghumare64/status/2054625511897489423
@@ -2037,7 +2035,10 @@
 - [curvedinf](https://github.com/curvedinf/dir-assistant) — 2024-06-18: dir-assistant is a pip-installable CLI that recursively indexes the text files in your directory so you can chat with them via a local or API LLM, auto-injecting the most contextually relevant files. It uses CGRAG (Contextually Guided RAG) for file selection, supports interactive and single-prompt modes (including auto file edits + git commits), many local acceleration backends and all major LLM APIs via LiteLLM, and optimizes prompt/context caching (50-90% cache hits).
   @curvedinf · url: https://github.com/curvedinf/dir-assistant
 
-### Claude Code (239)
+### Claude Code (240)
+
+- [George from 🕹prodmgmt.world](https://x.com/nurijanian/status/2131426030925844849) — 2026-12-12: George (prodmgmt.world) endorses his own /hypothesis-grid skill for day-to-day decision-making, quoting his Oct 16 X Article introducing it: an analytical skill for AI PMs "straight out of the CIA playbook" (competing-hypotheses style analysis) meant to stop a team from locking onto the first explanation offered when activation dips or a launch lands flat. Follow-up replies point to the free starter skills in his "AI PM OS for Claude Code & Codex" pack at prodmgmt.world — a concrete example of packaging a structured-reasoning method as a reusable agent skill.
+  posted 2026-12-11 · @nurijanian · 4.7K views · concept: context economy — routing tables beat big context · url: https://x.com/nurijanian/status/2131426030925844849 · links: https://prodmgmt.world
 
 - [Paul Klay](https://x.com/paulklayvc/status/2130311204581101864) — 2026-12-08: Paul Klay open-sourced a "research-playbook" agent skill (github.com/paulklayvc/skills; install with npx skills add paulklayvc/skills --skill research-playbook) that encodes his 16 rules for AI deep research: guiding the agent from framing the right questions through source vetting to actively trying to disprove its own findings before reporting. It can also audit existing research to show which conclusions hold up. Directly installable into Claude Code or Codex.
   posted 2026-12-08 · @paulklayvc · 35.1K views · concept: Claude skills craft · url: https://x.com/paulklayvc/status/2130311204581101864 · links: https://github.com/paulklayvc/skills
@@ -4165,7 +4166,10 @@
 - [curvedinf](https://github.com/curvedinf/dir-assistant) — 2024-06-18: dir-assistant is a pip-installable CLI that recursively indexes the text files in your directory so you can chat with them via a local or API LLM, auto-injecting the most contextually relevant files. It uses CGRAG (Contextually Guided RAG) for file selection, supports interactive and single-prompt modes (including auto file edits + git commits), many local acceleration backends and all major LLM APIs via LiteLLM, and optimizes prompt/context caching (50-90% cache hits).
   @curvedinf · url: https://github.com/curvedinf/dir-assistant
 
-### Skills & MCP (223)
+### Skills & MCP (224)
+
+- [George from 🕹prodmgmt.world](https://x.com/nurijanian/status/2131426030925844849) — 2026-12-12: George (prodmgmt.world) endorses his own /hypothesis-grid skill for day-to-day decision-making, quoting his Oct 16 X Article introducing it: an analytical skill for AI PMs "straight out of the CIA playbook" (competing-hypotheses style analysis) meant to stop a team from locking onto the first explanation offered when activation dips or a launch lands flat. Follow-up replies point to the free starter skills in his "AI PM OS for Claude Code & Codex" pack at prodmgmt.world — a concrete example of packaging a structured-reasoning method as a reusable agent skill.
+  posted 2026-12-11 · @nurijanian · 4.7K views · concept: context economy — routing tables beat big context · url: https://x.com/nurijanian/status/2131426030925844849 · links: https://prodmgmt.world
 
 - [Paul Klay](https://x.com/paulklayvc/status/2130311204581101864) — 2026-12-08: Paul Klay open-sourced a "research-playbook" agent skill (github.com/paulklayvc/skills; install with npx skills add paulklayvc/skills --skill research-playbook) that encodes his 16 rules for AI deep research: guiding the agent from framing the right questions through source vetting to actively trying to disprove its own findings before reporting. It can also audit existing research to show which conclusions hold up. Directly installable into Claude Code or Codex.
   posted 2026-12-08 · @paulklayvc · 35.1K views · concept: Claude skills craft · url: https://x.com/paulklayvc/status/2130311204581101864 · links: https://github.com/paulklayvc/skills
@@ -5133,7 +5137,7 @@
   posted 2026-05-15 · @nurijanian · 47.9K views · concept: Claude skills craft · url: https://x.com/nurijanian/status/2055333397611077881 · links: https://github.com/mattpocock/skills https://github.com/rjs/shaping-skills https://github.com/gnurio/nurijanian-skills/tree/main/skills/make-requirements-great https://github.com/gnurio/nurijanian-skills
 
 - [Petra Donka](https://x.com/petradonka/status/2054897826149101588) — 2026-05-15: X Article "Agents Need Feedback Loops, Not Perfect Prompts" from Warp — for judgement-heavy agent work the starting prompt is only the beginning, because the best prompt today won't be the best prompt in a month as the product, users, edge cases and the team's taste all change. Reframes the question from "how do we write the perfect prompt?" to "how do we build agents that keep learning from the team after they ship?", drawn from building an agent to help Warp's Developer Experience team respond to mentions (warp.dev/oz).
-  posted 2026-05-14 · @petradonka · 100.3K views · concept: Forward Deployed Engineers — the durable AI-era role · url: https://x.com/petradonka/status/2054897826149101588 · links: http://warp.dev/oz
+  posted 2026-05-14 · @petradonka · 100.3K views · concept: self-improving skills (autoresearch pattern) · url: https://x.com/petradonka/status/2054897826149101588 · links: http://warp.dev/oz
 
 - [Anatoli Kopadze](https://x.com/anatolikopadze/status/2054568935274549597) — 2026-05-15: A very widely-read (20.8M views) X Article, "How to Actually Use Claude — 18 steps that unlock 100% of its potential", arguing most daily users touch about 10% of the product because nobody showed them the rest. Step one is the structural one: create a Project rather than a chat, because every new chat starts with zero memory of your name, work, goals or communication style, so you either re-explain yourself each time or get generic output. Projects give a persistent workspace that keeps context across conversations.
   posted 2026-05-13 · @anatolikopadze · 20.8M views · concept: Claude Code setup & usage · url: https://x.com/anatolikopadze/status/2054568935274549597
@@ -6717,7 +6721,10 @@
 - [Santiago](https://x.com/svpino/status/1881336934418755862) — 2025-01-21: Walks through GroundX, an open-source, self-hostable/air-gapped enterprise RAG system. Two services: Ingest (a pretrained vision model that 'understands' documents instead of feeding raw docs to the LLM) and Search (text+vector search with a fine-tuned re-ranker). Santiago's thesis: most teams need better ingestion, not better retrieval; includes a video demo and the free X-Ray inspection tool.
   posted 2025-01-20 · @svpino · 89.6K views · url: https://x.com/svpino/status/1881336934418755862
 
-### Management (152)
+### Management (153)
+
+- [George from 🕹prodmgmt.world](https://x.com/nurijanian/status/2131426030925844849) — 2026-12-12: George (prodmgmt.world) endorses his own /hypothesis-grid skill for day-to-day decision-making, quoting his Oct 16 X Article introducing it: an analytical skill for AI PMs "straight out of the CIA playbook" (competing-hypotheses style analysis) meant to stop a team from locking onto the first explanation offered when activation dips or a launch lands flat. Follow-up replies point to the free starter skills in his "AI PM OS for Claude Code & Codex" pack at prodmgmt.world — a concrete example of packaging a structured-reasoning method as a reusable agent skill.
+  posted 2026-12-11 · @nurijanian · 4.7K views · concept: context economy — routing tables beat big context · url: https://x.com/nurijanian/status/2131426030925844849 · links: https://prodmgmt.world
 
 - [Mark Ajzenstadt](https://x.com/mardehaym/status/2130247767872377062) — 2026-12-08: Argues that senior engineers who refuse AI coding tools are acting rationally when agents are dropped onto a brownfield codebase with no CI or spec changes, and lays out the harness that wins them over: human-owned specs with spec-first tests, a queryable codebase context graph, credential-free ephemeral sandboxes with cost ceilings, deterministic verifier gates before human review, blast-radius boundaries (auth/billing stay human-written), hard diff-size caps, and telemetry on cycle time, review load and defect escape rate rather than seat usage or lines of code. A ready-made adoption playbook for engineering leadership.
   posted 2026-12-08 · @mardehaym · 78.7K views · concept: Anthropic Skilljar — free AI academy & courses · url: https://x.com/mardehaym/status/2130247767872377062
@@ -6924,7 +6931,7 @@
   posted 2026-05-15 · @eng_khairallah1 · 925.7K views · concept: managing agent teams · url: https://x.com/eng_khairallah1/status/2055215784092401966
 
 - [Petra Donka](https://x.com/petradonka/status/2054897826149101588) — 2026-05-15: X Article "Agents Need Feedback Loops, Not Perfect Prompts" from Warp — for judgement-heavy agent work the starting prompt is only the beginning, because the best prompt today won't be the best prompt in a month as the product, users, edge cases and the team's taste all change. Reframes the question from "how do we write the perfect prompt?" to "how do we build agents that keep learning from the team after they ship?", drawn from building an agent to help Warp's Developer Experience team respond to mentions (warp.dev/oz).
-  posted 2026-05-14 · @petradonka · 100.3K views · concept: Forward Deployed Engineers — the durable AI-era role · url: https://x.com/petradonka/status/2054897826149101588 · links: http://warp.dev/oz
+  posted 2026-05-14 · @petradonka · 100.3K views · concept: self-improving skills (autoresearch pattern) · url: https://x.com/petradonka/status/2054897826149101588 · links: http://warp.dev/oz
 
 - [Joe Hudson](https://x.com/fu_joehudson/status/2054264609683689941) — 2026-05-14: Executive coach Joe Hudson shares a single-page distillation of his "dirty fuel to clean fuel" framework — the idea that motivation driven by fear, shame or self-criticism (dirty fuel) can be replaced by motivation driven by curiosity and enjoyment (clean fuel) — drawn from working with thousands of people. The substance is in the attached one-page image rather than the post text.
   posted 2026-05-12 · @fu_joehudson · 13K views · concept: mindset & self-motivation — imagination, self-talk, inner drive · url: https://x.com/fu_joehudson/status/2054264609683689941
@@ -8060,6 +8067,10 @@
 ## Full Chronological List
 
 ### Dec 2026
+
+- **2026-12-12** | [George from 🕹prodmgmt.world](https://x.com/nurijanian/status/2131426030925844849) | skills-mcp, claude-code, management
+  George (prodmgmt.world) endorses his own /hypothesis-grid skill for day-to-day decision-making, quoting his Oct 16 X Article introducing it: an analytical skill for AI PMs "straight out of the CIA playbook" (competing-hypotheses style analysis) meant to stop a team from locking onto the first explanation offered when activation dips or a launch lands flat. Follow-up replies point to the free starter skills in his "AI PM OS for Claude Code & Codex" pack at prodmgmt.world — a concrete example of packaging a structured-reasoning method as a reusable agent skill.
+  posted 2026-12-11 · @nurijanian · 4.7K views · concept: context economy — routing tables beat big context · url: https://x.com/nurijanian/status/2131426030925844849 · links: https://prodmgmt.world
 
 - **2026-12-08** | [Paul Klay](https://x.com/paulklayvc/status/2130311204581101864) | skills-mcp, research, claude-code, prompting
   Paul Klay open-sourced a "research-playbook" agent skill (github.com/paulklayvc/skills; install with npx skills add paulklayvc/skills --skill research-playbook) that encodes his 16 rules for AI deep research: guiding the agent from framing the right questions through source vetting to actively trying to disprove its own findings before reporting. It can also audit existing research to show which conclusions hold up. Directly installable into Claude Code or Codex.
@@ -10349,7 +10360,7 @@
 
 - **2026-05-15** | [Petra Donka](https://x.com/petradonka/status/2054897826149101588) | agent-design, management, prompting
   X Article "Agents Need Feedback Loops, Not Perfect Prompts" from Warp — for judgement-heavy agent work the starting prompt is only the beginning, because the best prompt today won't be the best prompt in a month as the product, users, edge cases and the team's taste all change. Reframes the question from "how do we write the perfect prompt?" to "how do we build agents that keep learning from the team after they ship?", drawn from building an agent to help Warp's Developer Experience team respond to mentions (warp.dev/oz).
-  posted 2026-05-14 · @petradonka · 100.3K views · concept: Forward Deployed Engineers — the durable AI-era role · url: https://x.com/petradonka/status/2054897826149101588 · links: http://warp.dev/oz
+  posted 2026-05-14 · @petradonka · 100.3K views · concept: self-improving skills (autoresearch pattern) · url: https://x.com/petradonka/status/2054897826149101588 · links: http://warp.dev/oz
 
 - **2026-05-15** | [How To AI](https://x.com/howtoai_/status/2054611399792644386) | questionable, research
   Summarizes Google's paper "Nested Learning: The Illusion of Deep Learning Architectures", pitched as an "Attention Is All You Need V2" that targets catastrophic forgetting — the structural flaw where learning something new degrades what was learned before, which the post ties to hallucination and losing the thread in long conversations. Claims the paper replaces how models store information. The paper is real and worth reading directly; the "end of the Transformer era" framing is the post's own.
