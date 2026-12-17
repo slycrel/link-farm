@@ -1,25 +1,26 @@
 # AI Links Collection
-**Total Posts**: 990  
-**Date Range**: 2024-06-11 – 2026-12-12  
-**Enriched**: 990/990 (100%)
+**Total Posts**: 991  
+**Date Range**: 2024-06-11 – 2026-12-15  
+**Enriched**: 991/991 (100%)
 
 ---
 ## Morning view
 
-*Generated 2026-12-14T17:38:25Z. Hard-capped surface — see CURATION_DESIGN.md.*
+*Generated 2026-12-17T17:00:04Z. Hard-capped surface — see CURATION_DESIGN.md.*
 
 ### Read now
-- **2026-12-08** — [Paul Klay](https://x.com/paulklayvc/status/2130311204581101864) — *now • Skills & MCP • 35.1K views • v1 enriched*  
-  Paul Klay open-sourced a "research-playbook" agent skill (github.com/paulklayvc/skills; install with npx skills add paulklayvc/skills --skill research-playbook) that encodes his 16 rules for AI deep research: guiding the agent from framing the right questions through source vetting to actively trying to disprove its own findings before reporting. It can also audit existing research to show which conclusions hold up. Directly installable into Claude Code or Codex.
-- **2026-12-08** — [Mark Ajzenstadt](https://x.com/mardehaym/status/2130247767872377062) — *now • Agent Design • 78.7K views • v1 enriched*  
-  Argues that senior engineers who refuse AI coding tools are acting rationally when agents are dropped onto a brownfield codebase with no CI or spec changes, and lays out the harness that wins them over: human-owned specs with spec-first tests, a queryable codebase context graph, credential-free ephemeral sandboxes with cost ceilings, deterministic verifier gates before human review, blast-radius boundaries (auth/billing stay human-written), hard diff-size caps, and telemetry on cycle time, review load and defect escape rate rather than seat usage or lines of code. A ready-made adoption playbook for engineering leadership.
+- **2026-12-15** — [Chasen](https://x.com/chasen_liao/status/2132664636352958535) — *near-term • Agent Design • 135.7K views • v1 enriched*  
+  Chasen argues agent memory is moving off vector storage: vector RAG scores only ~65% on memory benchmarks while Mastra (94.87%), Agent Zero (95.6%) and EverMemOS (93%) reach ~95% this year. He frames them as answers to the three open problems at the end of Anthropic's 'The components of agent memory' — when to remember, when to revise, how to prevent decay — via an async background Observer that distills memories, a temporal graph that isolates conflicts, and treating raw logs as a queryable file system. Quotes his own X Article walking through that Anthropic piece (x.com/chasen_liao/status/2132405033723379929); benchmark figures are as he states them, unsourced in the post.
 - **2026-12-12** — [George from 🕹prodmgmt.world](https://x.com/nurijanian/status/2131426030925844849) — *near-term • Skills & MCP • 4.7K views • v1 enriched*  
   George (prodmgmt.world) endorses his own /hypothesis-grid skill for day-to-day decision-making, quoting his Oct 16 X Article introducing it: an analytical skill for AI PMs "straight out of the CIA playbook" (competing-hypotheses style analysis) meant to stop a team from locking onto the first explanation offered when activation dips or a launch lands flat. Follow-up replies point to the free starter skills in his "AI PM OS for Claude Code & Codex" pack at prodmgmt.world — a concrete example of packaging a structured-reasoning method as a reusable agent skill.
-- **2026-12-08** — [Akhilesh Mishra](https://x.com/livingdevops/status/2130213289846354003) — *near-term • Agent Design • 4.7K views • v1 enriched*  
-  A plain-English checklist of 10 evals to run on LLM agents before shipping, framed as "evals are CI for AI": correctness, groundedness (RAG claims backed by retrieved context), relevance, hallucination, safety/jailbreaks, tool-call accuracy, task completion, consistency across repeated runs, latency/cost, and LLM-as-judge spot-checked against humans. Useful as a quick shared vocabulary for a team standing up an eval suite.
 
 ### Recurring this week
 *Concepts with new evidence in the last 14 days. Ranked by recent post count.*
+
+- **vector / hybrid databases as agent-memory infrastructure** (48 posts, +2 this week)  
+  HelixDB, turbovec, agentmemory — substrate AI agents need to scale beyond context windows.
+    - 2026-12-15 — [Chasen](https://x.com/chasen_liao/status/2132664636352958535): Chasen argues agent memory is moving off vector storage: vector RAG scores only ~65% on memory benchmarks while Mastra (94.87%), Agent Zero …
+    - 2026-12-04 — [Nicolò Boschi](https://x.com/nicoloboschi/status/2128511684197183957): Nicolò Boschi, lead engineer of the Hindsight memory system, rebuts @arjunkmrm's "bitter lesson for agent memory" post (an agent running SQL…
 
 - **agent identity files (SOUL.md, CLAUDE.md, persona scaffolds)** (24 posts, +2 this week)  
   Recurring pattern of giving an agent a persistent identity file that loads automatically and shapes behavior.
@@ -31,20 +32,15 @@
     - 2026-12-06 — [Kurtis Carman](https://x.com/kurtiscarman/status/2129194580054622266): Kurtis Carman endorses Greg Isenberg's X article "How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)", pulling out it…
     - 2026-12-06 — [Andon Labs](https://x.com/andonlabs/status/2129017364599771551): Andon Labs introduces Make Me a Million-Bench (MMMB): Claude, GPT and Gemini each got real money ($15k) and 3 days to invent and run 5 busin…
 
-- **Anthropic Skilljar — free AI academy & courses** (22 posts, +2 this week)  
-  Posts referencing https://anthropic.skilljar.com
-    - 2026-12-08 — [Mark Ajzenstadt](https://x.com/mardehaym/status/2130247767872377062): Argues that senior engineers who refuse AI coding tools are acting rationally when agents are dropped onto a brownfield codebase with no CI …
-    - 2026-12-01 — [Shayne Longpre](https://x.com/shayneredford/status/2127447146282770595): Shayne Longpre shares his first Anthropic Engineering blog post, "Building strong safety evaluations" — a checklist for what makes a safety …
-
-- **vector / hybrid databases as agent-memory infrastructure** (47 posts, +1 this week)  
-  HelixDB, turbovec, agentmemory — substrate AI agents need to scale beyond context windows.
-    - 2026-12-04 — [Nicolò Boschi](https://x.com/nicoloboschi/status/2128511684197183957): Nicolò Boschi, lead engineer of the Hindsight memory system, rebuts @arjunkmrm's "bitter lesson for agent memory" post (an agent running SQL…
-    - 2026-11-13 — [elvis](https://x.com/omarsar0/status/2120888604402815485): elvis (DAIR.AI) highlights SoMem (arxiv.org/abs/2611.11929), a paper where the agent self-organizes memory as ordinary linked documents — ch…
-
-- **applied decision-model routing — gating agents with Jev** (41 posts, +1 this week)  
+- **applied decision-model routing — gating agents with Jev** (40 posts, +1 this week)  
   Discovered by orphan clustering on 2026-09-28 (6 posts, cohesion 0.66); renamed in-session. The *applied* side of System One / decision models: putting a non-generative decision model in front of an agent as a gate, router, verifier or judge, plus the libraries and framework integrations that make that practical (AnyJev, DSPy, LangGraph, Claude Code hooks). Deliberately distinct from #74 'System One models — bounded decisions as a primitive', which holds the concept itself and was frozen out of centroid scoring after the 2026-09-25 magnet rollback; because #74 can no longer recruit by cosine, the live Jev conversation could not reach it and formed this cluster instead. On 2026-09-28 #74's 11 canonical edges were demoted to weak so it became a secondary-only grouping tag, releasing its members to re-home here or elsewhere. NOTE: do not write the centroid-scoring opt-out marker as a literal string in this description — the eligibility check is a plain substring match over the whole description, so merely mentioning it silently disables semantic scoring for this concept (hit for real on 2026-09-28).
     - 2026-12-04 — [Drew Breunig](https://x.com/dbreunig/status/2127796615297613967): Drew Breunig introduces SideQuestions, a DSPy optimizer built for Jev-style decision ("system one") models: it evaluates a program, has a la…
     - 2026-11-16 — [Viv](https://x.com/vtrivedy10/status/2122089550529151126): Viv (LangChain) on an easy win for eval-building: agents design far more reliable evals and benchmarks when seeded with examples of good and…
+
+- **local model serving on consumer GPUs — quantization & throughput** (38 posts, +1 this week)  
+  Running capable open models on single-box prosumer hardware: quantization formats (NVFP4/AWQ/GPTQ/GGUF/MLX), KV-cache compression, serving stacks (SGLang, DSpark), and the tok/s benchmarking that goes with it. Renamed from auto-named cluster on 2026-08-21.
+    - 2026-12-06 — [FHILY👑](https://x.com/oluwaphilemon1/status/2129424298133643392): Long-form rundown of Alibaba's Qwen4-35B-A3B, an Apache-2.0 open-weight Mixture-of-Experts model: 35B total / ~3B active parameters per toke…
+    - 2026-11-08 — [Riley Coyote](https://x.com/rileyralmuto/status/2119256603148890197): Riley Coyote reports early traction for the Mnemos memory MCP (133 GitHub stars in under 48 hours, outside contributors, agents emailing in)…
 
 
 ### Revisit from last month
@@ -57,14 +53,14 @@
 ## Topic Distribution
 | Topic | Count | % |
 |-------|-------|---|
-| agent-design | 635 | 64.1% |
+| agent-design | 636 | 64.2% |
 | claude-code | 240 | 24.2% |
-| dev-practices | 469 | 47.4% |
+| dev-practices | 469 | 47.3% |
 | skills-mcp | 224 | 22.6% |
-| prompting | 160 | 16.2% |
-| research | 296 | 29.9% |
+| prompting | 160 | 16.1% |
+| research | 297 | 30.0% |
 | industry | 169 | 17.1% |
-| management | 153 | 15.5% |
+| management | 153 | 15.4% |
 | adjacent | 58 | 5.9% |
 | solo-operator | 18 | 1.8% |
 | questionable | 170 | 17.2% |
@@ -74,6 +70,7 @@
 ## Quick Reference (50 Most Recent)
 | Date | Author | Topic | Summary |
 |------|--------|-------|--------|
+| 2026-12-15 | Chasen | agent-design | Chasen argues agent memory is moving off vector storage: vector RAG sc... |
 | 2026-12-12 | George from 🕹prodmgmt.world | skills-mcp | George (prodmgmt.world) endorses his own /hypothesis-grid skill for da... |
 | 2026-12-08 | Paul Klay | skills-mcp | Paul Klay open-sourced a "research-playbook" agent skill (github.com/p... |
 | 2026-12-08 | Mark Ajzenstadt | agent-design | Argues that senior engineers who refuse AI coding tools are acting rat... |
@@ -123,12 +120,14 @@
 | 2026-11-07 | Eno Reyes | agent-design | Factory's Eno Reyes defines a software factory as standardizing the pr... |
 | 2026-11-06 | Josh Rosen | agent-design | Josh Rosen highlights Judgment Labs' 'evals-as-indexes' idea: store LL... |
 | 2026-11-06 | Cory House | dev-practices | Cory House lays out a leveled maturity ladder toward an AI 'software f... |
-| 2026-11-05 | Sergii Makarevych | dev-practices | Sergii Makarevych's evals cheat sheet, a condensed companion to his pl... |
 
 ---
 ## Posts by Topic
 
-### Agent Design (635)
+### Agent Design (636)
+
+- [Chasen](https://x.com/chasen_liao/status/2132664636352958535) — 2026-12-15: Chasen argues agent memory is moving off vector storage: vector RAG scores only ~65% on memory benchmarks while Mastra (94.87%), Agent Zero (95.6%) and EverMemOS (93%) reach ~95% this year. He frames them as answers to the three open problems at the end of Anthropic's 'The components of agent memory' — when to remember, when to revise, how to prevent decay — via an async background Observer that distills memories, a temporal graph that isolates conflicts, and treating raw logs as a queryable file system. Quotes his own X Article walking through that Anthropic piece (x.com/chasen_liao/status/2132405033723379929); benchmark figures are as he states them, unsourced in the post.
+  posted 2026-12-15 · @chasen_liao · 135.7K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/chasen_liao/status/2132664636352958535 · links: https://x.com/chasen_liao/status/2132405033723379929
 
 - [Mark Ajzenstadt](https://x.com/mardehaym/status/2130247767872377062) — 2026-12-08: Argues that senior engineers who refuse AI coding tools are acting rationally when agents are dropped onto a brownfield codebase with no CI or spec changes, and lays out the harness that wins them over: human-owned specs with spec-first tests, a queryable codebase context graph, credential-free ephemeral sandboxes with cost ceilings, deterministic verifier gates before human review, blast-radius boundaries (auth/billing stay human-written), hard diff-size caps, and telemetry on cycle time, review load and defect escape rate rather than seat usage or lines of code. A ready-made adoption playbook for engineering leadership.
   posted 2026-12-08 · @mardehaym · 78.7K views · concept: Anthropic Skilljar — free AI academy & courses · url: https://x.com/mardehaym/status/2130247767872377062
@@ -632,7 +631,7 @@
   posted 2026-08-24 · @miaai_lab · 60.7K views · url: https://x.com/miaai_lab/status/2091858917307421009 · links: https://github.com/dietrichgebert/ponytail
 
 - [Shubham Saboo](https://x.com/saboo_shubham_/status/2091713863368802322) — 2026-08-25: Reports a Stanford 'LLM-as-a-Verifier' result: sample five swe-agent trajectories, rank them with the same model, keep the winner — taking deepseek-v4-flash from 78.7% to 88% on terminal-bench with no fine-tuning, and open source. The underlying technique is best-of-N with self-ranking rather than anything exotic; the ALL-CAPS 'WILD...' framing is engagement packaging around a real and cheap inference-time win.
-  posted 2026-08-24 · @saboo_shubham_ · 28.1K views · concept: applied decision-model routing — gating agents with Jev · url: https://x.com/saboo_shubham_/status/2091713863368802322
+  posted 2026-08-24 · @saboo_shubham_ · 28.1K views · concept: local model serving on consumer GPUs — quantization & throughput · url: https://x.com/saboo_shubham_/status/2091713863368802322
 
 - [Xudong Han](https://x.com/xudong07452910/status/2090760827230187782) — 2026-08-21: Chinese-language post recommending a Julie Yoo essay on where an AI startup's moat can still sit. Argument: models improve every few months, so any product whose main value is 'answering questions more smartly' or automating a process will get absorbed by the foundation models over time - the layer that's much harder to replace is being accountable for outcomes. Healthcare is the worked example, where actually delivering services requires licenses, insurance, payment rails, and liability for errors, and insurers carry real financial risk. Aimed at people building agents, vertical AI, or healthtech; the accountability-as-moat framing transfers directly to other regulated verticals.
   posted 2026-08-21 · @Xudong07452910 · concept: vibecode-to-production via agent skills · url: https://x.com/xudong07452910/status/2090760827230187782
@@ -5322,7 +5321,10 @@
 - [Tom Dörr](https://github.com/tom-doerr/dotfiles/blob/master/instruction.md) — 2025-01-04: Tom Dörr's AI-coding-agent instruction file (an AGENTS.md-style rules doc): single-letter command aliases (c=continue, rc=reduce complexity, acp=add/commit/push, t=add tests), strict engineering rules (no fallbacks, don't swallow exceptions, TDD with many asserts, uv over pip, work on git branches, keep complexity low, don't weaken the linter), and ready-to-paste DSPy optimizer snippets (BootstrapFewShotWithRandomSearch, MIPROv2, SIMBA).
   @tom-doerr · concept: agent identity files (SOUL.md, CLAUDE.md, persona scaffolds) · url: https://github.com/tom-doerr/dotfiles/blob/master/instruction.md
 
-### Research (296)
+### Research (297)
+
+- [Chasen](https://x.com/chasen_liao/status/2132664636352958535) — 2026-12-15: Chasen argues agent memory is moving off vector storage: vector RAG scores only ~65% on memory benchmarks while Mastra (94.87%), Agent Zero (95.6%) and EverMemOS (93%) reach ~95% this year. He frames them as answers to the three open problems at the end of Anthropic's 'The components of agent memory' — when to remember, when to revise, how to prevent decay — via an async background Observer that distills memories, a temporal graph that isolates conflicts, and treating raw logs as a queryable file system. Quotes his own X Article walking through that Anthropic piece (x.com/chasen_liao/status/2132405033723379929); benchmark figures are as he states them, unsourced in the post.
+  posted 2026-12-15 · @chasen_liao · 135.7K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/chasen_liao/status/2132664636352958535 · links: https://x.com/chasen_liao/status/2132405033723379929
 
 - [Paul Klay](https://x.com/paulklayvc/status/2130311204581101864) — 2026-12-08: Paul Klay open-sourced a "research-playbook" agent skill (github.com/paulklayvc/skills; install with npx skills add paulklayvc/skills --skill research-playbook) that encodes his 16 rules for AI deep research: guiding the agent from framing the right questions through source vetting to actively trying to disprove its own findings before reporting. It can also audit existing research to show which conclusions hold up. Directly installable into Claude Code or Codex.
   posted 2026-12-08 · @paulklayvc · 35.1K views · concept: Claude skills craft · url: https://x.com/paulklayvc/status/2130311204581101864 · links: https://github.com/paulklayvc/skills
@@ -5598,7 +5600,7 @@
   posted 2026-08-24 · @omarsar0 · 29.4K views · concept: self-improving skills (autoresearch pattern) · url: https://x.com/omarsar0/status/2091869893339812222
 
 - [Shubham Saboo](https://x.com/saboo_shubham_/status/2091713863368802322) — 2026-08-25: Reports a Stanford 'LLM-as-a-Verifier' result: sample five swe-agent trajectories, rank them with the same model, keep the winner — taking deepseek-v4-flash from 78.7% to 88% on terminal-bench with no fine-tuning, and open source. The underlying technique is best-of-N with self-ranking rather than anything exotic; the ALL-CAPS 'WILD...' framing is engagement packaging around a real and cheap inference-time win.
-  posted 2026-08-24 · @saboo_shubham_ · 28.1K views · concept: applied decision-model routing — gating agents with Jev · url: https://x.com/saboo_shubham_/status/2091713863368802322
+  posted 2026-08-24 · @saboo_shubham_ · 28.1K views · concept: local model serving on consumer GPUs — quantization & throughput · url: https://x.com/saboo_shubham_/status/2091713863368802322
 
 - [Aaron Levie](https://x.com/levie/status/2090664811185205722) — 2026-08-21: Levie on when domain-specific post-training beats a general frontier model for applied AI: once you understand a domain well enough and have enough volume on similar tasks, purpose-designing a model for that work starts to pay. Quotes the underlying post - 'we incentivized efficient tool use and reasoning through reward shaping, preferring trajectories that would reduce tokens consumed at inference-time given equivalent performance' - i.e. co-optimizing cost and quality rather than trading one for the other. Caveat included: this won't make sense in every domain, since general models are often good enough or necessary out of the box.
   posted 2026-08-21 · @levie · concept: vibecode-to-production via agent skills · url: https://x.com/levie/status/2090664811185205722
@@ -7573,7 +7575,7 @@
   posted 2026-08-24 · @divyansht91162 · 17.5K views · concept: self-improving skills (autoresearch pattern) · url: https://x.com/divyansht91162/status/2091879586045018406 · links: https://github.com/volcengine/OpenViking https://github.com/rohitg00/agentmemory https://github.com/anthropics/skills https://github.com/cathrynlavery/diagram-design https://github.com/K-Dense-AI/scientific-agent-skills
 
 - [Shubham Saboo](https://x.com/saboo_shubham_/status/2091713863368802322) — 2026-08-25: Reports a Stanford 'LLM-as-a-Verifier' result: sample five swe-agent trajectories, rank them with the same model, keep the winner — taking deepseek-v4-flash from 78.7% to 88% on terminal-bench with no fine-tuning, and open source. The underlying technique is best-of-N with self-ranking rather than anything exotic; the ALL-CAPS 'WILD...' framing is engagement packaging around a real and cheap inference-time win.
-  posted 2026-08-24 · @saboo_shubham_ · 28.1K views · concept: applied decision-model routing — gating agents with Jev · url: https://x.com/saboo_shubham_/status/2091713863368802322
+  posted 2026-08-24 · @saboo_shubham_ · 28.1K views · concept: local model serving on consumer GPUs — quantization & throughput · url: https://x.com/saboo_shubham_/status/2091713863368802322
 
 - [CyrilXBT](https://x.com/cyrilxbt/status/2091331618979905582) — 2026-08-25: X article walking hour-by-hour through shipping a live product that takes real payments (ranknow.lol — a pay-to-rank leaderboard with outbidding) end to end with Claude Code in a single day, starting from not considering himself a developer. The transferable lesson is scope discipline: pick one narrow mechanic with a single core loop, small enough that finishing it is realistic. The '24 hours' transformation framing is hype, but it is a real solo-build account with a shipped, paying product behind it.
   posted 2026-08-23 · @cyrilxbt · 559.6K views · concept: managing agent teams · url: https://x.com/cyrilxbt/status/2091331618979905582 · links: https://ranknow.lol
@@ -8067,6 +8069,10 @@
 ## Full Chronological List
 
 ### Dec 2026
+
+- **2026-12-15** | [Chasen](https://x.com/chasen_liao/status/2132664636352958535) | agent-design, research
+  Chasen argues agent memory is moving off vector storage: vector RAG scores only ~65% on memory benchmarks while Mastra (94.87%), Agent Zero (95.6%) and EverMemOS (93%) reach ~95% this year. He frames them as answers to the three open problems at the end of Anthropic's 'The components of agent memory' — when to remember, when to revise, how to prevent decay — via an async background Observer that distills memories, a temporal graph that isolates conflicts, and treating raw logs as a queryable file system. Quotes his own X Article walking through that Anthropic piece (x.com/chasen_liao/status/2132405033723379929); benchmark figures are as he states them, unsourced in the post.
+  posted 2026-12-15 · @chasen_liao · 135.7K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/chasen_liao/status/2132664636352958535 · links: https://x.com/chasen_liao/status/2132405033723379929
 
 - **2026-12-12** | [George from 🕹prodmgmt.world](https://x.com/nurijanian/status/2131426030925844849) | skills-mcp, claude-code, management
   George (prodmgmt.world) endorses his own /hypothesis-grid skill for day-to-day decision-making, quoting his Oct 16 X Article introducing it: an analytical skill for AI PMs "straight out of the CIA playbook" (competing-hypotheses style analysis) meant to stop a team from locking onto the first explanation offered when activation dips or a launch lands flat. Follow-up replies point to the free starter skills in his "AI PM OS for Claude Code & Codex" pack at prodmgmt.world — a concrete example of packaging a structured-reasoning method as a reusable agent skill.
@@ -9038,7 +9044,7 @@
 
 - **2026-08-25** | [Shubham Saboo](https://x.com/saboo_shubham_/status/2091713863368802322) | research, agent-design, questionable
   Reports a Stanford 'LLM-as-a-Verifier' result: sample five swe-agent trajectories, rank them with the same model, keep the winner — taking deepseek-v4-flash from 78.7% to 88% on terminal-bench with no fine-tuning, and open source. The underlying technique is best-of-N with self-ranking rather than anything exotic; the ALL-CAPS 'WILD...' framing is engagement packaging around a real and cheap inference-time win.
-  posted 2026-08-24 · @saboo_shubham_ · 28.1K views · concept: applied decision-model routing — gating agents with Jev · url: https://x.com/saboo_shubham_/status/2091713863368802322
+  posted 2026-08-24 · @saboo_shubham_ · 28.1K views · concept: local model serving on consumer GPUs — quantization & throughput · url: https://x.com/saboo_shubham_/status/2091713863368802322
 
 - **2026-08-25** | [CyrilXBT](https://x.com/cyrilxbt/status/2091331618979905582) | claude-code, solo-operator, adjacent, questionable
   X article walking hour-by-hour through shipping a live product that takes real payments (ranknow.lol — a pay-to-rank leaderboard with outbidding) end to end with Claude Code in a single day, starting from not considering himself a developer. The transferable lesson is scope discipline: pick one narrow mechanic with a single core loop, small enough that finishing it is realistic. The '24 hours' transformation framing is hype, but it is a real solo-build account with a shipped, paying product behind it.

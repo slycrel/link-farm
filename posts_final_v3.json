@@ -1,5 +1,35 @@
 [
   {
+    "date": "2026-12-15",
+    "author": "Chasen",
+    "handle": "@chasen_liao",
+    "subject": "Post by Chasen on X",
+    "url": "https://x.com/chasen_liao/status/2132664636352958535",
+    "summary": "Chasen argues agent memory is moving off vector storage: vector RAG scores only ~65% on memory benchmarks while Mastra (94.87%), Agent Zero (95.6%) and EverMemOS (93%) reach ~95% this year. He frames them as answers to the three open problems at the end of Anthropic's 'The components of agent memory' — when to remember, when to revise, how to prevent decay — via an async background Observer that distills memories, a temporal graph that isolates conflicts, and treating raw logs as a queryable file system. Quotes his own X Article walking through that Anthropic piece (x.com/chasen_liao/status/2132405033723379929); benchmark figures are as he states them, unsourced in the post.",
+    "topics": [
+      "agent-design",
+      "research"
+    ],
+    "audience": [
+      "me",
+      "dev-team"
+    ],
+    "priority": "near-term",
+    "sourceType": "tweet",
+    "views": "135.7K",
+    "notes": "",
+    "enriched": true,
+    "content": "Memory systems really won't be using vector storage anymore. Vector RAG scores only around 65% on memory tests, but this year Mastra (94.87%), Agent Zero (95.6%), and EverMemOS (93%) have already pushed scores up to 95%.\n\nWhat they address, at their core, are the three challenges left at the end of Anthropic's long article: when to remember, when to revise, and how to prevent decay.\n\nAn asynchronous background Observer that extracts information, a temporal graph that isolates conflicts, and treating raw logs as a file system to query—these are all new approaches to building memory.\n\n[Translated from Chinese by X. Original: 做记忆真的不会在用向量存储了，向量 RAG 在记忆测试里只有 65% 左右，但今年 Mastra（94.87%）、Agent Zero（95.6%）、EverMemOS（93%）已经把分卷到了 95% 它们解决的，本质上就是 Anthropic 这篇长文最后留的那三个难题：何时记、何时改、怎么防腐烂 后台 Observer 异步提炼 + 时序图谱隔离冲突 + 把原始日志当文件系统查 这些 都是做 memory 的新思路]\n\nPeople really underestimate the role of memory. For a personal agent to do a good job today, its memory simply can't be too weak. I've read this article by A\\ quite a few times and learned a lot from it, so I wanted to share it with everyone too.\n\nArticle: 讲透 Agent Memory：从怎么记，到为什么需要“做梦” (A\\) — 最近实实在在在研究 Agent Memory，A\\ 的这篇《The components of agent memory》绝对值得读无数遍，几乎把 Agent 记忆系统的核心问题全讲透了",
+    "posted_at": "2026-12-15T02:30:46",
+    "links": [
+      "https://x.com/chasen_liao/status/2132405033723379929"
+    ],
+    "concept": "vector / hybrid databases as agent-memory infrastructure",
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
     "date": "2026-12-12",
     "author": "George from 🕹prodmgmt.world",
     "handle": "@nurijanian",
@@ -6941,7 +6971,7 @@
     "enriched": true,
     "content": "WILD...the model grades its own answers and beats itself. Stanford's LLM-as-a-Verifier sampled 5 swe-agent trajectories, ranked them with the same model, kept the winner. deepseek-v4-flash went from 78.7% to 88% on terminal-bench without fine-tuning. 100% Opensource.",
     "posted_at": "2026-08-24T02:27:01",
-    "concept": "applied decision-model routing — gating agents with Jev",
+    "concept": "local model serving on consumer GPUs — quantization & throughput",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 1
