@@ -6,7 +6,7 @@
 ---
 ## Morning view
 
-*Generated 2026-12-17T17:00:04Z. Hard-capped surface — see CURATION_DESIGN.md.*
+*Generated 2026-12-18T17:01:12Z. Hard-capped surface — see CURATION_DESIGN.md.*
 
 ### Read now
 - **2026-12-15** — [Chasen](https://x.com/chasen_liao/status/2132664636352958535) — *near-term • Agent Design • 135.7K views • v1 enriched*  
