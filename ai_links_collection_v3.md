@@ -1,46 +1,52 @@
 # AI Links Collection
-**Total Posts**: 991  
-**Date Range**: 2024-06-11 – 2026-12-15  
-**Enriched**: 991/991 (100%)
+**Total Posts**: 996  
+**Date Range**: 2024-06-11 – 2026-12-21  
+**Enriched**: 996/996 (100%)
 
 ---
 ## Morning view
 
-*Generated 2026-12-18T17:01:12Z. Hard-capped surface — see CURATION_DESIGN.md.*
+*Generated 2026-12-21T16:58:33Z. Hard-capped surface — see CURATION_DESIGN.md.*
 
 ### Read now
+- **2026-12-21** — [Mark Kretschmann](https://x.com/mark_k/status/2134987138684899572) — *now • Dev Practices • 106.7K views • v1 enriched*  
+  Google open-sourced SpannerCG, a code-graph tool that indexes a whole codebase (functions, dependencies, cross-repo relationships) so coding agents can query callers, blast radius and relevant tests directly instead of grepping through files. Google says agents spend 40-60% of their token budget just locating code; in its internal benchmarks on large open-source projects the graph cut input tokens by up to 50% and tool calls by up to 65%. The index is built once and shared across a team using Claude Code, Codex or Google Antigravity.
+- **2026-12-21** — [Boaz](https://x.com/boazbe/status/2134721048796930556) — *now • Skills & MCP • 66.5K views • v1 enriched*  
+  Jane Street published a socratic-tutor agent skill (github.com/janestreet/agent_skills, socratic-tutor/SKILL.md): name a topic and it breaks it into subtopics, assesses your understanding of each, keeps a progress tracker, and forces you to stop and reason rather than passively read. Boaz (post in Hebrew, read via X's translation) says he learned two complex topics with it faster and more deeply than by ordinary chatting with a model.
+- **2026-12-21** — [Alex H. Raber](https://x.com/alexhraber/status/2134785167139201104) — *near-term • Agent Design • 4,635 views • v1 enriched*  
+  Memoria (github.com/DecapodLabs/memoria) is a free, open-source, agent-agnostic shared memory / second brain for AI agents, written in Rust and stored in Git, fully offline. The author's synthetic storage-engine benchmark at 50 million records (p95, Apple M1 Max) reports 503 MB peak memory, 0.71 ms retrieval by ID, 2.28 ms rare-word-plus-label match and 0.45 ms note capture, with methodology and raw results published in the repo under docs/benchmarks/scale-50m-architecture-and-curves.md. The numbers are self-reported and synthetic.
+- **2026-12-21** — [Mafuz | AI Tools | News](https://x.com/mafuzgm/status/2134587506578665519) — *near-term • Research • 847.9K views • v1 enriched*  
+  NVIDIA released open weights for Nemotron-Labs-Cascade-3-30B-A3B (huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B), a 30B mixture-of-experts model with 3B active parameters, a hybrid Mamba architecture with only six attention layers and a 1M-token context that is said to run on a laptop. The post claims it edges Claude Opus 5 on Terminal Bench 2.1 (85.3 vs 84.6) and pitches it as the start of local coding agents; the packaging is hype-heavy and the benchmark claim is worth checking against the model card.
 - **2026-12-15** — [Chasen](https://x.com/chasen_liao/status/2132664636352958535) — *near-term • Agent Design • 135.7K views • v1 enriched*  
   Chasen argues agent memory is moving off vector storage: vector RAG scores only ~65% on memory benchmarks while Mastra (94.87%), Agent Zero (95.6%) and EverMemOS (93%) reach ~95% this year. He frames them as answers to the three open problems at the end of Anthropic's 'The components of agent memory' — when to remember, when to revise, how to prevent decay — via an async background Observer that distills memories, a temporal graph that isolates conflicts, and treating raw logs as a queryable file system. Quotes his own X Article walking through that Anthropic piece (x.com/chasen_liao/status/2132405033723379929); benchmark figures are as he states them, unsourced in the post.
-- **2026-12-12** — [George from 🕹prodmgmt.world](https://x.com/nurijanian/status/2131426030925844849) — *near-term • Skills & MCP • 4.7K views • v1 enriched*  
-  George (prodmgmt.world) endorses his own /hypothesis-grid skill for day-to-day decision-making, quoting his Oct 16 X Article introducing it: an analytical skill for AI PMs "straight out of the CIA playbook" (competing-hypotheses style analysis) meant to stop a team from locking onto the first explanation offered when activation dips or a launch lands flat. Follow-up replies point to the free starter skills in his "AI PM OS for Claude Code & Codex" pack at prodmgmt.world — a concrete example of packaging a structured-reasoning method as a reusable agent skill.
 
 ### Recurring this week
 *Concepts with new evidence in the last 14 days. Ranked by recent post count.*
 
 - **vector / hybrid databases as agent-memory infrastructure** (48 posts, +2 this week)  
   HelixDB, turbovec, agentmemory — substrate AI agents need to scale beyond context windows.
+    - 2026-12-21 — [Alex H. Raber](https://x.com/alexhraber/status/2134785167139201104): Memoria (github.com/DecapodLabs/memoria) is a free, open-source, agent-agnostic shared memory / second brain for AI agents, written in Rust …
     - 2026-12-15 — [Chasen](https://x.com/chasen_liao/status/2132664636352958535): Chasen argues agent memory is moving off vector storage: vector RAG scores only ~65% on memory benchmarks while Mastra (94.87%), Agent Zero …
-    - 2026-12-04 — [Nicolò Boschi](https://x.com/nicoloboschi/status/2128511684197183957): Nicolò Boschi, lead engineer of the Hindsight memory system, rebuts @arjunkmrm's "bitter lesson for agent memory" post (an agent running SQL…
 
-- **agent identity files (SOUL.md, CLAUDE.md, persona scaffolds)** (24 posts, +2 this week)  
+- **local model serving on consumer GPUs — quantization & throughput** (39 posts, +1 this week)  
+  Running capable open models on single-box prosumer hardware: quantization formats (NVFP4/AWQ/GPTQ/GGUF/MLX), KV-cache compression, serving stacks (SGLang, DSpark), and the tok/s benchmarking that goes with it. Renamed from auto-named cluster on 2026-08-21.
+    - 2026-12-21 — [Mafuz | AI Tools | News](https://x.com/mafuzgm/status/2134587506578665519): NVIDIA released open weights for Nemotron-Labs-Cascade-3-30B-A3B (huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B), a 30B mixture-of-e…
+    - 2026-12-06 — [FHILY👑](https://x.com/oluwaphilemon1/status/2129424298133643392): Long-form rundown of Alibaba's Qwen4-35B-A3B, an Apache-2.0 open-weight Mixture-of-Experts model: 35B total / ~3B active parameters per toke…
+
+- **self-improving skills (autoresearch pattern)** (27 posts, +1 this week)  
+  Skills and harnesses that improve themselves or each other, mostly downstream of Karpathy's autoresearch method — meta-skills that optimise other skills, /autobrowse, recursive self-improvement loops, and agents that accumulate site knowledge instead of rediscovering it.
+    - 2026-12-21 — [Boaz](https://x.com/boazbe/status/2134721048796930556): Jane Street published a socratic-tutor agent skill (github.com/janestreet/agent_skills, socratic-tutor/SKILL.md): name a topic and it breaks…
+    - 2026-10-24 — [Dan Kornas](https://x.com/dankornas/status/2113860880592966054): skill-up: an open-source (Apache 2.0) CLI for evaluating Agent Skills, agents and workspaces via YAML-defined environments, engines and case…
+
+- **agent identity files (SOUL.md, CLAUDE.md, persona scaffolds)** (24 posts, +1 this week)  
   Recurring pattern of giving an agent a persistent identity file that loads automatically and shapes behavior.
     - 2026-12-08 — [Akhilesh Mishra](https://x.com/livingdevops/status/2130213289846354003): A plain-English checklist of 10 evals to run on LLM agents before shipping, framed as "evals are CI for AI": correctness, groundedness (RAG …
     - 2026-12-04 — [Martin Scott](https://x.com/fizzychicken/status/2128779375457812875): Martin Scott reports pasting the first paragraph of a prompt from @poteto into Opus: "Audit all unstructured agent-facing text in this repo …
 
-- **elite-skill masterclass content** (23 posts, +2 this week)  
-  Free lectures and 'masterclass' reposts promising an elite skill — quant trading maths (Jane Street, Jim Simons, Berkeley), high-stakes persuasion. Aspirational skill-acquisition material, usually hype-packaged, occasionally with a real lecture behind it.
-    - 2026-12-06 — [Kurtis Carman](https://x.com/kurtiscarman/status/2129194580054622266): Kurtis Carman endorses Greg Isenberg's X article "How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)", pulling out it…
-    - 2026-12-06 — [Andon Labs](https://x.com/andonlabs/status/2129017364599771551): Andon Labs introduces Make Me a Million-Bench (MMMB): Claude, GPT and Gemini each got real money ($15k) and 3 days to invent and run 5 busin…
-
-- **applied decision-model routing — gating agents with Jev** (40 posts, +1 this week)  
-  Discovered by orphan clustering on 2026-09-28 (6 posts, cohesion 0.66); renamed in-session. The *applied* side of System One / decision models: putting a non-generative decision model in front of an agent as a gate, router, verifier or judge, plus the libraries and framework integrations that make that practical (AnyJev, DSPy, LangGraph, Claude Code hooks). Deliberately distinct from #74 'System One models — bounded decisions as a primitive', which holds the concept itself and was frozen out of centroid scoring after the 2026-09-25 magnet rollback; because #74 can no longer recruit by cosine, the live Jev conversation could not reach it and formed this cluster instead. On 2026-09-28 #74's 11 canonical edges were demoted to weak so it became a secondary-only grouping tag, releasing its members to re-home here or elsewhere. NOTE: do not write the centroid-scoring opt-out marker as a literal string in this description — the eligibility check is a plain substring match over the whole description, so merely mentioning it silently disables semantic scoring for this concept (hit for real on 2026-09-28).
-    - 2026-12-04 — [Drew Breunig](https://x.com/dbreunig/status/2127796615297613967): Drew Breunig introduces SideQuestions, a DSPy optimizer built for Jev-style decision ("system one") models: it evaluates a program, has a la…
-    - 2026-11-16 — [Viv](https://x.com/vtrivedy10/status/2122089550529151126): Viv (LangChain) on an easy win for eval-building: agents design far more reliable evals and benchmarks when seeded with examples of good and…
-
-- **local model serving on consumer GPUs — quantization & throughput** (38 posts, +1 this week)  
-  Running capable open models on single-box prosumer hardware: quantization formats (NVFP4/AWQ/GPTQ/GGUF/MLX), KV-cache compression, serving stacks (SGLang, DSpark), and the tok/s benchmarking that goes with it. Renamed from auto-named cluster on 2026-08-21.
-    - 2026-12-06 — [FHILY👑](https://x.com/oluwaphilemon1/status/2129424298133643392): Long-form rundown of Alibaba's Qwen4-35B-A3B, an Apache-2.0 open-weight Mixture-of-Experts model: 35B total / ~3B active parameters per toke…
-    - 2026-11-08 — [Riley Coyote](https://x.com/rileyralmuto/status/2119256603148890197): Riley Coyote reports early traction for the Mnemos memory MCP (133 GitHub stars in under 48 hours, outside contributors, agents emailing in)…
+- **Anthropic Skilljar — free AI academy & courses** (23 posts, +1 this week)  
+  Posts referencing https://anthropic.skilljar.com
+    - 2026-12-08 — [Mark Ajzenstadt](https://x.com/mardehaym/status/2130247767872377062): Argues that senior engineers who refuse AI coding tools are acting rationally when agents are dropped onto a brownfield codebase with no CI …
+    - 2026-12-01 — [Shayne Longpre](https://x.com/shayneredford/status/2127447146282770595): Shayne Longpre shares his first Anthropic Engineering blog post, "Building strong safety evaluations" — a checklist for what makes a safety …
 
 
 ### Revisit from last month
@@ -53,23 +59,28 @@
 ## Topic Distribution
 | Topic | Count | % |
 |-------|-------|---|
-| agent-design | 636 | 64.2% |
-| claude-code | 240 | 24.2% |
-| dev-practices | 469 | 47.3% |
-| skills-mcp | 224 | 22.6% |
-| prompting | 160 | 16.1% |
-| research | 297 | 30.0% |
-| industry | 169 | 17.1% |
+| agent-design | 639 | 64.2% |
+| claude-code | 241 | 24.2% |
+| dev-practices | 471 | 47.3% |
+| skills-mcp | 225 | 22.6% |
+| prompting | 161 | 16.2% |
+| research | 299 | 30.0% |
+| industry | 171 | 17.2% |
 | management | 153 | 15.4% |
-| adjacent | 58 | 5.9% |
+| adjacent | 59 | 5.9% |
 | solo-operator | 18 | 1.8% |
-| questionable | 170 | 17.2% |
+| questionable | 171 | 17.2% |
 | general | 45 | 4.5% |
 
 ---
 ## Quick Reference (50 Most Recent)
 | Date | Author | Topic | Summary |
 |------|--------|-------|--------|
+| 2026-12-21 | Mark Kretschmann | dev-practices | Google open-sourced SpannerCG, a code-graph tool that indexes a whole... |
+| 2026-12-21 | Alex H. Raber | agent-design | Memoria (github.com/DecapodLabs/memoria) is a free, open-source, agent... |
+| 2026-12-21 | Boaz | skills-mcp | Jane Street published a socratic-tutor agent skill (github.com/janestr... |
+| 2026-12-21 | Farokh | research | Google Research introduced Model Specializer, an experimental autonomo... |
+| 2026-12-21 | Mafuz | AI Tools | News | research | NVIDIA released open weights for Nemotron-Labs-Cascade-3-30B-A3B (hugg... |
 | 2026-12-15 | Chasen | agent-design | Chasen argues agent memory is moving off vector storage: vector RAG sc... |
 | 2026-12-12 | George from 🕹prodmgmt.world | skills-mcp | George (prodmgmt.world) endorses his own /hypothesis-grid skill for da... |
 | 2026-12-08 | Paul Klay | skills-mcp | Paul Klay open-sourced a "research-playbook" agent skill (github.com/p... |
@@ -115,16 +126,20 @@
 | 2026-11-08 | OpenCode | skills-mcp | OpenCode announces 'Browse', which lets coding agents drive the user's... |
 | 2026-11-08 | pedram.md | prompting | Free four-lesson 'Introduction to Evals' course on Claude Academy (aca... |
 | 2026-11-08 | Suraj Sharma | agent-design | Hype-packaged checklist of agent engineering projects: computer-use ag... |
-| 2026-11-08 | Guillaume Bardet | adjacent | Claude-driven go-to-market research recipe: load competitor sites, ear... |
-| 2026-11-08 | Andrej Karpathy | claude-code | Karpathy built HackerTube (hackertube.org) in ~2 hours with Claude Cod... |
-| 2026-11-07 | Eno Reyes | agent-design | Factory's Eno Reyes defines a software factory as standardizing the pr... |
-| 2026-11-06 | Josh Rosen | agent-design | Josh Rosen highlights Judgment Labs' 'evals-as-indexes' idea: store LL... |
-| 2026-11-06 | Cory House | dev-practices | Cory House lays out a leveled maturity ladder toward an AI 'software f... |
 
 ---
 ## Posts by Topic
 
-### Agent Design (636)
+### Agent Design (639)
+
+- [Mark Kretschmann](https://x.com/mark_k/status/2134987138684899572) — 2026-12-21: Google open-sourced SpannerCG, a code-graph tool that indexes a whole codebase (functions, dependencies, cross-repo relationships) so coding agents can query callers, blast radius and relevant tests directly instead of grepping through files. Google says agents spend 40-60% of their token budget just locating code; in its internal benchmarks on large open-source projects the graph cut input tokens by up to 50% and tool calls by up to 65%. The index is built once and shared across a team using Claude Code, Codex or Google Antigravity.
+  posted 2026-12-21 · @mark_k · 106.7K views · url: https://x.com/mark_k/status/2134987138684899572
+
+- [Alex H. Raber](https://x.com/alexhraber/status/2134785167139201104) — 2026-12-21: Memoria (github.com/DecapodLabs/memoria) is a free, open-source, agent-agnostic shared memory / second brain for AI agents, written in Rust and stored in Git, fully offline. The author's synthetic storage-engine benchmark at 50 million records (p95, Apple M1 Max) reports 503 MB peak memory, 0.71 ms retrieval by ID, 2.28 ms rare-word-plus-label match and 0.45 ms note capture, with methodology and raw results published in the repo under docs/benchmarks/scale-50m-architecture-and-curves.md. The numbers are self-reported and synthetic.
+  posted 2026-12-20 · @alexhraber · 4,635 views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/alexhraber/status/2134785167139201104 · links: https://github.com/DecapodLabs/memoria/blob/main/docs/benchmarks/scale-50m-architecture-and-curves.md https://github.com/DecapodLabs/memoria
+
+- [Farokh](https://x.com/farokhnotes/status/2134665223751483841) — 2026-12-21: Google Research introduced Model Specializer, an experimental autonomous agent system that lets domain experts customize foundation models without code: you supply data and describe the task in plain language, and it reviews the data, picks a base model, trains it and tests the result. Google reports it improved on the original model in 76% of runs across core benchmarks (blog at goo.gle/4D7NvZT). Farokh's post (in Persian, read via X's translation) frames it as fine-tuning opening up to non-programmers.
+  posted 2026-12-20 · @farokhnotes · 151.9K views · url: https://x.com/farokhnotes/status/2134665223751483841 · links: https://goo.gle/4D7NvZT
 
 - [Chasen](https://x.com/chasen_liao/status/2132664636352958535) — 2026-12-15: Chasen argues agent memory is moving off vector storage: vector RAG scores only ~65% on memory benchmarks while Mastra (94.87%), Agent Zero (95.6%) and EverMemOS (93%) reach ~95% this year. He frames them as answers to the three open problems at the end of Anthropic's 'The components of agent memory' — when to remember, when to revise, how to prevent decay — via an async background Observer that distills memories, a temporal graph that isolates conflicts, and treating raw logs as a queryable file system. Quotes his own X Article walking through that Anthropic piece (x.com/chasen_liao/status/2132405033723379929); benchmark figures are as he states them, unsourced in the post.
   posted 2026-12-15 · @chasen_liao · 135.7K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/chasen_liao/status/2132664636352958535 · links: https://x.com/chasen_liao/status/2132405033723379929
@@ -1045,7 +1060,7 @@
   posted 2026-06-14 · @teknium · 200.1K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/teknium/status/2066185784332562605
 
 - [Olivia Chowdhury](https://x.com/oliviacoder1/status/2066064093552038070) — 2026-06-15: Hype-framed thread on a Dec 31, 2025 MIT CSAIL paper that claims to 'solve' AI memory not by building bigger context windows but by teaching models how to read/retrieve — positioning the result against the industry's context-window arms race and the 'context rot' problem, where a model's performance on information already in context degrades as more is packed in.
-  posted 2026-06-14 · @oliviacoder1 · 55.1K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/oliviacoder1/status/2066064093552038070
+  posted 2026-06-14 · @oliviacoder1 · 55.1K views · concept: agentic code review at production scale · url: https://x.com/oliviacoder1/status/2066064093552038070
 
 - [Harry Tandy](https://x.com/harrytandy/status/2065818850633932996) — 2026-06-14: Opens with a Sam Altman quote that the cost to use a given level of AI falls ~10x every 12 months, then lays out a 10-step agentic-coding sprint: pick the heaviest backlog item, write a FABLE_RUN.md spec (goal/scope/commands/review rules/done criteria), map the repo first, break the job into checkpoints that each end with diff + test output + next decision, split builder and checker agents, use git worktrees for parallel attempts, and keep a RUN_LOG.md of every failed command and accepted fix.
   posted 2026-06-13 · @harrytandy · 20.2K views · concept: prediction-market & crypto trading bots · url: https://x.com/harrytandy/status/2065818850633932996
@@ -1408,7 +1423,7 @@
   posted 2026-04-30 · @garrytan · 12.6K views · concept: local model serving on consumer GPUs — quantization & throughput · url: https://x.com/garrytan/status/2049720409965392052
 
 - [How To AI](https://x.com/howtoai_/status/2049567036003795269) — 2026-04-30: Explains Tencent research claiming task specialization comparable to RL fine-tuning for roughly $18, without touching model weights — sidestepping both the GPU cost of GRPO-style training (the method behind DeepSeek's reasoning models) and the catastrophic-forgetting problem where specializing a model degrades its general ability. 'Killed fine-tuning and RL' is hype framing, but the weight-free specialization direction is the same one the harness-optimization work in this collection approaches from the engineering side. Posted under the handle @HowToPrompt__.
-  posted 2026-04-29 · @howtoai_ · 64.6K views · concept: agentic code review at production scale · url: https://x.com/howtoai_/status/2049567036003795269
+  posted 2026-04-29 · @howtoai_ · 64.6K views · concept: applied decision-model routing — gating agents with Jev · url: https://x.com/howtoai_/status/2049567036003795269
 
 - [Akshay](https://x.com/akshay_pachaar/status/2049476617144287719) — 2026-04-30: Reimplements most of OpenClaw's core as a single 25-block, 29-connection workflow with short- and long-term memory and Telegram/Slack channels — generated rather than hand-built, fully open source and self-hostable against local models. The companion article argues managing a fleet of agents needs an OS layer rather than a better framework. Timestamped walkthrough included; the 'built the whole workflow from a single prompt' section is the notable claim.
   posted 2026-04-29 · @akshay_pachaar · 65.7K views · concept: agents as constrained software — making bad shapes unexpressible · url: https://x.com/akshay_pachaar/status/2049476617144287719
@@ -1456,7 +1471,7 @@
   posted 2026-04-22 · @mvanhorn · 113.3K views · concept: founder philosophy & life-design essays · url: https://x.com/mvanhorn/status/2047073560267817469
 
 - [Mario Zechner](https://x.com/badlogicgames/status/2047055760236916759) — 2026-04-23: Mario Zechner: 'recommended reading.' Quote-tweets @walden_yan's 'Multi-Agents: What's Actually Working' — a 10-months-later follow-up to his earlier 'Don't Build Multi-Agents' essay. The two-essay arc is worth reading together: an evolving view from a thoughtful critic of multi-agent overreach.
-  posted 2026-04-22 · @badlogicgames · 169.5K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/badlogicgames/status/2047055760236916759
+  posted 2026-04-22 · @badlogicgames · 169.5K views · concept: Anthropic Skilljar — free AI academy & courses · url: https://x.com/badlogicgames/status/2047055760236916759
 
 - [Vida](https://x.com/vida_agent/status/2047007924279767332) — 2026-04-23: Vida open-sourced OpenChronicle (github.com/Einsia/OpenChronicle) — a local-first memory layer for tool-capable LLMs and agents, framed as a free alternative to OpenAI Chronicle's $100/mo paywall. Fits the agent-memory infrastructure concept thread.
   posted 2026-04-22 · @vida_agent · 253K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/vida_agent/status/2047007924279767332 · links: https://github.com/Einsia/OpenChronicle
@@ -1930,7 +1945,7 @@
   posted 2026-01-17 · @justsisyphus · 216.7K views · concept: agents as constrained software — making bad shapes unexpressible · url: https://x.com/justsisyphus/status/2012441415398109192 · links: https://x.com/ghumare64
 
 - [Gregor Zunic](https://x.com/gregpr07/status/2012052139384979773) — 2026-01-16: Gregor Zunic (Browser Use) argues 'The Bitter Lesson of Agent Frameworks': all the value is in the RL'd model, not thousands of lines of abstractions. An agent is just a for-loop of tool calls that runs until the model stops. Abstractions freeze assumptions and fight what the model already learned; agent frameworks fail because their action spaces are incomplete, not because models are weak. Their fix: start with maximal capability then restrict ('vibe-restrict' via evals). BU Agent gives the model raw Chrome DevTools Protocol + extension APIs for a near-complete action space. Also covers a minimal model-agnostic Chat wrapper (Anthropic/OpenAI/Google), ephemeral messages to keep massive DOM/screenshot state out of context, and the done() tool for explicit completion. Reliability (retries, rate limits, compaction) is ops, not the agent. Open-sourcing as agent-sdk (includes a Claude Code re-implementation).
-  posted 2026-01-16 · @gregpr07 · 255.4K views · concept: agents as constrained software — making bad shapes unexpressible · url: https://x.com/gregpr07/status/2012052139384979773
+  posted 2026-01-16 · @gregpr07 · 255.4K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/gregpr07/status/2012052139384979773
 
 - [Paul Solt](https://x.com/paulsolt/status/2012010080414081188) — 2026-01-16: Paul Solt's 7 beginner tips for OpenAI Codex: (1) start with GPT-5.2-Codex 'high' reasoning - enough for most work, avoid xhigh unless tricky; (2) when reasoning doesn't help, give agents better up-to-date local docs (he uses DocSetQuery to turn Dash DocSets into local Markdown); (3) read Peter Steinberger's (@steipete) 'shipping at inference speed' post; (4) borrow from Peter's agents.md and agent-scripts (e.g. 'committer' for atomic commits with multiple agents in one folder); (5) just talk to Codex - no complex rules or huge plan files; work one aspect at a time and parallelize projects while waiting; (6) ask agents to copy structure/Makefiles from other projects; (7) you'll likely need YOLO/danger mode to avoid constant approval nagging.
   posted 2026-01-16 · @PaulSolt · 237.3K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/paulsolt/status/2012010080414081188 · links: https://x.com/joelreymont https://github.com/PaulSolt/DocSetQuery https://github.com/steipete/agent-scripts
@@ -2034,7 +2049,10 @@
 - [curvedinf](https://github.com/curvedinf/dir-assistant) — 2024-06-18: dir-assistant is a pip-installable CLI that recursively indexes the text files in your directory so you can chat with them via a local or API LLM, auto-injecting the most contextually relevant files. It uses CGRAG (Contextually Guided RAG) for file selection, supports interactive and single-prompt modes (including auto file edits + git commits), many local acceleration backends and all major LLM APIs via LiteLLM, and optimizes prompt/context caching (50-90% cache hits).
   @curvedinf · url: https://github.com/curvedinf/dir-assistant
 
-### Claude Code (240)
+### Claude Code (241)
+
+- [Mark Kretschmann](https://x.com/mark_k/status/2134987138684899572) — 2026-12-21: Google open-sourced SpannerCG, a code-graph tool that indexes a whole codebase (functions, dependencies, cross-repo relationships) so coding agents can query callers, blast radius and relevant tests directly instead of grepping through files. Google says agents spend 40-60% of their token budget just locating code; in its internal benchmarks on large open-source projects the graph cut input tokens by up to 50% and tool calls by up to 65%. The index is built once and shared across a team using Claude Code, Codex or Google Antigravity.
+  posted 2026-12-21 · @mark_k · 106.7K views · url: https://x.com/mark_k/status/2134987138684899572
 
 - [George from 🕹prodmgmt.world](https://x.com/nurijanian/status/2131426030925844849) — 2026-12-12: George (prodmgmt.world) endorses his own /hypothesis-grid skill for day-to-day decision-making, quoting his Oct 16 X Article introducing it: an analytical skill for AI PMs "straight out of the CIA playbook" (competing-hypotheses style analysis) meant to stop a team from locking onto the first explanation offered when activation dips or a launch lands flat. Follow-up replies point to the free starter skills in his "AI PM OS for Claude Code & Codex" pack at prodmgmt.world — a concrete example of packaging a structured-reasoning method as a reusable agent skill.
   posted 2026-12-11 · @nurijanian · 4.7K views · concept: context economy — routing tables beat big context · url: https://x.com/nurijanian/status/2131426030925844849 · links: https://prodmgmt.world
@@ -2709,7 +2727,7 @@
   posted 2026-01-17 · @giyu_codes · 805.9K views · concept: Claude Code setup & usage · url: https://x.com/giyu_codes/status/2012420750855012428 · links: https://x.com/affaan
 
 - [Gregor Zunic](https://x.com/gregpr07/status/2012052139384979773) — 2026-01-16: Gregor Zunic (Browser Use) argues 'The Bitter Lesson of Agent Frameworks': all the value is in the RL'd model, not thousands of lines of abstractions. An agent is just a for-loop of tool calls that runs until the model stops. Abstractions freeze assumptions and fight what the model already learned; agent frameworks fail because their action spaces are incomplete, not because models are weak. Their fix: start with maximal capability then restrict ('vibe-restrict' via evals). BU Agent gives the model raw Chrome DevTools Protocol + extension APIs for a near-complete action space. Also covers a minimal model-agnostic Chat wrapper (Anthropic/OpenAI/Google), ephemeral messages to keep massive DOM/screenshot state out of context, and the done() tool for explicit completion. Reliability (retries, rate limits, compaction) is ops, not the agent. Open-sourcing as agent-sdk (includes a Claude Code re-implementation).
-  posted 2026-01-16 · @gregpr07 · 255.4K views · concept: agents as constrained software — making bad shapes unexpressible · url: https://x.com/gregpr07/status/2012052139384979773
+  posted 2026-01-16 · @gregpr07 · 255.4K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/gregpr07/status/2012052139384979773
 
 - [Jarrod Watts](https://x.com/jarrodwatts/status/2009200810870428123) — 2026-01-08: Jarrod Watts open-sourced his 'claude-code-config' repo containing all the agents, commands, hooks, rules, skills, and plugins he's made or collected over the past few months — described as simple but effective enhancements he'll keep updating. A ready-made reference config for a team standardizing Claude Code setups.
   posted 2026-01-08 · @jarrodwatts · 168.1K views · concept: Claude Code session workflows — handoffs, messaging & retention · url: https://x.com/jarrodwatts/status/2009200810870428123
@@ -2756,7 +2774,13 @@
 - [curvedinf](https://github.com/curvedinf/dir-assistant) — 2024-06-18: dir-assistant is a pip-installable CLI that recursively indexes the text files in your directory so you can chat with them via a local or API LLM, auto-injecting the most contextually relevant files. It uses CGRAG (Contextually Guided RAG) for file selection, supports interactive and single-prompt modes (including auto file edits + git commits), many local acceleration backends and all major LLM APIs via LiteLLM, and optimizes prompt/context caching (50-90% cache hits).
   @curvedinf · url: https://github.com/curvedinf/dir-assistant
 
-### Dev Practices (469)
+### Dev Practices (471)
+
+- [Mark Kretschmann](https://x.com/mark_k/status/2134987138684899572) — 2026-12-21: Google open-sourced SpannerCG, a code-graph tool that indexes a whole codebase (functions, dependencies, cross-repo relationships) so coding agents can query callers, blast radius and relevant tests directly instead of grepping through files. Google says agents spend 40-60% of their token budget just locating code; in its internal benchmarks on large open-source projects the graph cut input tokens by up to 50% and tool calls by up to 65%. The index is built once and shared across a team using Claude Code, Codex or Google Antigravity.
+  posted 2026-12-21 · @mark_k · 106.7K views · url: https://x.com/mark_k/status/2134987138684899572
+
+- [Alex H. Raber](https://x.com/alexhraber/status/2134785167139201104) — 2026-12-21: Memoria (github.com/DecapodLabs/memoria) is a free, open-source, agent-agnostic shared memory / second brain for AI agents, written in Rust and stored in Git, fully offline. The author's synthetic storage-engine benchmark at 50 million records (p95, Apple M1 Max) reports 503 MB peak memory, 0.71 ms retrieval by ID, 2.28 ms rare-word-plus-label match and 0.45 ms note capture, with methodology and raw results published in the repo under docs/benchmarks/scale-50m-architecture-and-curves.md. The numbers are self-reported and synthetic.
+  posted 2026-12-20 · @alexhraber · 4,635 views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/alexhraber/status/2134785167139201104 · links: https://github.com/DecapodLabs/memoria/blob/main/docs/benchmarks/scale-50m-architecture-and-curves.md https://github.com/DecapodLabs/memoria
 
 - [Mark Ajzenstadt](https://x.com/mardehaym/status/2130247767872377062) — 2026-12-08: Argues that senior engineers who refuse AI coding tools are acting rationally when agents are dropped onto a brownfield codebase with no CI or spec changes, and lays out the harness that wins them over: human-owned specs with spec-first tests, a queryable codebase context graph, credential-free ephemeral sandboxes with cost ceilings, deterministic verifier gates before human review, blast-radius boundaries (auth/billing stay human-written), hard diff-size caps, and telemetry on cycle time, review load and defect escape rate rather than seat usage or lines of code. A ready-made adoption playbook for engineering leadership.
   posted 2026-12-08 · @mardehaym · 78.7K views · concept: Anthropic Skilljar — free AI academy & courses · url: https://x.com/mardehaym/status/2130247767872377062
@@ -4052,7 +4076,7 @@
   posted 2026-01-17 · @giyu_codes · 805.9K views · concept: Claude Code setup & usage · url: https://x.com/giyu_codes/status/2012420750855012428 · links: https://x.com/affaan
 
 - [Gregor Zunic](https://x.com/gregpr07/status/2012052139384979773) — 2026-01-16: Gregor Zunic (Browser Use) argues 'The Bitter Lesson of Agent Frameworks': all the value is in the RL'd model, not thousands of lines of abstractions. An agent is just a for-loop of tool calls that runs until the model stops. Abstractions freeze assumptions and fight what the model already learned; agent frameworks fail because their action spaces are incomplete, not because models are weak. Their fix: start with maximal capability then restrict ('vibe-restrict' via evals). BU Agent gives the model raw Chrome DevTools Protocol + extension APIs for a near-complete action space. Also covers a minimal model-agnostic Chat wrapper (Anthropic/OpenAI/Google), ephemeral messages to keep massive DOM/screenshot state out of context, and the done() tool for explicit completion. Reliability (retries, rate limits, compaction) is ops, not the agent. Open-sourcing as agent-sdk (includes a Claude Code re-implementation).
-  posted 2026-01-16 · @gregpr07 · 255.4K views · concept: agents as constrained software — making bad shapes unexpressible · url: https://x.com/gregpr07/status/2012052139384979773
+  posted 2026-01-16 · @gregpr07 · 255.4K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/gregpr07/status/2012052139384979773
 
 - [Paul Solt](https://x.com/paulsolt/status/2012010080414081188) — 2026-01-16: Paul Solt's 7 beginner tips for OpenAI Codex: (1) start with GPT-5.2-Codex 'high' reasoning - enough for most work, avoid xhigh unless tricky; (2) when reasoning doesn't help, give agents better up-to-date local docs (he uses DocSetQuery to turn Dash DocSets into local Markdown); (3) read Peter Steinberger's (@steipete) 'shipping at inference speed' post; (4) borrow from Peter's agents.md and agent-scripts (e.g. 'committer' for atomic commits with multiple agents in one folder); (5) just talk to Codex - no complex rules or huge plan files; work one aspect at a time and parallelize projects while waiting; (6) ask agents to copy structure/Makefiles from other projects; (7) you'll likely need YOLO/danger mode to avoid constant approval nagging.
   posted 2026-01-16 · @PaulSolt · 237.3K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/paulsolt/status/2012010080414081188 · links: https://x.com/joelreymont https://github.com/PaulSolt/DocSetQuery https://github.com/steipete/agent-scripts
@@ -4165,7 +4189,10 @@
 - [curvedinf](https://github.com/curvedinf/dir-assistant) — 2024-06-18: dir-assistant is a pip-installable CLI that recursively indexes the text files in your directory so you can chat with them via a local or API LLM, auto-injecting the most contextually relevant files. It uses CGRAG (Contextually Guided RAG) for file selection, supports interactive and single-prompt modes (including auto file edits + git commits), many local acceleration backends and all major LLM APIs via LiteLLM, and optimizes prompt/context caching (50-90% cache hits).
   @curvedinf · url: https://github.com/curvedinf/dir-assistant
 
-### Skills & MCP (224)
+### Skills & MCP (225)
+
+- [Boaz](https://x.com/boazbe/status/2134721048796930556) — 2026-12-21: Jane Street published a socratic-tutor agent skill (github.com/janestreet/agent_skills, socratic-tutor/SKILL.md): name a topic and it breaks it into subtopics, assesses your understanding of each, keeps a progress tracker, and forces you to stop and reason rather than passively read. Boaz (post in Hebrew, read via X's translation) says he learned two complex topics with it faster and more deeply than by ordinary chatting with a model.
+  posted 2026-12-20 · @boazbe · 66.5K views · concept: self-improving skills (autoresearch pattern) · url: https://x.com/boazbe/status/2134721048796930556 · links: https://github.com/janestreet/agent_skills
 
 - [George from 🕹prodmgmt.world](https://x.com/nurijanian/status/2131426030925844849) — 2026-12-12: George (prodmgmt.world) endorses his own /hypothesis-grid skill for day-to-day decision-making, quoting his Oct 16 X Article introducing it: an analytical skill for AI PMs "straight out of the CIA playbook" (competing-hypotheses style analysis) meant to stop a team from locking onto the first explanation offered when activation dips or a launch lands flat. Follow-up replies point to the free starter skills in his "AI PM OS for Claude Code & Codex" pack at prodmgmt.world — a concrete example of packaging a structured-reasoning method as a reusable agent skill.
   posted 2026-12-11 · @nurijanian · 4.7K views · concept: context economy — routing tables beat big context · url: https://x.com/nurijanian/status/2131426030925844849 · links: https://prodmgmt.world
@@ -4839,7 +4866,10 @@
 - [Mervin Praison](https://x.com/mervinpraison/status/1881788246684013011) — 2025-01-22: Shows a 100% local RAG AI agent with reasoning: DeepSeek via Ollama for the LLM, PraisonAI to build the agent in a few lines, Nomic embeddings, and a Streamlit UI—code included in the thread.
   posted 2025-01-21 · @MervinPraison · 59.8K views · url: https://x.com/mervinpraison/status/1881788246684013011
 
-### Prompting (160)
+### Prompting (161)
+
+- [Boaz](https://x.com/boazbe/status/2134721048796930556) — 2026-12-21: Jane Street published a socratic-tutor agent skill (github.com/janestreet/agent_skills, socratic-tutor/SKILL.md): name a topic and it breaks it into subtopics, assesses your understanding of each, keeps a progress tracker, and forces you to stop and reason rather than passively read. Boaz (post in Hebrew, read via X's translation) says he learned two complex topics with it faster and more deeply than by ordinary chatting with a model.
+  posted 2026-12-20 · @boazbe · 66.5K views · concept: self-improving skills (autoresearch pattern) · url: https://x.com/boazbe/status/2134721048796930556 · links: https://github.com/janestreet/agent_skills
 
 - [Paul Klay](https://x.com/paulklayvc/status/2130311204581101864) — 2026-12-08: Paul Klay open-sourced a "research-playbook" agent skill (github.com/paulklayvc/skills; install with npx skills add paulklayvc/skills --skill research-playbook) that encodes his 16 rules for AI deep research: guiding the agent from framing the right questions through source vetting to actively trying to disprove its own findings before reporting. It can also audit existing research to show which conclusions hold up. Directly installable into Claude Code or Codex.
   posted 2026-12-08 · @paulklayvc · 35.1K views · concept: Claude skills craft · url: https://x.com/paulklayvc/status/2130311204581101864 · links: https://github.com/paulklayvc/skills
@@ -5172,7 +5202,7 @@
   posted 2026-05-01 · @teknium · 368K views · concept: loop engineering · url: https://x.com/teknium/status/2050098631907434871 · links: https://github.com/NousResearch/hermes-agent/pull/18262
 
 - [How To AI](https://x.com/howtoai_/status/2049567036003795269) — 2026-04-30: Explains Tencent research claiming task specialization comparable to RL fine-tuning for roughly $18, without touching model weights — sidestepping both the GPU cost of GRPO-style training (the method behind DeepSeek's reasoning models) and the catastrophic-forgetting problem where specializing a model degrades its general ability. 'Killed fine-tuning and RL' is hype framing, but the weight-free specialization direction is the same one the harness-optimization work in this collection approaches from the engineering side. Posted under the handle @HowToPrompt__.
-  posted 2026-04-29 · @howtoai_ · 64.6K views · concept: agentic code review at production scale · url: https://x.com/howtoai_/status/2049567036003795269
+  posted 2026-04-29 · @howtoai_ · 64.6K views · concept: applied decision-model routing — gating agents with Jev · url: https://x.com/howtoai_/status/2049567036003795269
 
 - [Raymond Weitekamp](https://x.com/raw_works/status/2046240194999755153) — 2026-04-21: Long-form X article 'RLMs are the new reasoning models': Recursive Language Models let a root model treat its own prompt as an environment it inspects/slices/recursively subqueries via a REPL, collapsing reasoning and tool use into one inference abstraction and processing inputs orders of magnitude beyond the context window. Traces the reasoning-vs-tool-use history (CoT, ReAct, Toolformer, o1) and the Oolong/LongMemEval/LongCoT benchmark arc where RLM scaffolds post leading numbers — including small models (Qwen3-8B/27B) jumping well past their base, hinting the frontier stops being GPU-rich-only. Flags cost/time and 'models are bad at acting recursively' as open limits.
   posted 2026-04-20 · @raw_works · 67.3K views · concept: applied decision-model routing — gating agents with Jev · url: https://x.com/raw_works/status/2046240194999755153 · links: https://raw.works/rlms-are-the-new-reasoning-models
@@ -5321,7 +5351,13 @@
 - [Tom Dörr](https://github.com/tom-doerr/dotfiles/blob/master/instruction.md) — 2025-01-04: Tom Dörr's AI-coding-agent instruction file (an AGENTS.md-style rules doc): single-letter command aliases (c=continue, rc=reduce complexity, acp=add/commit/push, t=add tests), strict engineering rules (no fallbacks, don't swallow exceptions, TDD with many asserts, uv over pip, work on git branches, keep complexity low, don't weaken the linter), and ready-to-paste DSPy optimizer snippets (BootstrapFewShotWithRandomSearch, MIPROv2, SIMBA).
   @tom-doerr · concept: agent identity files (SOUL.md, CLAUDE.md, persona scaffolds) · url: https://github.com/tom-doerr/dotfiles/blob/master/instruction.md
 
-### Research (297)
+### Research (299)
+
+- [Farokh](https://x.com/farokhnotes/status/2134665223751483841) — 2026-12-21: Google Research introduced Model Specializer, an experimental autonomous agent system that lets domain experts customize foundation models without code: you supply data and describe the task in plain language, and it reviews the data, picks a base model, trains it and tests the result. Google reports it improved on the original model in 76% of runs across core benchmarks (blog at goo.gle/4D7NvZT). Farokh's post (in Persian, read via X's translation) frames it as fine-tuning opening up to non-programmers.
+  posted 2026-12-20 · @farokhnotes · 151.9K views · url: https://x.com/farokhnotes/status/2134665223751483841 · links: https://goo.gle/4D7NvZT
+
+- [Mafuz | AI Tools | News](https://x.com/mafuzgm/status/2134587506578665519) — 2026-12-21: NVIDIA released open weights for Nemotron-Labs-Cascade-3-30B-A3B (huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B), a 30B mixture-of-experts model with 3B active parameters, a hybrid Mamba architecture with only six attention layers and a 1M-token context that is said to run on a laptop. The post claims it edges Claude Opus 5 on Terminal Bench 2.1 (85.3 vs 84.6) and pitches it as the start of local coding agents; the packaging is hype-heavy and the benchmark claim is worth checking against the model card.
+  posted 2026-12-20 · @mafuzgm · 847.9K views · concept: local model serving on consumer GPUs — quantization & throughput · url: https://x.com/mafuzgm/status/2134587506578665519 · links: https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
 
 - [Chasen](https://x.com/chasen_liao/status/2132664636352958535) — 2026-12-15: Chasen argues agent memory is moving off vector storage: vector RAG scores only ~65% on memory benchmarks while Mastra (94.87%), Agent Zero (95.6%) and EverMemOS (93%) reach ~95% this year. He frames them as answers to the three open problems at the end of Anthropic's 'The components of agent memory' — when to remember, when to revise, how to prevent decay — via an async background Observer that distills memories, a temporal graph that isolates conflicts, and treating raw logs as a queryable file system. Quotes his own X Article walking through that Anthropic piece (x.com/chasen_liao/status/2132405033723379929); benchmark figures are as he states them, unsourced in the post.
   posted 2026-12-15 · @chasen_liao · 135.7K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/chasen_liao/status/2132664636352958535 · links: https://x.com/chasen_liao/status/2132405033723379929
@@ -5768,7 +5804,7 @@
   posted 2026-06-14 · @av1dlive · 27.9K views · url: https://x.com/av1dlive/status/2066127265407336535
 
 - [Olivia Chowdhury](https://x.com/oliviacoder1/status/2066064093552038070) — 2026-06-15: Hype-framed thread on a Dec 31, 2025 MIT CSAIL paper that claims to 'solve' AI memory not by building bigger context windows but by teaching models how to read/retrieve — positioning the result against the industry's context-window arms race and the 'context rot' problem, where a model's performance on information already in context degrades as more is packed in.
-  posted 2026-06-14 · @oliviacoder1 · 55.1K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/oliviacoder1/status/2066064093552038070
+  posted 2026-06-14 · @oliviacoder1 · 55.1K views · concept: agentic code review at production scale · url: https://x.com/oliviacoder1/status/2066064093552038070
 
 - [Ahmad](https://x.com/theahmadosman/status/2063935919481106560) — 2026-06-09: Self-study curriculum for LLM serving engines and GPU kernel programming: start with vLLM / SGLang / TensorRT-LLM / FlashInfer (PagedAttention, continuous batching, prefix caching), then dive into Triton, CUTLASS/CuTe, FlashAttention papers, PagedAttention paper, MoE docs, Nsight profiling. Followed by a hands-on project sequence (Triton RMSNorm, fused SiLU×gate, etc.). For people actually wanting to learn the inference stack.
   posted 2026-06-08 · @theahmadosman · url: https://x.com/theahmadosman/status/2063935919481106560
@@ -5957,7 +5993,7 @@
   posted 2026-04-30 · @alibaba_qwen · 377.4K views · concept: applied decision-model routing — gating agents with Jev · url: https://x.com/alibaba_qwen/status/2049861145574690992
 
 - [How To AI](https://x.com/howtoai_/status/2049567036003795269) — 2026-04-30: Explains Tencent research claiming task specialization comparable to RL fine-tuning for roughly $18, without touching model weights — sidestepping both the GPU cost of GRPO-style training (the method behind DeepSeek's reasoning models) and the catastrophic-forgetting problem where specializing a model degrades its general ability. 'Killed fine-tuning and RL' is hype framing, but the weight-free specialization direction is the same one the harness-optimization work in this collection approaches from the engineering side. Posted under the handle @HowToPrompt__.
-  posted 2026-04-29 · @howtoai_ · 64.6K views · concept: agentic code review at production scale · url: https://x.com/howtoai_/status/2049567036003795269
+  posted 2026-04-29 · @howtoai_ · 64.6K views · concept: applied decision-model routing — gating agents with Jev · url: https://x.com/howtoai_/status/2049567036003795269
 
 - [Edouard Reinach](https://x.com/ereinach/status/2047802558136058258) — 2026-04-28: Edouard Reinach points to Predict-RLM (github.com/Trampoline-AI/predict-rlm) — production-ready implementation of an MIT memory technique. Quote-tweets a hype-framed (questionable) summary of a Dec 31 2025 MIT CSAIL paper claiming they solved AI memory by 'teaching it how to read' rather than building a bigger brain. The repo is the actionable bit; the quoted framing is sales pitch.
   posted 2026-04-24 · @ereinach · 13.1K views · concept: agents-as-judges-of-agents — bossman supervisor / self-verification · url: https://x.com/ereinach/status/2047802558136058258 · links: https://github.com/Trampoline-AI/predict-rlm
@@ -6214,7 +6250,13 @@
 - [Santiago](https://x.com/svpino/status/1800151091461652740) — 2024-06-11: A 15-part thread giving an intuitive explanation of matrix multiplication as the crucial idea underlying modern machine learning.
   posted 2024-06-10 · @svpino · 1M views · url: https://x.com/svpino/status/1800151091461652740
 
-### Industry (169)
+### Industry (171)
+
+- [Farokh](https://x.com/farokhnotes/status/2134665223751483841) — 2026-12-21: Google Research introduced Model Specializer, an experimental autonomous agent system that lets domain experts customize foundation models without code: you supply data and describe the task in plain language, and it reviews the data, picks a base model, trains it and tests the result. Google reports it improved on the original model in 76% of runs across core benchmarks (blog at goo.gle/4D7NvZT). Farokh's post (in Persian, read via X's translation) frames it as fine-tuning opening up to non-programmers.
+  posted 2026-12-20 · @farokhnotes · 151.9K views · url: https://x.com/farokhnotes/status/2134665223751483841 · links: https://goo.gle/4D7NvZT
+
+- [Mafuz | AI Tools | News](https://x.com/mafuzgm/status/2134587506578665519) — 2026-12-21: NVIDIA released open weights for Nemotron-Labs-Cascade-3-30B-A3B (huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B), a 30B mixture-of-experts model with 3B active parameters, a hybrid Mamba architecture with only six attention layers and a 1M-token context that is said to run on a laptop. The post claims it edges Claude Opus 5 on Terminal Bench 2.1 (85.3 vs 84.6) and pitches it as the start of local coding agents; the packaging is hype-heavy and the benchmark claim is worth checking against the model card.
+  posted 2026-12-20 · @mafuzgm · 847.9K views · concept: local model serving on consumer GPUs — quantization & throughput · url: https://x.com/mafuzgm/status/2134587506578665519 · links: https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
 
 - [FHILY👑](https://x.com/oluwaphilemon1/status/2129424298133643392) — 2026-12-06: Long-form rundown of Alibaba's Qwen4-35B-A3B, an Apache-2.0 open-weight Mixture-of-Experts model: 35B total / ~3B active parameters per token, 256 routed experts, hybrid linear + sparse attention, a 20B N-gram embedding table ("Engram") that can live on SSD, a 2B multi-token-prediction module for speculative decoding, and an advertised 1M-token context with text/image/video input. The author says early benchmarks show big gains over Qwen3.8-27B on coding-agent and software-engineering tasks, and that local support is already landing (Unsloth Dynamic 3.1 GGUF quants, llama.cpp, Rapid-MLX 1.1.5 on Apple Silicon). The benchmark section itself was cut off on the page.
   posted 2026-12-06 · @oluwaphilemon1 · 739 views · concept: local model serving on consumer GPUs — quantization & throughput · url: https://x.com/oluwaphilemon1/status/2129424298133643392
@@ -7184,7 +7226,10 @@
 - [Sarah Cone](https://x.com/sarah_cone/status/1847322215907545129) — 2024-10-19: Points to a superengineer.net blog post as a good summary of Elon Musk's 5-step design/engineering method (DFX).
   posted 2024-10-18 · @sarah_cone · 11.4K views · concept: founder philosophy & life-design essays · url: https://x.com/sarah_cone/status/1847322215907545129 · links: https://superengineer.net/blog/dfx-elon-musk-design-method
 
-### Adjacent (58)
+### Adjacent (59)
+
+- [Boaz](https://x.com/boazbe/status/2134721048796930556) — 2026-12-21: Jane Street published a socratic-tutor agent skill (github.com/janestreet/agent_skills, socratic-tutor/SKILL.md): name a topic and it breaks it into subtopics, assesses your understanding of each, keeps a progress tracker, and forces you to stop and reason rather than passively read. Boaz (post in Hebrew, read via X's translation) says he learned two complex topics with it faster and more deeply than by ordinary chatting with a model.
+  posted 2026-12-20 · @boazbe · 66.5K views · concept: self-improving skills (autoresearch pattern) · url: https://x.com/boazbe/status/2134721048796930556 · links: https://github.com/janestreet/agent_skills
 
 - [Al Smallwood](https://x.com/smallwoodal_/status/2127388692222193959) — 2026-12-01: X Article from Al Smallwood (Primer) on a working paper, Discovering Hidden Company Relationships in Latent Space (primerapp.com/blog/discovering-hidden-company-relationships-in-latent-space/): instead of asking an LLM to list company peers in text, they train one small layer on a frozen Qwen2.5-3B's internal representations of earnings calls so companies sit close when management language and revenue surprises move together. Across 441 companies the latent map surfaced non-obvious cross-sector links that kept an out-of-sample earnings signal in 2025-26 where Opus 5.5's own cross-sector lists did not. The author frames it as discovery (latent space) followed by verification (analysts and deep-research agents) — a pattern that carries beyond finance to any embed-then-verify system.
   posted 2026-11-30 · @smallwoodal_ · 19.8K views · concept: prediction-market & crypto trading bots · url: https://x.com/smallwoodal_/status/2127388692222193959 · links: https://www.primerapp.com/blog/discovering-hidden-company-relationships-in-latent-space https://www.primerapp.com/blog/improving-forecasting-with-language-models https://www.primerapp.com/blog/identifying-regime-shifts-with-language-models https://www.primerapp.com/blog/mosaic-theory-at-scale
@@ -7416,7 +7461,10 @@
 - [zostaff](https://x.com/zostaff/status/2033930728044372275) — 2026-03-18: zostaff's clickbait-titled ('How to Quit Your Job in One Day') walkthrough of an autonomous Polymarket trading system built from three agents: Claude (strategist — probability/recommendation/confidence), Codex (engineer — writes and debugs bot code), and OpenClaw (orchestrator — persistent memory, cron, modular skills, Telegram interface that executes trades and logs everything).
   posted 2026-03-17 · @zostaff · 3M views · concept: prediction-market & crypto trading bots · url: https://x.com/zostaff/status/2033930728044372275
 
-### Questionable (170)
+### Questionable (171)
+
+- [Mafuz | AI Tools | News](https://x.com/mafuzgm/status/2134587506578665519) — 2026-12-21: NVIDIA released open weights for Nemotron-Labs-Cascade-3-30B-A3B (huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B), a 30B mixture-of-experts model with 3B active parameters, a hybrid Mamba architecture with only six attention layers and a 1M-token context that is said to run on a laptop. The post claims it edges Claude Opus 5 on Terminal Bench 2.1 (85.3 vs 84.6) and pitches it as the start of local coding agents; the packaging is hype-heavy and the benchmark claim is worth checking against the model card.
+  posted 2026-12-20 · @mafuzgm · 847.9K views · concept: local model serving on consumer GPUs — quantization & throughput · url: https://x.com/mafuzgm/status/2134587506578665519 · links: https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
 
 - [Lee Hebel](https://x.com/lee_hebel/status/2124907706695966726) — 2026-11-24: Lee Hebel condenses a viral Gemini-generated answer (shared by @PromptLLM) into a one-page "Memory Reconsolidation Protocol": instead of extinction-style habit building that only suppresses an old emotional reaction, reactivate the visceral trigger, introduce a felt prediction error that contradicts it, hold both in awareness, and repeat within the ~4-6 hour reconsolidation window (citing Karim Nader's 2000 work) before verifying against the original trigger. A compact behavior-change reference for procrastination loops, social hesitation and stress responses; the mechanism is real research but the confident step-by-step packaging is LLM-authored, and one replier notes it resembles exposure therapy.
   posted 2026-11-23 · @lee_hebel · 169.3K views · concept: mindset & self-motivation — imagination, self-talk, inner drive · url: https://x.com/lee_hebel/status/2124907706695966726
@@ -7692,7 +7740,7 @@
   posted 2026-06-14 · @av1dlive · 27.9K views · url: https://x.com/av1dlive/status/2066127265407336535
 
 - [Olivia Chowdhury](https://x.com/oliviacoder1/status/2066064093552038070) — 2026-06-15: Hype-framed thread on a Dec 31, 2025 MIT CSAIL paper that claims to 'solve' AI memory not by building bigger context windows but by teaching models how to read/retrieve — positioning the result against the industry's context-window arms race and the 'context rot' problem, where a model's performance on information already in context degrades as more is packed in.
-  posted 2026-06-14 · @oliviacoder1 · 55.1K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/oliviacoder1/status/2066064093552038070
+  posted 2026-06-14 · @oliviacoder1 · 55.1K views · concept: agentic code review at production scale · url: https://x.com/oliviacoder1/status/2066064093552038070
 
 - [Lorwen Harris Nagle, PhD](https://x.com/lorwen108/status/2065852553208992218) — 2026-06-14: Motivational thread linking Elon Musk and Nietzsche to overcoming teenage depression and anxiety through imagination rather than analysis. Pop-psychology framing with no sourcing behind the psychological claims.
   posted 2026-06-13 · @lorwen108 · 201.6K views · concept: mindset & self-motivation — imagination, self-talk, inner drive · url: https://x.com/lorwen108/status/2065852553208992218
@@ -8069,6 +8117,26 @@
 ## Full Chronological List
 
 ### Dec 2026
+
+- **2026-12-21** | [Mark Kretschmann](https://x.com/mark_k/status/2134987138684899572) | dev-practices, agent-design, claude-code
+  Google open-sourced SpannerCG, a code-graph tool that indexes a whole codebase (functions, dependencies, cross-repo relationships) so coding agents can query callers, blast radius and relevant tests directly instead of grepping through files. Google says agents spend 40-60% of their token budget just locating code; in its internal benchmarks on large open-source projects the graph cut input tokens by up to 50% and tool calls by up to 65%. The index is built once and shared across a team using Claude Code, Codex or Google Antigravity.
+  posted 2026-12-21 · @mark_k · 106.7K views · url: https://x.com/mark_k/status/2134987138684899572
+
+- **2026-12-21** | [Alex H. Raber](https://x.com/alexhraber/status/2134785167139201104) | agent-design, dev-practices
+  Memoria (github.com/DecapodLabs/memoria) is a free, open-source, agent-agnostic shared memory / second brain for AI agents, written in Rust and stored in Git, fully offline. The author's synthetic storage-engine benchmark at 50 million records (p95, Apple M1 Max) reports 503 MB peak memory, 0.71 ms retrieval by ID, 2.28 ms rare-word-plus-label match and 0.45 ms note capture, with methodology and raw results published in the repo under docs/benchmarks/scale-50m-architecture-and-curves.md. The numbers are self-reported and synthetic.
+  posted 2026-12-20 · @alexhraber · 4,635 views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/alexhraber/status/2134785167139201104 · links: https://github.com/DecapodLabs/memoria/blob/main/docs/benchmarks/scale-50m-architecture-and-curves.md https://github.com/DecapodLabs/memoria
+
+- **2026-12-21** | [Boaz](https://x.com/boazbe/status/2134721048796930556) | skills-mcp, prompting, adjacent
+  Jane Street published a socratic-tutor agent skill (github.com/janestreet/agent_skills, socratic-tutor/SKILL.md): name a topic and it breaks it into subtopics, assesses your understanding of each, keeps a progress tracker, and forces you to stop and reason rather than passively read. Boaz (post in Hebrew, read via X's translation) says he learned two complex topics with it faster and more deeply than by ordinary chatting with a model.
+  posted 2026-12-20 · @boazbe · 66.5K views · concept: self-improving skills (autoresearch pattern) · url: https://x.com/boazbe/status/2134721048796930556 · links: https://github.com/janestreet/agent_skills
+
+- **2026-12-21** | [Farokh](https://x.com/farokhnotes/status/2134665223751483841) | research, agent-design, industry
+  Google Research introduced Model Specializer, an experimental autonomous agent system that lets domain experts customize foundation models without code: you supply data and describe the task in plain language, and it reviews the data, picks a base model, trains it and tests the result. Google reports it improved on the original model in 76% of runs across core benchmarks (blog at goo.gle/4D7NvZT). Farokh's post (in Persian, read via X's translation) frames it as fine-tuning opening up to non-programmers.
+  posted 2026-12-20 · @farokhnotes · 151.9K views · url: https://x.com/farokhnotes/status/2134665223751483841 · links: https://goo.gle/4D7NvZT
+
+- **2026-12-21** | [Mafuz | AI Tools | News](https://x.com/mafuzgm/status/2134587506578665519) | research, industry, questionable
+  NVIDIA released open weights for Nemotron-Labs-Cascade-3-30B-A3B (huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B), a 30B mixture-of-experts model with 3B active parameters, a hybrid Mamba architecture with only six attention layers and a 1M-token context that is said to run on a laptop. The post claims it edges Claude Opus 5 on Terminal Bench 2.1 (85.3 vs 84.6) and pitches it as the start of local coding agents; the packaging is hype-heavy and the benchmark claim is worth checking against the model card.
+  posted 2026-12-20 · @mafuzgm · 847.9K views · concept: local model serving on consumer GPUs — quantization & throughput · url: https://x.com/mafuzgm/status/2134587506578665519 · links: https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
 
 - **2026-12-15** | [Chasen](https://x.com/chasen_liao/status/2132664636352958535) | agent-design, research
   Chasen argues agent memory is moving off vector storage: vector RAG scores only ~65% on memory benchmarks while Mastra (94.87%), Agent Zero (95.6%) and EverMemOS (93%) reach ~95% this year. He frames them as answers to the three open problems at the end of Anthropic's 'The components of agent memory' — when to remember, when to revise, how to prevent decay — via an async background Observer that distills memories, a temporal graph that isolates conflicts, and treating raw logs as a queryable file system. Quotes his own X Article walking through that Anthropic piece (x.com/chasen_liao/status/2132405033723379929); benchmark figures are as he states them, unsourced in the post.
@@ -9800,7 +9868,7 @@
 
 - **2026-06-15** | [Olivia Chowdhury](https://x.com/oliviacoder1/status/2066064093552038070) | research, agent-design, questionable
   Hype-framed thread on a Dec 31, 2025 MIT CSAIL paper that claims to 'solve' AI memory not by building bigger context windows but by teaching models how to read/retrieve — positioning the result against the industry's context-window arms race and the 'context rot' problem, where a model's performance on information already in context degrades as more is packed in.
-  posted 2026-06-14 · @oliviacoder1 · 55.1K views · concept: vector / hybrid databases as agent-memory infrastructure · url: https://x.com/oliviacoder1/status/2066064093552038070
+  posted 2026-06-14 · @oliviacoder1 · 55.1K views · concept: agentic code review at production scale · url: https://x.com/oliviacoder1/status/2066064093552038070
 
 - **2026-06-14** | [Lorwen Harris Nagle, PhD](https://x.com/lorwen108/status/2065852553208992218) | general, questionable
   Motivational thread linking Elon Musk and Nietzsche to overcoming teenage depression and anxiety through imagination rather than analysis. Pop-psychology framing with no sourcing behind the psychological claims.
@@ -10688,7 +10756,7 @@
 
 - **2026-04-30** | [How To AI](https://x.com/howtoai_/status/2049567036003795269) | agent-design, prompting, research
   Explains Tencent research claiming task specialization comparable to RL fine-tuning for roughly $18, without touching model weights — sidestepping both the GPU cost of GRPO-style training (the method behind DeepSeek's reasoning models) and the catastrophic-forgetting problem where specializing a model degrades its general ability. 'Killed fine-tuning and RL' is hype framing, but the weight-free specialization direction is the same one the harness-optimization work in this collection approaches from the engineering side. Posted under the handle @HowToPrompt__.
-  posted 2026-04-29 · @howtoai_ · 64.6K views · concept: agentic code review at production scale · url: https://x.com/howtoai_/status/2049567036003795269
+  posted 2026-04-29 · @howtoai_ · 64.6K views · concept: applied decision-model routing — gating agents with Jev · url: https://x.com/howtoai_/status/2049567036003795269
 
 - **2026-04-30** | [Akshay](https://x.com/akshay_pachaar/status/2049476617144287719) | agent-design, dev-practices, skills-mcp
   Reimplements most of OpenClaw's core as a single 25-block, 29-connection workflow with short- and long-term memory and Telegram/Slack channels — generated rather than hand-built, fully open source and self-hostable against local models. The companion article argues managing a fleet of agents needs an OS layer rather than a better framework. Timestamped walkthrough included; the 'built the whole workflow from a single prompt' section is the notable claim.
@@ -10760,7 +10828,7 @@
 
 - **2026-04-23** | [Mario Zechner](https://x.com/badlogicgames/status/2047055760236916759) | agent-design
   Mario Zechner: 'recommended reading.' Quote-tweets @walden_yan's 'Multi-Agents: What's Actually Working' — a 10-months-later follow-up to his earlier 'Don't Build Multi-Agents' essay. The two-essay arc is worth reading together: an evolving view from a thoughtful critic of multi-agent overreach.
-  posted 2026-04-22 · @badlogicgames · 169.5K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/badlogicgames/status/2047055760236916759
+  posted 2026-04-22 · @badlogicgames · 169.5K views · concept: Anthropic Skilljar — free AI academy & courses · url: https://x.com/badlogicgames/status/2047055760236916759
 
 - **2026-04-23** | [Vida](https://x.com/vida_agent/status/2047007924279767332) | agent-design, skills-mcp
   Vida open-sourced OpenChronicle (github.com/Einsia/OpenChronicle) — a local-first memory layer for tool-capable LLMs and agents, framed as a free alternative to OpenAI Chronicle's $100/mo paywall. Fits the agent-memory infrastructure concept thread.
@@ -11722,7 +11790,7 @@
 
 - **2026-01-16** | [Gregor Zunic](https://x.com/gregpr07/status/2012052139384979773) | agent-design, dev-practices, claude-code
   Gregor Zunic (Browser Use) argues 'The Bitter Lesson of Agent Frameworks': all the value is in the RL'd model, not thousands of lines of abstractions. An agent is just a for-loop of tool calls that runs until the model stops. Abstractions freeze assumptions and fight what the model already learned; agent frameworks fail because their action spaces are incomplete, not because models are weak. Their fix: start with maximal capability then restrict ('vibe-restrict' via evals). BU Agent gives the model raw Chrome DevTools Protocol + extension APIs for a near-complete action space. Also covers a minimal model-agnostic Chat wrapper (Anthropic/OpenAI/Google), ephemeral messages to keep massive DOM/screenshot state out of context, and the done() tool for explicit completion. Reliability (retries, rate limits, compaction) is ops, not the agent. Open-sourcing as agent-sdk (includes a Claude Code re-implementation).
-  posted 2026-01-16 · @gregpr07 · 255.4K views · concept: agents as constrained software — making bad shapes unexpressible · url: https://x.com/gregpr07/status/2012052139384979773
+  posted 2026-01-16 · @gregpr07 · 255.4K views · concept: persistent always-on agents — bot mode & agent desktops · url: https://x.com/gregpr07/status/2012052139384979773
 
 - **2026-01-16** | [Paul Solt](https://x.com/paulsolt/status/2012010080414081188) | dev-practices, agent-design, prompting
   Paul Solt's 7 beginner tips for OpenAI Codex: (1) start with GPT-5.2-Codex 'high' reasoning - enough for most work, avoid xhigh unless tricky; (2) when reasoning doesn't help, give agents better up-to-date local docs (he uses DocSetQuery to turn Dash DocSets into local Markdown); (3) read Peter Steinberger's (@steipete) 'shipping at inference speed' post; (4) borrow from Peter's agents.md and agent-scripts (e.g. 'committer' for atomic commits with multiple agents in one folder); (5) just talk to Codex - no complex rules or huge plan files; work one aspect at a time and parallelize projects while waiting; (6) ask agents to copy structure/Makefiles from other projects; (7) you'll likely need YOLO/danger mode to avoid constant approval nagging.

@@ -1,5 +1,155 @@
 [
   {
+    "date": "2026-12-21",
+    "author": "Mark Kretschmann",
+    "handle": "@mark_k",
+    "subject": "Post by Mark Kretschmann on X",
+    "url": "https://x.com/mark_k/status/2134987138684899572",
+    "summary": "Google open-sourced SpannerCG, a code-graph tool that indexes a whole codebase (functions, dependencies, cross-repo relationships) so coding agents can query callers, blast radius and relevant tests directly instead of grepping through files. Google says agents spend 40-60% of their token budget just locating code; in its internal benchmarks on large open-source projects the graph cut input tokens by up to 50% and tool calls by up to 65%. The index is built once and shared across a team using Claude Code, Codex or Google Antigravity.",
+    "topics": [
+      "dev-practices",
+      "agent-design",
+      "claude-code"
+    ],
+    "audience": [
+      "me",
+      "dev-team"
+    ],
+    "priority": "now",
+    "sourceType": "tweet",
+    "views": "106.7K",
+    "notes": "",
+    "enriched": true,
+    "content": "Google says AI coding agents often spend 40% to 60% of their token budget just trying to find the code they're supposed to work on. And if you've ever watched Claude Code or Codex dig through dozens of files to make a three-line change, that's pretty easy to believe.\n\nGoogle has now open-sourced SpannerCG, a tool that builds a map of your entire codebase, including functions, dependencies and relationships across repositories. Instead of repeatedly searching through files, an AI agent can directly ask which functions call a particular method, what would break if it changed and which tests are relevant.\n\nIn Google's internal benchmarks on large open-source projects, this reduced input token consumption by up to 50% and tool calls by up to 65%.\n\nWhat's particularly clever is that the entire engineering team can share the same index. You build it once, and every developer using Claude Code, Codex or Google Antigravity can benefit from it immediately.",
+    "posted_at": "2026-12-21T12:19:34",
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
+    "date": "2026-12-21",
+    "author": "Alex H. Raber",
+    "handle": "@alexhraber",
+    "subject": "Post by Alex H. Raber on X",
+    "url": "https://x.com/alexhraber/status/2134785167139201104",
+    "summary": "Memoria (github.com/DecapodLabs/memoria) is a free, open-source, agent-agnostic shared memory / second brain for AI agents, written in Rust and stored in Git, fully offline. The author's synthetic storage-engine benchmark at 50 million records (p95, Apple M1 Max) reports 503 MB peak memory, 0.71 ms retrieval by ID, 2.28 ms rare-word-plus-label match and 0.45 ms note capture, with methodology and raw results published in the repo under docs/benchmarks/scale-50m-architecture-and-curves.md. The numbers are self-reported and synthetic.",
+    "topics": [
+      "agent-design",
+      "dev-practices"
+    ],
+    "audience": [
+      "me",
+      "dev-team"
+    ],
+    "priority": "near-term",
+    "sourceType": "tweet",
+    "views": "4,635",
+    "notes": "",
+    "enriched": true,
+    "content": "We just benchmarked Memoria at 50 million records.\n\nA multi-agent, agent-agnostic second brain. Open source. Written in Rust. Stored in Git.\n\n50 million records.\n503 MB peak memory.\n0.71 ms to retrieve a record by ID.\n2.28 ms to match a rare word and label.\n0.45 ms to capture a new note.\nOne compressed block opened.\n12,206 archives untouched.\n\nAt 1,000 entries a day, that's 137 years of accumulated knowledge.\n\nEntirely offline. Owned by you.\n\nSynthetic storage engine benchmarks. p95. Apple M1 Max.\n\nSource, methodology and raw results are public. Scrutiny welcome:\n\nhttps://github.com/DecapodLabs/memoria/blob/main/docs/benchmarks/scale-50m-architecture-and-curves.md\n\nNever forget.\n\n[Quoted post, Dec 19, truncated on page] Introducing Memoria, a free and open-source knowledge database that gives your AI agents a persistent, shared memory.\n\nFeed your agent anything worth remembering: research papers, repositories, articles, documentation, conversations, ideas. Memoria automatically captures, ...\n\nMemoria 50M-record benchmark methodology and raw results (github.com/DecapodLabs/memoria)",
+    "posted_at": "2026-12-20T22:57:00",
+    "links": [
+      "https://github.com/DecapodLabs/memoria/blob/main/docs/benchmarks/scale-50m-architecture-and-curves.md",
+      "https://github.com/DecapodLabs/memoria"
+    ],
+    "concept": "vector / hybrid databases as agent-memory infrastructure",
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
+    "date": "2026-12-21",
+    "author": "Boaz",
+    "handle": "@boazbe",
+    "subject": "Post by Boaz on X",
+    "url": "https://x.com/boazbe/status/2134721048796930556",
+    "summary": "Jane Street published a socratic-tutor agent skill (github.com/janestreet/agent_skills, socratic-tutor/SKILL.md): name a topic and it breaks it into subtopics, assesses your understanding of each, keeps a progress tracker, and forces you to stop and reason rather than passively read. Boaz (post in Hebrew, read via X's translation) says he learned two complex topics with it faster and more deeply than by ordinary chatting with a model.",
+    "topics": [
+      "skills-mcp",
+      "prompting",
+      "adjacent"
+    ],
+    "audience": [
+      "me",
+      "dev-team"
+    ],
+    "priority": "now",
+    "sourceType": "tweet",
+    "views": "66.5K",
+    "notes": "",
+    "enriched": true,
+    "content": "[Translated from Hebrew by X]\nJane Street has released a skill to the world that is an insanely good way to learn in the age of AI models.\n\nYou tag the skill and tell it what you want to learn, and it breaks the topic down into subtopics, assesses your understanding of each one, sets a progress tracker, and from there forces you to develop a deep understanding.\n\nI've already learned two complex topics with it, and let me tell you, I've never learned with this much understanding so quickly in my life. And unlike just chatting with a model, the model in this mode forces you to stop and think. You're not just parroting back what you read and forgetting it two minutes later; you're genuinely challenged, at your own pace and based on your own understanding.\n\nA learning machine, nothing less!\n\nagent_skills/socratic-tutor/SKILL.md at master · janestreet/agent_skills (github.com)",
+    "posted_at": "2026-12-20T18:42:13",
+    "links": [
+      "https://github.com/janestreet/agent_skills"
+    ],
+    "concept": "self-improving skills (autoresearch pattern)",
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
+    "date": "2026-12-21",
+    "author": "Farokh",
+    "handle": "@farokhnotes",
+    "subject": "Post by Farokh on X",
+    "url": "https://x.com/farokhnotes/status/2134665223751483841",
+    "summary": "Google Research introduced Model Specializer, an experimental autonomous agent system that lets domain experts customize foundation models without code: you supply data and describe the task in plain language, and it reviews the data, picks a base model, trains it and tests the result. Google reports it improved on the original model in 76% of runs across core benchmarks (blog at goo.gle/4D7NvZT). Farokh's post (in Persian, read via X's translation) frames it as fine-tuning opening up to non-programmers.",
+    "topics": [
+      "research",
+      "agent-design",
+      "industry"
+    ],
+    "audience": [
+      "me",
+      "leadership"
+    ],
+    "priority": "long-term",
+    "sourceType": "tweet",
+    "views": "151.9K",
+    "notes": "",
+    "enriched": true,
+    "content": "[Translated from Persian by X]\nWell, fine-tuning AI models is no longer just for programmers\n\nGoogle has introduced an agent called Model Specializer that can build a custom AI model for you.\n\nWithout writing a single line of code!\n\nJust give it your data and explain in plain language what you want your model to do.\n\nIt reviews the data, selects the right model, trains it, and tests the result.\n\nIn Google's tests, it also managed to improve the original model's performance in 76% of cases.\n\nIt's still in the experimental stage, but they're effectively making fine-tuning possible without any technical knowledge.\n\nIntroducing Model Specializer, an experimental autonomous agent system that helps domain experts customize foundation models. Read the blog to see how it improved performance in 76% of runs across core benchmarks. More: https://goo.gle/4D7NvZT",
+    "posted_at": "2026-12-20T15:00:24",
+    "links": [
+      "https://goo.gle/4D7NvZT"
+    ],
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
+    "date": "2026-12-21",
+    "author": "Mafuz | AI Tools | News",
+    "handle": "@mafuzgm",
+    "subject": "Post by Mafuz | AI Tools | News on X",
+    "url": "https://x.com/mafuzgm/status/2134587506578665519",
+    "summary": "NVIDIA released open weights for Nemotron-Labs-Cascade-3-30B-A3B (huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B), a 30B mixture-of-experts model with 3B active parameters, a hybrid Mamba architecture with only six attention layers and a 1M-token context that is said to run on a laptop. The post claims it edges Claude Opus 5 on Terminal Bench 2.1 (85.3 vs 84.6) and pitches it as the start of local coding agents; the packaging is hype-heavy and the benchmark claim is worth checking against the model card.",
+    "topics": [
+      "research",
+      "industry",
+      "questionable"
+    ],
+    "audience": [
+      "me",
+      "dev-team"
+    ],
+    "priority": "near-term",
+    "sourceType": "tweet",
+    "views": "847.9K",
+    "notes": "",
+    "enriched": true,
+    "content": "holy f*ck nvidia\n\n3B active params. open weights. runs on a laptop.\n\nand it just beat claude opus 5 on terminal bench 2.1 (85.3 vs 84.6)\n\n> 30B MoE\n> hybrid mamba\n> 1M context\n> 6 attention layers. SIX.\n\nlocal agents era starts now. science post-train when?? anthropic in shambles\n\nTry it :\nhttps://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B\n\nthank me later\n\nnvidia/Nemotron-Labs-Cascade-3-30B-A3B · Hugging Face",
+    "posted_at": "2026-12-20T09:51:34",
+    "links": [
+      "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+    ],
+    "concept": "local model serving on consumer GPUs — quantization & throughput",
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
     "date": "2026-12-15",
     "author": "Chasen",
     "handle": "@chasen_liao",
@@ -12337,7 +12487,7 @@
     "enriched": true,
     "content": "Olivia Chowdhury @Oliviacoder1: MIT just made every AI company's billion-dollar bet look embarrassing. They solved AI memory - not by a bigger brain, but by teaching it how to read. Paper dropped Dec 31 2025, three MIT CSAIL researchers. Context rot: the more you pack into context, the worse it performs on what's already inside.",
     "posted_at": "2026-06-14T07:44:00",
-    "concept": "vector / hybrid databases as agent-memory infrastructure",
+    "concept": "agentic code review at production scale",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 1
@@ -18567,7 +18717,7 @@
     "enriched": true,
     "content": "Tencent has killed fine-tuning and RL with an $18 budget. Right now, if you want an AI agent to become an expert at a specific, complex real-world task, you have to use Reinforcement Learning. You let it try, fail, and update its internal parameters over and over again. This is the exact optimization technique (GRPO) that DeepSeek used to build their massive reasoning models. But there is a massive problem. Updating model weights is insanely expensive. It requires massive GPU clusters. And worst of all, when you train a model to be highly specialized at one thing, it often overfits and forgets how to be good at everything else. Tencent killed this bottleneck.",
     "posted_at": "2026-04-29T19:10:35",
-    "concept": "agentic code review at production scale",
+    "concept": "applied decision-model routing — gating agents with Jev",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 2
@@ -19067,7 +19217,7 @@
     "enriched": true,
     "content": "recommended reading. QT @walden_yan: Multi-Agents: What's Actually Working — 10 months ago, I wrote Don't Build Multi-Agents, arguing that most people shouldn't try to build multi-agent systems [1]. Parallel agents make implicit choices about style, edge cases, and code...",
     "posted_at": "2026-04-22T20:51:40",
-    "concept": "persistent always-on agents — bot mode & agent desktops",
+    "concept": "Anthropic Skilljar — free AI academy & courses",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 1
@@ -25809,7 +25959,7 @@
     "enriched": true,
     "content": "The Bitter Lesson of Agent Frameworks. All the value is in the RL'd model, not your 10,000 lines of abstractions. An agent is just a for-loop of messages: keep going until the model stops calling tools. Browser Use's first agents had thousands of lines of abstractions - worked until we tried to change anything; every experiment fought the framework. Abstractions freeze assumptions about how intelligence should work; RL breaks them. The Bitter Lesson: general methods that leverage computation beat hand-crafted knowledge. 99% of the work is in the model - Claude Code can just write AppleScript directly instead of needing a bespoke tool. Key insight: frameworks fail because action spaces are incomplete; start from 'the model can do almost anything' then restrict based on evals. We threw everything away and reverse-engineered Claude Code and Gemini CLI (good simple primitives). BU Agent gives the model raw Chrome DevTools Protocol instructions plus browser extension APIs = nearly complete action space; the model routes around failures. Inversion: start with maximal capability, then layer safety/structure. Wrote our own minimal model-agnostic Chat classes (ChatAnthropic/ChatOpenAI/ChatGoogle, same ainvoke interface) for full control over caching/serialization. Ephemeral messages keep only the last N huge browser-state outputs so context doesn't balloon. The naive for-loop finishes prematurely - use a done() tool that raises TaskComplete; CLI mode stops on no tool calls, autonomous mode stops only on done(). Robustness (retries, backoff, rate limits, compaction, token tracking) is ops, not the agent. The less you build, the more it works. Open-sourcing as agent-sdk; prefer to paste the context into Claude Code and build your own.",
     "posted_at": "2026-01-16T06:39:46",
-    "concept": "agents as constrained software — making bad shapes unexpressible",
+    "concept": "persistent always-on agents — bot mode & agent desktops",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 1
