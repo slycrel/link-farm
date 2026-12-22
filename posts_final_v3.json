@@ -1,5 +1,64 @@
 [
   {
+    "date": "2026-12-22",
+    "author": "Joshua Warren",
+    "handle": "@joshuaswarren",
+    "subject": "Post by Joshua Warren on X",
+    "url": "https://x.com/joshuaswarren/status/2134722922992353757",
+    "summary": "Joshua Warren launched NeuralSplice 1.0 (github.com/joshuaswarren/neuralsplice), an Apache-2.0 inference compositor that sits above unmodified local engines (llama.cpp, vLLM, MLX, Ollama, LM Studio and more) behind one OpenAI-compatible API. Its three pieces are cross-engine KV-cache sharing (OECP-1, claimed up to 83.3x faster repeat turns on 245K-token prompts), a Zig CPU control plane for speculative drafting with Lean 4-proven lossless rollback (claimed 2.28x decode, 112.5 to 256.7 tok/s, bit-exact), and an Apple Neural Engine controller that keeps scoring off the GPU. Numbers are the author's own; backed by a 22-page paper and Lean 4/TLA+ proofs, with a deep dive at joshuawarren.com/blog/neuralsplice-1-0-deep-dive/.",
+    "topics": [
+      "research",
+      "dev-practices"
+    ],
+    "audience": [
+      "me",
+      "dev-team"
+    ],
+    "priority": "near-term",
+    "sourceType": "tweet",
+    "views": "226.1K",
+    "notes": "",
+    "enriched": true,
+    "content": "I put an AI inside an AI - and made unmodified local LLMs up to 2.28x faster on decode and 83.3x faster on 245K-token follow-ups.\n\nMeet NeuralSplice: an open-source inference compositor that turns the local engines you already run (llama.cpp, vLLM, SGLang, MLX, Ollama, LM Studio, TensorFold, Strata, and 15+ more - zero engine forks) into one coordinated serving fabric across Linux, macOS, and Windows.\n\nMost local AI setups live inside one engine on one chip. NeuralSplice sits cleanly above them behind one OpenAI-compatible API with three breakthroughs:\n\n1. Cross-Engine KV Sharing (OECP-1)\nAn open, zero-fork protocol that lets compatible local inference engines share prompt memory (KV cache) instead of throwing away work and re-reading massive prompts from scratch. On 245,760-token prompts, repeated turns jump up to 83.3x faster because engines reuse state instead of re-prefilling.\n\n2. Neural Reflex (0.4 us CPU L1 Control Plane)\nA native Zig front door (Linux, macOS, and Windows) with a sub-microsecond CPU L1 controller that manages speculative drafting, prefix routing, and Lean 4-proven lossless rollback without touching your weights or burning GPU cycles - delivering up to 2.28x faster end-to-end streaming decode (112.5 -> 256.7 tok/s) with bit-exact output.\n\n3. Neural Conductor (Off-GPU NPU Control Loop)\nA tiny neural controller running on the Neural Engine - completely off the GPU memory bus - that predicts which experts and tokens matter next (5.57x faster scoring, up to 260.3 tok/s) while your GPU stays focused on generating tokens. Right now Neural Conductor runs on Apple Neural Engine (ANE) only; we will gladly bring it to Intel, AMD, Qualcomm, and other NPUs as soon as we have hardware donations to build and verify on.\n\nEverything is Apache-2.0, backed by a 22-page technical paper, Lean 4 and TLA+ formal proofs, and prebuilt native Windows + POSIX binaries for macOS and Linux.\n\nIf you or your AI agents find NeuralSplice useful, please drop a GitHub Star.\n\nGitHub & QuickStart: github.com/joshuaswarren/neuralsplice\nRelease v1.0.0 + Paper + Windows binary: github.com/joshuaswarren/neuralsplice/releases/tag/v1.0.0\nLaunch Article: joshuawarren.com/blog/neuralsplice-1-0/\nEngineering Deep Dive: joshuawarren.com/blog/neuralsplice-1-0-deep-dive/\nSupport this work & hardware donations: joshuawarren.com/sponsors\n\nGitHub & QuickStart: github.com/joshuaswarren/neuralsplice\n\nEngineering Deep Dive: joshuawarren.com/blog/neuralsplice-1-0-deep-dive/\n\nIncredible achievement!\nI need to try!",
+    "posted_at": "2026-12-20T18:49:40",
+    "links": [
+      "https://github.com/joshuaswarren/neuralsplice",
+      "https://joshuawarren.com/blog/neuralsplice-1-0-deep-dive",
+      "https://github.com/joshuaswarren/neuralsplice/releases/tag/v1.0.0"
+    ],
+    "concept": "local model serving on consumer GPUs — quantization & throughput",
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
+    "date": "2026-12-21",
+    "author": "Rambone",
+    "handle": "@vinrambone",
+    "subject": "Post by Rambone on X",
+    "url": "https://x.com/vinrambone/status/2135054329060966471",
+    "summary": "Rambone highlights Anthropic's blog post \"Safely scaling multi-agent teams with Claude Fable 5.2\": thousands of agents given only git and Postgres converged on coordinating through shared SQL tables (announce, assign, notes, subtasks, landed), letting the orchestrator delegate without overlap or agent-to-agent chatter. The takeaway is portable to any harness — spin up a temp SQL db and point every subagent at it; a reply cautions the pattern degraded for them once the orchestrator piled on gates and crons, favoring event-driven queues instead.",
+    "topics": [
+      "agent-design",
+      "claude-code"
+    ],
+    "audience": [
+      "me",
+      "dev-team"
+    ],
+    "priority": "near-term",
+    "sourceType": "tweet",
+    "views": "152.6K",
+    "notes": "",
+    "enriched": true,
+    "content": "When anthropic put thousands of fable 5.2 agents into an environment with only git and postgres, the agents figured out the best way to coordinate was using sql tables labeled \"announce, assign, notes, subtasks, and landed\".\n\nThe orchestrator agent used this to delegate work without overlapping or wasting tokens on agent to agent communications. They could simple all read from the same database, and write their findings.\n\nThe best part is you can implement this into any harness. Just spin up a tmp sql db and point every subagent to it via the orchestrator.\n\nThis was an incredibly interesting read. If your into agent swarms you should definitely read the entire article, its not long. Link below\n\nhow do you guys manage agent to agent communication and coordination?\n\nLink to anthropic blog post: [link card] Safely scaling multi-agent teams with Claude Fable 5.2 / claude.dev Blog\n\nNice been doing this for half a year now since the first OpenAI message board dropped. I got ChatGPT, dot, Claude, Gemini neon all on the same message bus built on top of SQLite\n\nThis worked until the orchestrator started hand-rolling Python functions and added 70,000 lines of gates and crons.\n\nWhat seems to be working better for me is Postgres, Kubernetes queues, services, and serverless infra, which makes all of this feel a lot more event-driven and",
+    "posted_at": "2026-12-21T16:46:34",
+    "concept": "agents as constrained software — making bad shapes unexpressible",
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
     "date": "2026-12-21",
     "author": "Mark Kretschmann",
     "handle": "@mark_k",
@@ -83,7 +142,7 @@
     "links": [
       "https://github.com/janestreet/agent_skills"
     ],
-    "concept": "self-improving skills (autoresearch pattern)",
+    "concept": "agents-as-judges-of-agents — bossman supervisor / self-verification",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 1
@@ -2586,7 +2645,7 @@
     "enriched": true,
     "content": "Yarchi: Meta shared the internal AI agent setup cutting a 3-4 day task to under 1 hour. One agent with all knowledge got confused, so they split into two layers: a boss/router agent that does no real work (6 of 7 steps fixed rules: read request, dedupe, collect inputs, safety checks, hand off) and 14 expert agents that each see only their own area. To copy: keep main agent as router; give every expert the same structure (knowledge, needs, steps, common errors/fixes); store knowledge in separate files loaded on demand; reorder existing agents before building new ones. Result: under 1 hour vs 3-4 days; ~2/3 of changes land without major human edits.\n\nAug 15 article: How to Design an Agent Harness: six decisions that turn a model into a worker you can leave alone.",
     "posted_at": "2026-10-22T12:58:07",
-    "concept": "agents as constrained software — making bad shapes unexpressible",
+    "concept": "loop engineering",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 1
@@ -5733,7 +5792,7 @@
     "enriched": true,
     "content": "Akshay 🚀 @akshay_pachaar\nThe easiest way to run your agent harnesses using local models:\n\nWhether you're using Claude Code, Codex, OpenCode, or Pi, the local setup itself isn't really the hard part.\n\nThe harder problem is figuring out which local model your machine can actually handle well.\n\nYou have to think about RAM, model size, quantization, context length, KV cache, speed, accuracy, and a bunch of other trade-offs before you even start.\n\nMagnitude is an open-source solution that removes all of that guesswork for you.\n\nIt profiles your machine, benchmarks what it can realistically run, recommends the best models for your hardware, and then lets you connect them to your preferred agent harness.\n\nThe entire setup takes just two commands.\n\nIn this video, I walk through the full process from hardware profiling to running a harness on a local model.\n\nChapters:\n00:00 Intro\n00:17 What Magnitude is\n00:45 Setup in two commands",
     "posted_at": "2026-09-15T13:47:33",
-    "concept": "agent harness engineering",
+    "concept": "applied decision-model routing — gating agents with Jev",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 2
@@ -7121,7 +7180,7 @@
     "enriched": true,
     "content": "WILD...the model grades its own answers and beats itself. Stanford's LLM-as-a-Verifier sampled 5 swe-agent trajectories, ranked them with the same model, kept the winner. deepseek-v4-flash went from 78.7% to 88% on terminal-bench without fine-tuning. 100% Opensource.",
     "posted_at": "2026-08-24T02:27:01",
-    "concept": "local model serving on consumer GPUs — quantization & throughput",
+    "concept": "applied decision-model routing — gating agents with Jev",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 1
@@ -8927,7 +8986,7 @@
     "enriched": true,
     "content": "Finally a good paper testing whether self-reflection loops are worth it. Setup: seven methods, open models at 1.5B/3B/7B, two math benchmarks, 150 questions each. Every generated token counted — critiques, reflections, debate turns, checking — each method compared against repeated sampling at its own measured cost, paired by question, with bootstrap intervals and multiplicity correction. All 36 comparisons: no reliable win; 10 reliably worse, all self-inspection methods. Self-Refine and forced Reflexion sit 3.6 to 10.1 points below baseline at 7B. Reflexion as published never triggered its own retry on the smallest model — it judged itself correct and became a single chain of thought.",
     "posted_at": "2026-08-04T22:00:07",
-    "concept": "local model serving on consumer GPUs — quantization & throughput",
+    "concept": "agents-as-judges-of-agents — bossman supervisor / self-verification",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 1
@@ -17414,7 +17473,7 @@
     "enriched": true,
     "content": "My friend @finbarr says: It's like code as memory. You work with your agent in a non deterministic way to figure out how to execute a task. The first time it does a bunch of research and writes a script and then executes the script. Every future time it faces the same task it just executes the script immediately. The future is already here, it just might not be in your hands unless you decide to build it.\n\nX Article (Apr 22): \"How to really stop your agents from making the same mistakes\". LangChain has raised $160 million. Three years of development. A billion-dollar valuation. LangSmith, their testing platform, is genuinely sophisticated: trajectory evals, trace-to-dataset pipelines, ...",
     "posted_at": "2026-05-10T18:13:08",
-    "concept": "applied decision-model routing — gating agents with Jev",
+    "concept": "elite-skill masterclass content",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 2
