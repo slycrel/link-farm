@@ -6,7 +6,7 @@
 ---
 ## Morning view
 
-*Generated 2026-12-22T16:55:04Z. Hard-capped surface — see CURATION_DESIGN.md.*
+*Generated 2026-12-23T18:44:52Z. Hard-capped surface — see CURATION_DESIGN.md.*
 
 ### Read now
 - **2026-12-21** — [Mark Kretschmann](https://x.com/mark_k/status/2134987138684899572) — *now • Dev Practices • 106.7K views • v1 enriched*  
@@ -40,15 +40,17 @@
     - 2026-12-21 — [Rambone](https://x.com/vinrambone/status/2135054329060966471): Rambone highlights Anthropic's blog post "Safely scaling multi-agent teams with Claude Fable 5.2": thousands of agents given only git and Po…
     - 2026-11-13 — [Kevin S Lin](https://x.com/kevins8/status/2120962631788114377): OpenAI's Kevin S Lin shares 'Securing persistent agents like OpenClaw at OpenAI' (developers.openai.com) — how OpenAI's IT manages fleets of…
 
-- **agent identity files (SOUL.md, CLAUDE.md, persona scaffolds)** (24 posts, +1 this week)  
-  Recurring pattern of giving an agent a persistent identity file that loads automatically and shapes behavior.
-    - 2026-12-08 — [Akhilesh Mishra](https://x.com/livingdevops/status/2130213289846354003): A plain-English checklist of 10 evals to run on LLM agents before shipping, framed as "evals are CI for AI": correctness, groundedness (RAG …
-    - 2026-12-04 — [Martin Scott](https://x.com/fizzychicken/status/2128779375457812875): Martin Scott reports pasting the first paragraph of a prompt from @poteto into Opus: "Audit all unstructured agent-facing text in this repo …
+- **context economy — routing tables beat big context** (15 posts, +1 this week)  
+  The recurring finding that agent instruction files should ROUTE rather than CONTAIN: a resolver or decision tree that points at the right skill/document outperforms a large monolithic context. One report replaced a 20,000-line CLAUDE.md that measurably degraded the model with a ~200-line decision tree; others converge on small fixed-slot routing tables and a dedicated RESOLVER.md. Cuts across identity-file, skills-craft and Claude Code setup material, and argues against the accumulate-more-context instinct all three encourage.
 
-- **Anthropic Skilljar — free AI academy & courses** (23 posts, +1 this week)  
-  Posts referencing https://anthropic.skilljar.com
-    - 2026-12-08 — [Mark Ajzenstadt](https://x.com/mardehaym/status/2130247767872377062): Argues that senior engineers who refuse AI coding tools are acting rationally when agents are dropped onto a brownfield codebase with no CI …
-    - 2026-12-01 — [Shayne Longpre](https://x.com/shayneredford/status/2127447146282770595): Shayne Longpre shares his first Anthropic Engineering blog post, "Building strong safety evaluations" — a checklist for what makes a safety …
+[latent] Proposed by a blinded latent pass (run 252) from 4 posts read without their existing topic or concept tags.
+    - 2026-12-12 — [George from 🕹prodmgmt.world](https://x.com/nurijanian/status/2131426030925844849): George (prodmgmt.world) endorses his own /hypothesis-grid skill for day-to-day decision-making, quoting his Oct 16 X Article introducing it:…
+    - 2026-10-23 — [Dan Kornas](https://x.com/DanKornas/status/2113577787026010403): Dan Kornas highlights 'Harness Engineering and Best Practices for Coding Agents', a reference guide and Claude Code plugin for long-running …
+
+- **agents-as-judges-of-agents — bossman supervisor / self-verification** (13 posts, +1 this week)  
+  Critical supervisor agent judges worker agents rather than doing the work. Boris Cherny on self-verification loops; Viv on bossman supervisor.
+    - 2026-12-21 — [Boaz](https://x.com/boazbe/status/2134721048796930556): Jane Street published a socratic-tutor agent skill (github.com/janestreet/agent_skills, socratic-tutor/SKILL.md): name a topic and it breaks…
+    - 2026-11-09 — [Andrei Maxim](https://x.com/rockatanescu/status/2119346657511014591): Thread on an Amazon research paper arguing that giving a model pseudocode-like implementation structure beats prose specs, and even beats te…
 
 
 ### Revisit from last month
