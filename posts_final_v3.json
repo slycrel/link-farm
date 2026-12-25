@@ -1,5 +1,31 @@
 [
   {
+    "date": "2026-12-24",
+    "author": "Alex Prompter",
+    "handle": "@alex_prompter",
+    "subject": "Post by Alex Prompter on X",
+    "url": "https://x.com/alex_prompter/status/2135797891063247241",
+    "summary": "Alex Prompter's 8-card image carousel on applying first-principles thinking with an LLM: separate facts from assumptions, ask why until you hit bedrock, break the problem into parts and find the real goal, distinguish real limits from inherited ones, rebuild from the ground up, then test the result and make the model argue back, with a final card chaining the whole sequence into one prompt. The method lives in the images (only card titles were captured as text), and the thread closes with a newsletter plug (aisuperpowers.co) and a paid bundle; a reply suggests handing the same standards to an agent swarm to curb confirmation-style reward hacking.",
+    "topics": [
+      "prompting",
+      "questionable"
+    ],
+    "audience": [
+      "me"
+    ],
+    "priority": "near-term",
+    "sourceType": "tweet",
+    "views": "33.4K",
+    "notes": "",
+    "enriched": true,
+    "content": "How to use first principles with AI to solve any problem:\n\n[8 image cards, titles from alt text]\n1. How to Use First Principles With AI to Solve Any Problem\n2. Copying vs. Reasoning and Facts vs. Assumptions\n3. Ask Why Until You Hit the Bottom\n4. Break It Into Parts and Find the Real Goal\n5. Real Limits vs. Inherited Limits and Compare It to the Minimum\n6. Rebuild From the Ground Up\n7. Test Before You Trust It and Make the Model Argue Back\n8. The Whole Chain in One Prompt\n\nIf you found this useful, check out my newsletter below\n\nI share one AI superpower every week\n\nSubscribe, it's free\n\n[link card] aisuperpowers.co — AI Superpowers - AI Prompts, Workflows, Tips & Tricks | Alex Prompter | Substack\n\nUnlock my AI bundle:\n\nGive this to a swarm, instructing them to use these standards in their behavior/reasoning with themselves and each other and watch the research efficiency and novel discoveries jump exponentially as the agents implicitly mitigate a degree of their own reward hacking (confirming",
+    "posted_at": "2026-12-23T18:01:13",
+    "concept": "agents-as-judges-of-agents — bossman supervisor / self-verification",
+    "enrichment_status": "ok",
+    "enrichment_version": 1,
+    "enrichment_attempts": 1
+  },
+  {
     "date": "2026-12-22",
     "author": "Joshua Warren",
     "handle": "@joshuaswarren",
@@ -3429,7 +3455,7 @@
     "enriched": true,
     "content": "AI-written unit tests and integration tests are empirically proven to be unhelpful — tell your agents to stop writing tests by themselves. On the deepswe eval set, banning Sonnet 5.5 high from writing any tests resulted in slightly higher success rate (non stat-sig) with less time and tokens (stat-sig). Of tests written by the tests-allowed baseline arm, 65% unit / 35% integration — neither bucket improved outcomes. A 44-task subset with even existing-test execution disabled showed no effect on success rate. Spot-checking: most agent tests simply repeat the implementation — both are the agent's interpretation of intent, so the tests are no more accurate than the implementation. Open questions: human-articulated test cases may still add value; e2e tests untested (only 17 written vs 3000+ unit/integration) — separate eval coming.",
     "posted_at": "2026-10-08T03:04:45",
-    "concept": "agentic code review at production scale",
+    "concept": "agent identity files (SOUL.md, CLAUDE.md, persona scaffolds)",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 1
@@ -6824,7 +6850,7 @@
     "enriched": true,
     "content": "a researcher told me why he abandoned his second brain after six months. \"the more i added, the more i had to maintain. it became a second job.\" he is not the exception. he is the rule. 90% of personal wikis are abandoned within three months. not because people lose motivation. because the system breaks them. there is a turning point that happens to every second brain. maintenance cost crosses value. you spend more time filing than thinking. more time updating than using. the library gets bigger and slower at the same time. the compiler architecture flips this. raw holds the source materials. unstructured. immutable. ground truth. wiki is where the model converts everything in raw into structured, linked, evergreen knowledge. the human reads it. the model writes it. output is where finished work lands. built from compiled knowledge, not from memory. at the center: CLAUDE.md. identity, preferences, goals, project context. the model reads it before every session. automatically.",
     "posted_at": "2026-08-24T20:48:22",
-    "concept": "agents-as-judges-of-agents — bossman supervisor / self-verification",
+    "concept": "vector / hybrid databases as agent-memory infrastructure",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 1
@@ -24399,7 +24425,7 @@
     "enriched": true,
     "content": "Dan Robinson (@danlovesproofs) — \"The Death of Issue Tracking\". Notices forward-thinking engineering teams running with no Linear, no backlog, no issue tracking at all, scaling this to 30+ engineers. Post-backlog thinking: if it matters it'll come up again; why write a ticket when you can just fix it (cost to fix is converging on cost to understand); a blank page forces a real OODA loop and better prioritization. Tailwind is AI — 7 capable engineers running agent swarms deliver what took 50+. Requires small flat teams, high ambient context, engineers trusted to make independent judgment calls and do their own PM, and agent-ready dev infra. Cites Tuomas Artman (Linear) and Quinn Slack (Amp 'Fix Bugs Now'). Part of the broader 'death of Midwit Software Engineering.'",
     "posted_at": "2026-03-03T17:50:11",
-    "concept": "vibecode-to-production via agent skills",
+    "concept": "agents as constrained software — making bad shapes unexpressible",
     "enrichment_status": "ok",
     "enrichment_version": 1,
     "enrichment_attempts": 2
